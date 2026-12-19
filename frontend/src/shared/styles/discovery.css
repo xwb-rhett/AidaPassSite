@@ -1,0 +1,505 @@
+.home-directory {
+  padding: 1.05rem var(--gutter) 1.375rem;
+  border-top: 1px solid var(--line);
+  background: var(--plate);
+}
+.home-directory h2 {
+  font-size: 1.12rem;
+  font-weight: 700;
+  margin-bottom: 0.7rem;
+}
+.home-directory > div {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.65rem;
+}
+.home-directory-section {
+  background: var(--surface);
+  border-top: 2px solid var(--blue);
+  border-radius: 12px;
+  min-width: 0;
+}
+.home-directory-section:nth-child(2) { border-color: var(--ink); }
+.home-directory-section:nth-child(3) { border-color: var(--red); }
+.home-directory-section:nth-child(4) { border-color: var(--yellow); }
+.home-directory a, .home-directory-section p {
+  display: flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 7px;
+  padding: 4px clamp(9px,1vw,14px);
+  margin: 0;
+  color: var(--muted);
+  font-size: .855rem;
+  line-height: 1.45;
+}
+.home-directory .home-directory-title {
+  color: var(--ink);
+}
+.home-directory svg {
+  flex: none;
+  margin-left: auto;
+}
+.home-directory small {
+  color: var(--mute);
+  font: 500 0.78rem var(--font-mono);
+}
+.home-directory strong {
+  font-size: 1.05rem;
+  font-weight: 650;
+}
+.home-directory .home-directory-pick,
+.home-directory-section p {
+  border-top: 1px solid var(--line-soft);
+  min-height: 52px;
+}
+.home-directory-pick span {
+  text-wrap: balance;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+.home-directory a:hover {
+  background: var(--blue-soft);
+  color: var(--blue);
+}
+.home-return {
+  text-align: center;
+  padding: 1rem;
+}
+.home-tool-list {
+  width: 100%;
+  margin-block: 1rem 0;
+  border-bottom: 1px solid var(--line);
+}
+.home-tool {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  border-top: 1px solid var(--line);
+  min-height: 54px;
+}
+.home-tool strong {
+  font: 700 1.15rem var(--font-display);
+  color: var(--ink);
+}
+.home-tool:hover strong {
+  color: var(--blue);
+}
+.home-tool span {
+  margin-left: auto;
+  color: var(--mute);
+  font-size: 0.84rem;
+}
+.ap-brand :is(section, article, div)[tabindex="-1"]:focus {
+  outline: none;
+}
+
+@media (max-width: 47.99rem) {
+  .home-directory > div {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.55rem;
+  }
+}
+
+/* 选题与玩家手记共用查询、分页和投稿入口。 */
+.discover-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 2.3rem var(--gutter);
+  border-bottom: 1px solid var(--line);
+  background: linear-gradient(105deg, var(--reading-wash), var(--plate));
+}
+.discover-heading h1 {
+  font-size: clamp(2rem, 4.2vw, 3.5rem);
+  line-height: 1.13;
+  font-weight: 700;
+  margin-top: 0.55rem;
+}
+.discover-heading h1 span {
+  color: var(--blue);
+}
+.discover .ap-kicker,
+.discover-heading .ap-kicker {
+  color: var(--blue);
+  letter-spacing: 0.1em;
+  font-size: 0.75rem;
+}
+.discover-actions,
+.discover-buttons,
+.discover-pager,
+.active-search {
+  display: flex;
+  align-items: center;
+  gap: 1.1rem;
+}
+.discover-actions .ap-secondary {
+  font-size: 0.9rem;
+  font-weight: 600;
+  padding-inline: 1rem;
+}
+.discover-actions a.ap-secondary {
+  color: var(--blue);
+  border-color: var(--blue);
+}
+.discover-actions a.ap-secondary:hover {
+  background: var(--blue-soft);
+}
+.discover-search,
+.active-search,
+.discover-message {
+  padding: 1rem var(--gutter);
+  border-bottom: 1px solid var(--line);
+}
+.discover-search input {
+  width: min(100%, 28rem);
+  font-size: 1rem;
+  min-height: 46px;
+  border: 1px solid var(--line);
+  padding: 0.5rem 0.8rem;
+}
+.discover-search .ap-filters {
+  display: flex;
+  flex-wrap: wrap;
+  margin-top: 0.8rem;
+}
+.discover-search .ap-filters button {
+  font-size: 0.875rem;
+  min-height: 44px;
+}
+.active-search span {
+  overflow-wrap: anywhere;
+}
+.discover-body {
+  display: grid;
+  grid-template-columns: minmax(0, 38fr) minmax(0, 62fr);
+  gap: clamp(1.4rem, 3vw, 3.2rem);
+  padding: 2.4rem var(--gutter) 3rem;
+}
+.base-body {
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+}
+.discover-body.list-only {
+  grid-template-columns: 1fr;
+}
+.discover-list,
+.discover-preview {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.discover h2,
+.base-share h2 {
+  font-weight: 700;
+  font-size: clamp(1.45rem, 2.3vw, 1.88rem);
+  line-height: 1.3;
+}
+.discover-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid var(--line);
+}
+.discover-row span {
+  color: var(--blue);
+  font-size: 0.875rem;
+}
+.discover-list .topic-row,
+.discover-list .idea-row {
+  display: flex;
+  width: 100%;
+  text-align: left;
+  gap: 1rem;
+  align-items: center;
+  padding: 1.2rem 0.95rem;
+  border-bottom: 1px solid var(--line);
+}
+.discover-list :is(.topic-row, .idea-row):hover {
+  background: var(--surface);
+}
+.discover-list .topic-row[aria-pressed="true"] {
+  background: var(--blue-soft);
+  box-shadow: inset 3px 0 var(--blue);
+}
+.discover-list strong,
+.discover-list h3 {
+  display: block;
+  font-weight: 700;
+  font-size: clamp(1.05rem, 1.45vw, 1.25rem);
+  line-height: 1.4;
+  color: var(--ink);
+}
+.discover-list .topic-row[aria-pressed="true"] strong,
+.discover-list .idea-row:hover h3 {
+  color: var(--blue);
+}
+.topic-row > span {
+  min-width: 0;
+}
+.topic-row > span > span {
+  font-size: 0.92rem;
+  color: var(--body-text);
+  margin-top: 0.25rem;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.topic-row small {
+  font-size: 0.78rem;
+  color: var(--mute);
+  flex-shrink: 0;
+}
+.topic-row small:last-child {
+  margin-left: auto;
+  max-width: 6.5em;
+}
+.idea-row svg {
+  margin-left: auto;
+  flex: none;
+}
+.idea-row small,
+.cat-guide small {
+  display: block;
+  color: var(--blue);
+  font-size: 0.82rem;
+  margin-bottom: 0.25rem;
+}
+.discover-photo {
+  position: relative;
+  display: block;
+  margin-bottom: 1.5rem;
+  overflow: hidden;
+  background: var(--surface);
+}
+.discover-photo img {
+  width: 100%;
+  height: clamp(14rem, 21vw, 20rem);
+  object-fit: cover;
+  transition: transform 0.3s;
+}
+.discover-photo:hover img {
+  transform: scale(1.025);
+}
+.discover-photo span {
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+  color: #3e4f69;
+  background: #fffffff2;
+  border: 1px solid var(--line);
+  font-size: 0.75rem;
+  padding: 3px 8px;
+}
+.discover-preview h2 {
+  margin-top: 0.6rem;
+}
+.discover-preview p,
+.mini-ability p,
+.base-share p {
+  margin-top: 0.55rem;
+  font-size: 1rem;
+}
+.discover-buttons,
+.discover-pager {
+  margin-top: 1rem;
+  flex-wrap: wrap;
+}
+.discover-pager {
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+.discover-pager button {
+  padding: 0.5rem 0.9rem;
+  font-size: 0.9rem;
+}
+.discover-pager button:disabled {
+  opacity: 0.52;
+  cursor: default;
+}
+.mini-ability,
+.prompt-example {
+  margin-top: 1.1rem;
+  background: var(--surface);
+  padding: 1.5rem;
+}
+.mini-ability h3 {
+  margin-top: 0.6rem;
+}
+.prompt-example {
+  margin-block: 1.2rem;
+}
+.prompt-example h2 {
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+.prompt-example p {
+  white-space: pre-wrap;
+  margin: 0.75rem 0;
+  user-select: all;
+}
+.prompt-example span {
+  margin-left: 0.5rem;
+  font-size: 0.92rem;
+}
+.cat-guide,
+.base-share {
+  display: flex;
+  gap: 1.5rem;
+  align-items: center;
+  padding: 2rem var(--gutter);
+  background: var(--surface);
+  border-top: 1px solid var(--line);
+}
+.base-share {
+  display: block;
+}
+.cat-guide strong {
+  display: block;
+  font-size: clamp(1rem, 1.5vw, 1.3rem);
+  color: var(--ink);
+}
+.cat-guide:hover strong {
+  color: var(--blue);
+}
+.cat-guide svg {
+  margin-left: auto;
+  flex: none;
+}
+.guide-cat {
+  width: 93px;
+  height: 54px;
+  flex: none;
+  background: url("/assets/aistudio/hero1_58b99b1e.png") right 2.5% bottom 4% /
+    530% auto no-repeat;
+  mix-blend-mode: multiply;
+}
+@media (max-width: 59.99rem) {
+  .discover-body,
+  .base-body {
+    grid-template-columns: 1fr;
+    gap: 1.2rem;
+  }
+  .discover-photo img {
+    height: auto;
+    aspect-ratio: 2.5;
+  }
+}
+@media (max-width: 47.99rem) {
+  .discover-heading {
+    padding: 1.15rem var(--gutter);
+    gap: 0.35rem;
+  }
+  .discover .ap-kicker,
+  .discover-heading .ap-kicker {
+    font-size: 0.69rem;
+  }
+  .discover-heading h1 {
+    margin-top: 0.25rem;
+    font-size: 1.92rem;
+  }
+  .discover-actions {
+    gap: 0.5rem;
+  }
+  .discover-actions .ap-secondary {
+    font-size: 0.82rem;
+    min-height: 44px;
+    padding: 0.55rem 0.65rem;
+  }
+  .discover-actions svg {
+    display: none;
+  }
+  .discover-body {
+    padding-block: 1.05rem 1.25rem;
+    gap: 1rem;
+  }
+  .discover h2,
+  .base-share h2 {
+    font-size: 1.36rem;
+  }
+  .discover-row {
+    padding-bottom: 0.75rem;
+  }
+  .discover-row h2 {
+    font-size: 1.1rem;
+  }
+  .discover-list .topic-row,
+  .discover-list .idea-row {
+    gap: 0.7rem;
+    padding: 0.56rem 0.6rem;
+    min-height: 64px;
+  }
+  .discover-list .idea-row {
+    padding-inline: 0;
+  }
+  .discover-list strong,
+  .discover-list h3 {
+    font-size: 1rem;
+  }
+  .topic-row > span > span {
+    font-size: 0.81rem;
+    margin-top: 0.13rem;
+  }
+  .topic-row small,
+  .idea-row small {
+    font-size: 0.72rem;
+  }
+  .topic-row small:last-child {
+    max-width: 4.5em;
+  }
+  .discover-photo {
+    margin-bottom: 0.9rem;
+  }
+  .discover-preview .ap-kicker {
+    display: none;
+  }
+  .discover-preview p,
+  .mini-ability p,
+  .base-share p {
+    font-size: 0.91rem;
+    line-height: 1.6;
+  }
+  .discover-buttons {
+    gap: 0.85rem;
+    margin-top: 0.75rem;
+  }
+  .discover-buttons .ap-primary {
+    padding: 0.65rem 0.9rem;
+    min-height: 44px;
+  }
+  .mini-ability,
+  .prompt-example {
+    padding: 1rem;
+  }
+  .cat-guide {
+    gap: 0.8rem;
+    padding-block: 1.25rem;
+  }
+  .guide-cat {
+    width: 68px;
+    height: 40px;
+  }
+}
+@media (max-width: 22rem) {
+  .discover-actions .ap-secondary {
+    padding-inline: 0.45rem;
+  }
+  .discover-heading h1 {
+    font-size: 1.6rem;
+  }
+  .topic-row small:last-child {
+    display: none;
+  }
+  .discover-heading .ap-kicker::before {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .discover-photo:hover img {
+    transform: none;
+  }
+}

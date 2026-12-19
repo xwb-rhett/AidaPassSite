@@ -1,0 +1,16 @@
+[Unit]
+Description=AidaPass SQLite snapshot and article image backup
+
+[Service]
+Type=oneshot
+User=aidapass
+Group=aidapass
+WorkingDirectory=/opt/aidapass/current
+ExecStart=/usr/local/sbin/aidapass-backup
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/aidapass
+MemoryMax=256M

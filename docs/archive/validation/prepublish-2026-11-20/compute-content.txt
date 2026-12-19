@@ -1,0 +1,193 @@
+- link "跳到主要内容":
+  - /url: "#main"
+- banner:
+  - button "返回 AidaPass 首页":
+    - generic: AIDA
+    - generic: PASS
+  - navigation "主导航":
+    - button "01AI前线"
+    - button "02培养基地"
+    - button "03极潮装备"
+    - button "04算力补给站": 04算力补给站
+  - button "进入算力台"
+- main:
+  - button "返回 AidaPass 首页门户":
+    - generic: 返回 AidaPass 首页门户
+  - generic: DECK · compute
+  - generic: 04 · COMPUTE HUB · 算力补给站
+  - generic: /
+  - generic: 限时活动：新极客直领 +500K 迎新算力券开放中
+  - heading "全网算力流动 · 即申即用" [level=2]
+  - button "模拟晚高峰并发":
+    - generic: 模拟晚高峰并发
+  - button "今日 24H"
+  - button "近 7 日"
+  - button "本月累计"
+  - generic: ROUTE TELEMETRY
+  - generic: "|"
+  - generic: 点击通道筛选全网曲线：
+  - button "全网汇总"
+  - button "FAST"
+  - button "SMART"
+  - button "CODE"
+  - button "VISION"
+  - generic: TOKEN STREAM
+  - generic: 01 · 累计已提供算力
+  - generic: 1,482,654,200
+  - generic: Tokens 演示数据 · 非真实计量
+  - generic: 02 · 我的剩余算力
+  - generic: 2,450,000
+  - generic: 54%
+  - generic: 03 · 当前活跃人数
+  - generic: 1,284 人
+  - generic: 极客开发者 835 · 高校实验班 449
+  - generic: 04 · 今日 24H峰值
+  - generic: 18.4M / 小时
+  - generic: 20:00 晚间实验高峰达峰
+  - generic: INTERACTIVE TELEMETRY · 悬停或点击节点锁定准星
+  - generic: 今日 24H全网 Token 吞吐走势
+  - generic: 20:00
+  - strong: 18.4M Tokens
+  - generic: 1340 人在线
+  - img "AidaPass 交互式算力流动趋势与峰值十字准星图表":
+    - generic: 0M
+    - generic: 5M
+    - generic: 10M
+    - generic: 15M
+    - generic: 20M
+    - generic: 02:00
+    - generic: 06:00
+    - generic: 09:00
+    - generic: 11:00
+    - generic: 14:00
+    - generic: 16:00
+    - generic: 18:00
+    - generic: PEAK 18.4M
+    - generic: 20:00
+    - generic: 22:00
+  - generic: 全网算力消耗与创造力排行榜
+  - generic: 点击任意团队行可查看其算力路由策略并一键对标
+  - table:
+    - rowgroup:
+      - row "名次 团队 / 工作台 主力档位 算力规模 动态":
+        - columnheader "名次"
+        - columnheader "团队 / 工作台"
+        - columnheader "主力档位"
+        - columnheader "算力规模"
+        - columnheader "动态"
+    - rowgroup:
+      - row "#01 金融科技 24 级量化实验班 高校班级池 · 120 席 CODE 3.84M +18%":
+        - cell "#01"
+        - cell "金融科技 24 级量化实验班 高校班级池 · 120 席":
+          - generic: 金融科技 24 级量化实验班
+          - generic: 高校班级池 · 120 席
+        - cell "CODE"
+        - cell "3.84M"
+        - cell "+18%"
+      - row "#02 A2A 多智能体周报协同组 极客团队 SMART 3.12M +24%":
+        - cell "#02"
+        - cell "A2A 多智能体周报协同组 极客团队":
+          - generic: A2A 多智能体周报协同组
+          - generic: 极客团队
+        - cell "SMART"
+        - cell "3.12M"
+        - cell "+24%"
+      - row "#03 Petti 桌宠创客开源社 硬件工坊 FAST 2.75M +12%":
+        - cell "#03"
+        - cell "Petti 桌宠创客开源社 硬件工坊":
+          - generic: Petti 桌宠创客开源社
+          - generic: 硬件工坊
+        - cell "FAST"
+        - cell "2.75M"
+        - cell "+12%"
+      - row "#04 当前访客工作台（你） 实时账户排行 SMART 2.45M 在线":
+        - cell "#04"
+        - cell "当前访客工作台（你） 实时账户排行":
+          - generic: 当前访客工作台（你）
+          - generic: 实时账户排行
+        - cell "SMART"
+        - cell "2.45M"
+        - cell "在线"
+      - row "#05 数字经济财报审计实验室 教研小组 VISION 2.18M +9%":
+        - cell "#05"
+        - cell "数字经济财报审计实验室 教研小组":
+          - generic: 数字经济财报审计实验室
+          - generic: 教研小组
+        - cell "VISION"
+        - cell "2.18M"
+        - cell "+9%"
+  - generic: "LOCKED #01 · 金融科技 24 级量化实验班"
+  - text: 采用 CODE 档位编写 Python 回测脚本 + SMART 进行财报归因交叉核验。
+  - button "同步使用 CODE 档位 →"
+  - generic: 05 · FAST APPLY · 30 秒极速申领
+  - heading "登记算力需求" [level=3]
+  - paragraph: 选择使用场景与档位，提交后保存为待处理记录。不会即时签发密钥、增加真实额度或发送邮件。
+  - generic: 申请场景
+  - button "个人极客体验"
+  - button "高校实验班"
+  - button "Agent 自动化"
+  - generic: 首选能力档位（联动左侧波形）
+  - button "FAST ¥1.2 / 1M":
+    - generic: FAST
+    - generic: ¥1.2 / 1M
+  - button "SMART ¥8.0 / 1M":
+    - generic: SMART
+    - generic: ¥8.0 / 1M
+  - button "CODE ¥6.5 / 1M":
+    - generic: CODE
+    - generic: ¥6.5 / 1M
+  - button "VISION ¥5.0 / 1M":
+    - generic: VISION
+    - generic: ¥5.0 / 1M
+  - generic: 接收凭证邮箱 *
+  - textbox "接收凭证邮箱 *":
+    - /placeholder: geek@aidapass.com.cn 或高校邮箱
+  - generic: 你的工作台 / 班级名称（同步进入左侧排行榜）
+  - textbox "你的工作台 / 班级名称（同步进入左侧排行榜）":
+    - /placeholder: 如：金融科技 3 组 / 个人极客工作台
+  - button "提交算力需求 →"
+  - strong: 需求登记不等于服务开通；申请记录可在页面顶部“我的记录”查看。
+  - generic: 06 · 当前优惠活动与算力券专区（点击即领，可叠加累计）
+  - textbox "输入优惠口令兑换"
+  - button "兑换":
+    - generic: 兑换
+  - generic: 限时活动 · 迎新福利
+  - generic: 今日余量 318 份
+  - generic: 2026 极客算力通行券
+  - generic: +500,000 Tokens
+  - paragraph: 支持 FAST / SMART / CODE / VISION 全档位抵扣，申领即刻入账。
+  - generic: 口令：AIDA-GEEK-2026
+  - button "一键领取":
+    - generic: 一键领取
+  - generic: 生态联名 · 满额加赠
+  - generic: 活动进行中 · 可即时兑换
+  - generic: 算力猫日常加餐券
+  - generic: +500,000 Tokens
+  - paragraph: 适合日常对话、桌宠 Petti 接入与快速文档摘要实验。
+  - generic: 口令：CAT-COMPUTE
+  - button "一键领取":
+    - generic: 一键领取
+  - generic: 高校专项 · 教学补贴
+  - generic: 秋季教学补贴开放中
+  - generic: 高校实验班共创大额券
+  - generic: +1,000,000 Tokens
+  - paragraph: 面向金融科技、数字经济及 AI 素养课程班级批量实训发放。
+  - generic: 口令：CAMPUS-2026
+  - button "一键领取":
+    - generic: 一键领取
+- contentinfo:
+  - button "返回 AidaPass 首页":
+  - generic: AIDA
+  - generic: PASS
+  - generic: · 培养基地
+  - paragraph: 培育 AI 时代的思考者、创造者与智能组织者。Use. Own. Learn. Create. Organize.
+  - paragraph: aidapass.com.cn
+  - navigation:
+    - button "首页门户"
+    - button "AI前线"
+    - button "培养基地"
+    - button "极潮装备"
+    - button "算力补给站"
+  - generic: MINIMAL COMPUTE × MECHA CAT
+  - generic: ·
+  - generic: Power by DigQuant Technology

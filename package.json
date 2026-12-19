@@ -1,0 +1,66 @@
+{
+  "name": "aidapass",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "allowScripts": {
+    "@scarf/scarf": false,
+    "better-sqlite3": false,
+    "sharp": false,
+    "esbuild": true,
+    "fsevents": true
+  },
+  "engines": {
+    "node": ">=24 <25"
+  },
+  "workspaces": [
+    "shared",
+    "frontend",
+    "backend",
+    "admin"
+  ],
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "dev:web": "npm run dev -w frontend",
+    "dev:api": "npm run dev -w backend",
+    "dev:admin": "npm run dev -w admin",
+    "build": "npm run build:web && npm run build:api && npm run build:admin",
+    "build:web": "npm run build -w frontend",
+    "build:api": "npm run build -w backend",
+    "build:admin": "npm run build -w admin",
+    "local": "node scripts/serve-local.mjs",
+    "columns": "node scripts/column-preview.mjs",
+    "editorial:local": "tsx scripts/editorial-local.ts",
+    "editorial:test": "npm run editorial:test -w backend",
+    "shop:local": "npm run build:admin && tsx scripts/shop-local.ts",
+    "shop:test": "npm run shop:test -w backend",
+    "api:generate": "node scripts/main-api/contract.mjs",
+    "api:docs": "node scripts/main-api/server.mjs",
+    "ops:local": "npm run ops:private",
+    "ops:demo": "npm run build:web && npm run build:api && node scripts/operations/server.mjs",
+    "ops:private": "npm run build:web && npm run build:api && node scripts/operations/private.mjs",
+    "ops:private:init": "node scripts/operations/private.mjs init",
+    "docs:check": "node --test tests/docs.test.mjs tests/main-api.test.mjs",
+    "db": "npm run db -w backend --",
+    "start": "npm run start -w backend",
+    "test": "npm run build && npm test -w frontend && npm run test:built -w backend && node --test tests/*.test.mjs",
+    "lint": "npm run lint --workspaces && tsc -p tsconfig.json",
+    "package": "npm run build:web && npm run build:api && node scripts/package.mjs",
+    "package:backend": "npm run build:api && node scripts/package.mjs --backend-only",
+    "preview": "npm run preview -w frontend --"
+  },
+  "devDependencies": {
+    "@apidevtools/swagger-parser": "12.1.0",
+    "@types/better-sqlite3": "9.6.0",
+    "@types/express": "^4.17.21",
+    "@types/node": "^22.14.0",
+    "ajv": "8.20.0",
+    "ajv-formats": "3.0.1",
+    "better-sqlite3": "13.2.0",
+    "express": "4.21.2",
+    "prettier": "3.10.1",
+    "swagger-ui-dist": "5.36.0",
+    "tsx": "^4.21.0",
+    "typescript": "^7.0.2"
+  }
+}

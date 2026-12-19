@@ -1,0 +1,112 @@
+[
+  {
+    "page": "article",
+    "width": 320,
+    "client": 305,
+    "dialog": true,
+    "focusInside": false,
+    "scroll": 306
+  },
+  {
+    "page": "article",
+    "width": 375,
+    "client": 360,
+    "dialog": true,
+    "focusInside": false,
+    "scroll": 360
+  },
+  {
+    "page": "article",
+    "width": 768,
+    "client": 753,
+    "dialog": true,
+    "focusInside": false,
+    "scroll": 753
+  },
+  {
+    "page": "article",
+    "width": 1024,
+    "client": 1009,
+    "dialog": true,
+    "focusInside": false,
+    "scroll": 1009
+  },
+  {
+    "page": "article",
+    "width": 1440,
+    "client": 1425,
+    "dialog": true,
+    "focusInside": false,
+    "scroll": 1425
+  },
+  {
+    "page": "course",
+    "width": 320,
+    "client": 305,
+    "focusInside": false,
+    "scroll": 306
+  },
+  {
+    "page": "course",
+    "width": 375,
+    "client": 360,
+    "focusInside": false,
+    "scroll": 360
+  },
+  {
+    "page": "course",
+    "width": 768,
+    "client": 753,
+    "focusInside": false,
+    "scroll": 753
+  },
+  {
+    "page": "course",
+    "width": 1024,
+    "client": 1009,
+    "focusInside": false,
+    "scroll": 1009
+  },
+  {
+    "page": "course",
+    "width": 1440,
+    "client": 1425,
+    "focusInside": false,
+    "scroll": 1425
+  },
+  {
+    "page": "gear",
+    "width": 320,
+    "client": 305,
+    "focusInside": false,
+    "scroll": 306
+  },
+  {
+    "page": "gear",
+    "width": 375,
+    "client": 360,
+    "focusInside": false,
+    "scroll": 360
+  },
+  {
+    "page": "gear",
+    "width": 768,
+    "client": 753,
+    "focusInside": false,
+    "scroll": 753
+  },
+  {
+    "page": "gear",
+    "width": 1024,
+    "client": 1009,
+    "focusInside": false,
+    "scroll": 1009
+  },
+  {
+    "page": "gear",
+    "width": 1440,
+    "client": 1425,
+    "focusInside": false,
+    "scroll": 1425
+  }
+]

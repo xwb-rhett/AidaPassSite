@@ -1,0 +1,983 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "AidaPass 前线运营 API · 本机联调",
+    "version": "1.0.0",
+    "description": "仅用于本机独立数据库。写稿、审核、发布各用单独的 Bearer 凭证。先查询 capabilities。每次改稿都要重新送审，公开页面保留上一版。不要使用生产账号。"
+  },
+  "servers": [
+    {
+      "url": "http://127.0.0.1:3127/api/editorial/v1"
+    }
+  ],
+  "security": [
+    {
+      "editorialBearer": []
+    }
+  ],
+  "paths": {
+    "/capabilities": {
+      "get": {
+        "operationId": "getCapabilities",
+        "summary": "获取当前身份、操作权限和前线分类",
+        "responses": {
+          "200": {
+            "description": "获取当前身份、操作权限和前线分类",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Capabilities"
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/Failure"
+          }
+        }
+      }
+    },
+    "/assets": {
+      "post": {
+        "operationId": "uploadAsset",
+        "summary": "上传一张不超过 8 MiB 的本地图片",
+        "x-role": "writer",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/key"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "image/jpeg": {
+              "schema": {
+                "type": "string",
+                "format": "binary"
+              }
+            },
+            "image/png": {
+              "schema": {
+                "type": "string",
+                "format": "binary"
+              }
+            },
+            "image/webp": {
+              "schema": {
+                "type": "string",
+                "format": "binary"
+              }
+            },
+            "image/gif": {
+              "schema": {
+                "type": "string",
+                "format": "binary"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "上传一张不超过 8 MiB 的本地图片",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Asset"
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/Failure"
+          }
+        }
+      }
+    },
+    "/assets/{name}": {
+      "get": {
+        "operationId": "getAsset",
+        "summary": "预览稿件图片",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/name"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "仅供授权身份预览。",
+            "content": {
+              "image/jpeg": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              },
+              "image/png": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              },
+              "image/webp": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              },
+              "image/gif": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/Failure"
+          }
+        }
+      }
+    },
+    "/submissions": {
+      "get": {
+        "operationId": "listSubmissions",
+        "summary": "分页列出稿件，写稿身份仅能查看自己的稿件",
+        "parameters": [
+          {
+            "name": "status",
+            "in": "query",
+            "schema": {
+              "$ref": "#/components/schemas/Status"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 20
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "default": 0
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "分页列出稿件，写稿身份仅能查看自己的稿件",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/List"
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/Failure"
+          }
+        }
+      },
+      "post": {
+        "operationId": "createDraft",
+        "summary": "新建前线草稿",
+        "x-role": "writer",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/key"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Draft"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "新建前线草稿",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Story"
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/Failure"
+          }
+        }
+      }
+    },
+    "/submissions/{id}": {
+      "get": {
+        "operationId": "getSubmission",
+        "summary": "读取稿件、历史操作与指定版本内容",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/id"
+          },
+          {
+            "name": "version",
+            "in": "query",
+            "schema": {
+              "$ref": "#/components/schemas/Version"
+            },
+            "description": "默认返回最新稿。指定时 contentVersion 对应内容，version 始终为最新稿的版本。"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "读取稿件、历史操作与指定版本内容",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Detail"
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/Failure"
+          }
+        }
+      },
+      "put": {
+        "operationId": "reviseDraft",
+        "summary": "按当前版本提交完整修订稿，保留上次公开内容",
+        "description": "每次修改产生新版本并回到 draft，省略的可选字段重置为默认值。",
+        "x-role": "writer",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/id"
+          },
+          {
+            "$ref": "#/components/parameters/key"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Revision"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "按当前版本提交完整修订稿，保留上次公开内容",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Story"
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/Failure"
+          }
+        }
+      }
+    },
+    "/submissions/{id}/submit": {
+      "post": {
+        "operationId": "submitForReview",
+        "summary": "送审当前草稿",
+        "x-role": "writer",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/id"
+          },
+          {
+            "$ref": "#/components/parameters/key"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/VersionInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "送审当前草稿",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Story"
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/Failure"
+          }
+        }
+      }
+    },
+    "/submissions/{id}/review": {
+      "post": {
+        "operationId": "reviewSubmission",
+        "summary": "通过或退回待审稿件，退回须附理由",
+        "x-role": "reviewer",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/id"
+          },
+          {
+            "$ref": "#/components/parameters/key"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Review"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "通过或退回待审稿件，退回须附理由",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Story"
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/Failure"
+          }
+        }
+      }
+    },
+    "/submissions/{id}/publish": {
+      "post": {
+        "operationId": "publishSubmission",
+        "summary": "将审核通过的版本发布到本机前线",
+        "x-role": "publisher",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/id"
+          },
+          {
+            "$ref": "#/components/parameters/key"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/VersionInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "将审核通过的版本发布到本机前线",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Story"
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/Failure"
+          }
+        }
+      }
+    },
+    "/submissions/{id}/withdraw": {
+      "post": {
+        "operationId": "withdrawSubmission",
+        "summary": "撤下该稿件的公开版本并取消当前审批",
+        "x-role": "publisher",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/id"
+          },
+          {
+            "$ref": "#/components/parameters/key"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Withdrawal"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "撤下该稿件的公开版本并取消当前审批",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Story"
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/Failure"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "editorialBearer": {
+        "type": "http",
+        "scheme": "bearer",
+        "description": "每个客户端只配置所需角色的令牌。"
+      }
+    },
+    "parameters": {
+      "id": {
+        "name": "id",
+        "in": "path",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "format": "uuid"
+        }
+      },
+      "name": {
+        "name": "name",
+        "in": "path",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "description": "上传结果中的 name"
+        }
+      },
+      "key": {
+        "name": "Idempotency-Key",
+        "in": "header",
+        "required": true,
+        "description": "为新操作生成 UUID。请求超时以同键同内容重试。",
+        "schema": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9._:-]{1,96}$"
+        }
+      }
+    },
+    "responses": {
+      "Failure": {
+        "description": "400 输入不合法，401 凭证无效，403 权限或来源被拒，404 未找到，409 版本、状态或幂等键冲突，413 请求过大，415 格式不支持，429 过于频繁。",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      }
+    },
+    "schemas": {
+      "Category": {
+        "type": "string",
+        "enum": [
+          "AI 动态",
+          "产品发布",
+          "深度观察",
+          "行业快讯",
+          "新鲜科技",
+          "品牌发现",
+          "装备观察",
+          "玩家视角"
+        ]
+      },
+      "Status": {
+        "type": "string",
+        "enum": [
+          "draft",
+          "pending",
+          "rejected",
+          "approved",
+          "published",
+          "withdrawn"
+        ]
+      },
+      "Version": {
+        "type": "integer",
+        "minimum": 1
+      },
+      "Capabilities": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "role",
+          "section",
+          "tags",
+          "statuses",
+          "actions"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "role": {
+            "type": "string",
+            "enum": [
+              "writer",
+              "reviewer",
+              "publisher"
+            ]
+          },
+          "section": {
+            "type": "string",
+            "enum": [
+              "news"
+            ]
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Category"
+            }
+          },
+          "statuses": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Status"
+            }
+          },
+          "actions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "Draft": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "title",
+          "tag",
+          "body"
+        ],
+        "properties": {
+          "title": {
+            "type": "string",
+            "description": "前线标题",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "tag": {
+            "$ref": "#/components/schemas/Category"
+          },
+          "summary": {
+            "type": "string",
+            "description": "省略时由正文提取摘要。",
+            "maxLength": 160
+          },
+          "body": {
+            "type": "string",
+            "description": "站内 Markdown，最多 12000 个非空白文字字符，正文 JSON 最多 120 KiB。插图使用当前写稿身份上传的图片路径。",
+            "minLength": 1
+          },
+          "cover": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "当前写稿身份上传的图片路径。",
+            "pattern": "^/api/uploads/[0-9a-f]{32}\\.(jpg|png|webp|gif)$"
+          },
+          "sources": {
+            "type": "array",
+            "description": "供审核者核查的 HTTPS 来源链接。",
+            "maxItems": 10,
+            "items": {
+              "type": "string",
+              "pattern": "^https://",
+              "format": "uri",
+              "maxLength": 2048
+            }
+          }
+        }
+      },
+      "Revision": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "version",
+          "title",
+          "tag",
+          "body"
+        ],
+        "properties": {
+          "version": {
+            "$ref": "#/components/schemas/Version"
+          },
+          "title": {
+            "type": "string",
+            "description": "前线标题",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "tag": {
+            "$ref": "#/components/schemas/Category"
+          },
+          "summary": {
+            "type": "string",
+            "description": "省略时由正文提取摘要。",
+            "maxLength": 160
+          },
+          "body": {
+            "type": "string",
+            "description": "站内 Markdown，最多 12000 个非空白文字字符，正文 JSON 最多 120 KiB。插图使用当前写稿身份上传的图片路径。",
+            "minLength": 1
+          },
+          "cover": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "当前写稿身份上传的图片路径。",
+            "pattern": "^/api/uploads/[0-9a-f]{32}\\.(jpg|png|webp|gif)$"
+          },
+          "sources": {
+            "type": "array",
+            "description": "供审核者核查的 HTTPS 来源链接。",
+            "maxItems": 10,
+            "items": {
+              "type": "string",
+              "pattern": "^https://",
+              "format": "uri",
+              "maxLength": 2048
+            }
+          }
+        }
+      },
+      "VersionInput": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "version"
+        ],
+        "properties": {
+          "version": {
+            "$ref": "#/components/schemas/Version"
+          }
+        }
+      },
+      "Review": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "version",
+          "decision"
+        ],
+        "properties": {
+          "version": {
+            "$ref": "#/components/schemas/Version"
+          },
+          "decision": {
+            "type": "string",
+            "enum": [
+              "approve",
+              "reject"
+            ]
+          },
+          "note": {
+            "type": "string",
+            "description": "退回和撤稿必填。",
+            "minLength": 1,
+            "maxLength": 500
+          }
+        }
+      },
+      "Withdrawal": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "version",
+          "note"
+        ],
+        "properties": {
+          "version": {
+            "$ref": "#/components/schemas/Version"
+          },
+          "note": {
+            "type": "string",
+            "description": "退回和撤稿必填。",
+            "minLength": 1,
+            "maxLength": 500
+          }
+        }
+      },
+      "Story": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "owner",
+          "version",
+          "status",
+          "publishedVersion",
+          "updatedAt"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "owner": {
+            "type": "string",
+            "description": "服务端分配的写稿身份"
+          },
+          "version": {
+            "$ref": "#/components/schemas/Version"
+          },
+          "status": {
+            "$ref": "#/components/schemas/Status"
+          },
+          "publishedVersion": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 1,
+            "description": "当前可见的版本，没有公开版本时为 null。"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "List": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "items"
+        ],
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "id",
+                "owner",
+                "version",
+                "status",
+                "publishedVersion",
+                "updatedAt",
+                "title"
+              ],
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "owner": {
+                  "type": "string",
+                  "description": "服务端分配的写稿身份"
+                },
+                "version": {
+                  "$ref": "#/components/schemas/Version"
+                },
+                "status": {
+                  "$ref": "#/components/schemas/Status"
+                },
+                "publishedVersion": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "minimum": 1,
+                  "description": "当前可见的版本，没有公开版本时为 null。"
+                },
+                "updatedAt": {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                "title": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      },
+      "Event": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "actor",
+          "action",
+          "version",
+          "note",
+          "at"
+        ],
+        "properties": {
+          "actor": {
+            "type": "string"
+          },
+          "action": {
+            "type": "string",
+            "enum": [
+              "create",
+              "revise",
+              "submit",
+              "approve",
+              "reject",
+              "publish",
+              "withdraw"
+            ]
+          },
+          "version": {
+            "$ref": "#/components/schemas/Version"
+          },
+          "note": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "at": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "Detail": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "owner",
+          "version",
+          "status",
+          "publishedVersion",
+          "updatedAt",
+          "contentVersion",
+          "content",
+          "history"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "owner": {
+            "type": "string",
+            "description": "服务端分配的写稿身份"
+          },
+          "version": {
+            "$ref": "#/components/schemas/Version"
+          },
+          "status": {
+            "$ref": "#/components/schemas/Status"
+          },
+          "publishedVersion": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 1,
+            "description": "当前可见的版本，没有公开版本时为 null。"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "contentVersion": {
+            "$ref": "#/components/schemas/Version"
+          },
+          "content": {
+            "$ref": "#/components/schemas/Draft"
+          },
+          "history": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Event"
+            }
+          }
+        }
+      },
+      "Asset": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "url",
+          "bytes",
+          "mime"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string",
+            "description": "封面或正文使用该路径。稿件发布前通过授权素材接口预览。"
+          },
+          "bytes": {
+            "type": "integer"
+          },
+          "mime": {
+            "type": "string",
+            "enum": [
+              "image/jpeg",
+              "image/png",
+              "image/webp",
+              "image/gif"
+            ]
+          }
+        }
+      },
+      "Error": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "error"
+        ],
+        "properties": {
+          "error": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,197 @@
+.ap-brand button.am-trigger,
+.ap-brand .am-close {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  color: var(--muted);
+}
+.ap-brand .am-trigger:hover,
+.ap-brand .am-trigger[aria-expanded="true"],
+.ap-brand .am-close:hover {
+  color: var(--blue);
+  background: var(--blue-soft);
+}
+html:has(.am-popup[open]) {
+  overflow: hidden;
+}
+.am-popup {
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  padding: 0;
+  border: none;
+  overflow: auto;
+  background: var(--plate);
+  color: var(--ink);
+  width: min(19rem, calc(100vw - 24px));
+  border-radius: 18px;
+  box-shadow:
+    0 0 0 1px #0f172a10,
+    0 12px 36px #14305425;
+  max-height: calc(100dvh - 24px);
+  overscroll-behavior: contain;
+}
+.am-popup::backdrop {
+  background: #0f172a0a;
+}
+html[data-theme="dark"] .am-popup {
+  box-shadow:
+    0 0 0 1px var(--line),
+    0 12px 36px #0006;
+}
+.am-popup:has(.am-confirm) {
+  width: min(23rem, calc(100vw - 24px));
+}
+.am-inner header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  border-bottom: 1px solid var(--line-soft);
+  padding: 14px 10px 14px 19px;
+}
+.am-inner header > div {
+  min-width: 0;
+}
+.am-inner small {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--muted);
+  font-weight: 500;
+}
+.am-inner h2 {
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  font-size: 1.03rem;
+  font-weight: 640;
+  line-height: 1.5;
+  margin-top: 0.15rem;
+}
+.am-options {
+  padding: 7px;
+}
+.am-options hr {
+  border: 0;
+  border-top: 1px solid var(--line-soft);
+  margin: 5px 9px;
+}
+.ap-brand .am-options button {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 44px;
+  gap: 12px;
+  border-radius: 10px;
+  padding: 8px 12px;
+  font-size: 0.94rem;
+  font-weight: 520;
+}
+.am-options button svg {
+  width: 18px;
+  height: 18px;
+  stroke-width: 1.8;
+}
+.am-options button:hover {
+  background: var(--surface);
+  color: var(--blue);
+}
+.am-popup button:disabled {
+  opacity: 0.55;
+  cursor: wait;
+}
+.ap-brand .am-options button.am-danger,
+.am-popup p[role="alert"] {
+  color: #ae282b;
+}
+.am-options .am-danger:hover {
+  background: #fff1f2;
+}
+html[data-theme="dark"] .am-options button.am-danger,
+html[data-theme="dark"] .am-popup p[role="alert"] {
+  color: var(--red);
+}
+html[data-theme="dark"] .am-options .am-danger:hover {
+  background: color-mix(in srgb, var(--red) 12%, transparent);
+}
+.am-confirm {
+  padding: 1.15rem 1.25rem 1.25rem;
+  overflow-wrap: anywhere;
+}
+.am-confirm h3 {
+  font-size: 1.16rem;
+  font-weight: 650;
+}
+.am-confirm p,
+.am-options p {
+  font-size: 0.9rem;
+  line-height: 1.65;
+  color: var(--muted);
+  margin: 0.5rem 0;
+}
+.am-options p {
+  padding-inline: 12px;
+}
+.am-confirm > div {
+  margin-top: 1.25rem;
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+}
+.am-confirm .ap-primary,
+.am-confirm .ap-secondary {
+  font-size: 0.92rem;
+  padding: 0.6rem 1rem;
+  min-height: 44px;
+}
+.ap-brand .am-popup .ap-primary[data-danger="true"] {
+  background: #b4232a;
+  color: white;
+  box-shadow: none;
+  border-color: transparent;
+}
+.am-link-input {
+  display: block;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  width: 100%;
+  padding: 10px;
+  margin-top: 8px;
+}
+@media (max-width: 640px) {
+  .am-popup,
+  .am-popup:has(.am-confirm) {
+    margin: 0 auto;
+    inset: auto 0 0;
+    max-width: none;
+    width: 100%;
+    border-radius: 20px 20px 0 0;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .am-popup::backdrop {
+    background: #0f172a55;
+  }
+  .ap-brand .am-options button {
+    min-height: 49px;
+    font-size: 1rem;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .am-popup[open] {
+    animation: am-show 160ms var(--ease);
+  }
+  @keyframes am-show {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}

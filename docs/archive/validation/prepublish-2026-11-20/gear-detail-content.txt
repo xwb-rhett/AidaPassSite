@@ -1,0 +1,180 @@
+- link "跳到主要内容":
+  - /url: "#main"
+- banner:
+  - button "返回 AidaPass 首页":
+    - generic: AIDA
+    - generic: PASS
+  - navigation "主导航":
+    - button "01AI前线"
+    - button "02培养基地"
+    - button "03极潮装备": 03极潮装备
+    - button "04算力补给站"
+  - button "进入算力台"
+- main:
+  - button "返回 AidaPass 首页门户":
+    - generic: 返回 AidaPass 首页门户
+  - generic: DECK · gear
+  - generic: 03 · MECHA HARDWARE BAY · 极潮装备
+  - heading "严选极客电子潮玩与桌面算力" [level=2]
+  - button "全部好物"
+  - button "电子潮玩"
+  - button "桌面算力"
+  - button "创作者外设"
+  - button "配置袋 (1)":
+    - generic: 配置袋
+    - generic: (1)
+  - generic: 当前热门主推宣传栏 · FLAGSHIP SPOTLIGHT
+  - button "01 · Petti"
+  - button "02 · AidaCube"
+  - button "03 · AP-75"
+  - button "Petti 桌面 AI 伴侣":
+    - img "Petti 桌面 AI 伴侣"
+  - generic: HOT-01 · 桌面伴侣主推
+  - generic: 限时附赠 500K FAST 算力券 · 即插即用桌面工作流状态终端
+  - generic: FEATURED LAUNCH · 电子潮玩 · 严选首发
+  - generic: IN STOCK · 即刻配置
+  - heading "Petti 桌面 AI 伴侣" [level=3]
+  - paragraph: 极简点阵像素桌宠 · 离线唤醒与工作流提醒终端
+  - paragraph: 灵感源自算力猫性格的桌面 AI 电子潮玩。安静趴在显示器下方的视觉盲区外，通过简洁的像素眼神反馈你的番茄钟状态、API 余额预警与日程倒计时。
+  - generic: 显示模组
+  - generic: 高对比 OLED 单色点阵屏
+  - generic: 外壳工艺
+  - generic: 哑光白环保 ABS + 紫色微动开关
+  - generic: 连接方式
+  - generic: Wi-Fi 6 / BLE / USB-C 供电
+  - generic: 桌面尺寸
+  - generic: 76 × 72 × 68 mm · 185g
+  - strong: 算力协同权益：
+  - text: 附赠 500K FAST 算力券
+  - generic: 严选官方配置价
+  - generic: ¥499
+  - button "详细参数" [active]:
+    - generic: 详细参数
+  - button "立即配置加购":
+    - generic: 立即配置加购
+  - generic: 子栏目 01 · 全系机甲桌面装备阵列
+  - generic: ARSENAL UNITS · 共 4 款可配置装备
+  - article:
+    - button "Petti 桌面 AI 伴侣":
+      - img "Petti 桌面 AI 伴侣"
+    - generic: UNIT-01
+    - generic: 电子潮玩 · 严选首发
+    - generic: ¥499
+    - heading "Petti 桌面 AI 伴侣" [level=3]:
+      - button "Petti 桌面 AI 伴侣"
+    - paragraph: 极简点阵像素桌宠 · 离线唤醒与工作流提醒终端
+    - generic: 附赠 500K FAST 算力券
+    - generic: 高对比 OLED 单色点阵屏
+    - button "查看规格":
+      - generic: 查看规格
+    - button "再添一件":
+      - generic: 再添一件
+  - article:
+    - button "AidaCube Studio 桌面算力盒":
+      - img "AidaCube Studio 桌面算力盒"
+    - generic: UNIT-02
+    - generic: 桌面算力 · Studio 档位
+    - generic: ¥6,899
+    - heading "AidaCube Studio 桌面算力盒" [level=3]:
+      - button "AidaCube Studio 桌面算力盒"
+    - paragraph: Own Compute · 静音本地大模型推理工作站
+    - generic: 自带局域网 OpenAI 兼容网关 + 云端溢出路由
+    - generic: 64GB LPDDR5X 高带宽架构
+    - button "查看规格":
+      - generic: 查看规格
+    - button "加入清单":
+      - generic: 加入清单
+  - article:
+    - button "AP-75 极客客制化机械键盘":
+      - img "AP-75 极客客制化机械键盘"
+    - generic: UNIT-03
+    - generic: 创作者外设 · 极客限定
+    - generic: ¥799
+    - heading "AP-75 极客客制化机械键盘" [level=3]:
+      - button "AP-75 极客客制化机械键盘"
+    - paragraph: 75% 紧凑配列 · 紫白双色 PBT 键帽与航插线
+    - generic: F12 键默认映射一键唤起终端 Agent 快捷指令
+    - generic: 75% Gasket 结构 · 全键热插拔
+    - button "查看规格":
+      - generic: 查看规格
+    - button "加入清单":
+      - generic: 加入清单
+  - article:
+    - button "Sona AI 随身声纹记录夹":
+      - img "Sona AI 随身声纹记录夹"
+    - generic: UNIT-04
+    - generic: 电子潮玩 · 轻量随行
+    - generic: ¥599
+    - heading "Sona AI 随身声纹记录夹" [level=3]:
+      - button "Sona AI 随身声纹记录夹"
+    - paragraph: 钛合金超薄夹扣 · 会议/课堂灵感即时转录胶囊
+    - generic: 每月赠送 100 万字级语音摘要算力
+    - generic: 拉丝钛金属边框 + 磨砂黑背板
+    - button "查看规格":
+      - generic: 查看规格
+    - button "加入清单":
+      - generic: 加入清单
+  - generic: 子栏目 02 · OWN COMPUTE 桌面私有算力分级
+  - generic: 点击任一算力阶梯查看 AidaCube Studio 模块规格与配额方案
+  - generic: Mini
+  - generic: Personal AI
+  - generic: ¥3,499 起
+  - paragraph: 32GB 统一内存 · 运行 7B–14B 模型
+  - paragraph: 适用对象：大学生、个人研究者与轻量离线笔记
+  - generic: LOCAL INFERENCE CAPACITY
+  - generic: 38%
+  - button "查看 Mini 级硬件规格":
+    - generic: 查看 Mini 级硬件规格
+  - generic: Studio
+  - generic: Creator & Agent
+  - generic: ¥6,899 起
+  - paragraph: 64GB 统一内存 · 流畅运行 32B 代码与多模态模型
+  - paragraph: 适用对象：全栈开发者、多 Agent 桌面网关与创意工作室
+  - generic: LOCAL INFERENCE CAPACITY
+  - generic: 69%
+  - button "查看 Studio 级硬件规格":
+    - generic: 查看 Studio 级硬件规格
+  - generic: Max
+  - generic: Heavy Local AI
+  - generic: ¥14,999 起
+  - paragraph: 128GB+ 统一内存 · 70B 级私有部署与实验室共享
+  - paragraph: 适用对象：高校教研室、金融科技实验班局域网算力节点
+  - generic: LOCAL INFERENCE CAPACITY
+  - generic: 100%
+  - button "查看 Max 级硬件规格":
+    - generic: 查看 Max 级硬件规格
+  - dialog "Petti 桌面 AI 伴侣":
+    - generic: 电子潮玩 · 严选首发
+    - button "关闭好物详情":
+    - img "Petti 桌面 AI 伴侣"
+    - heading "Petti 桌面 AI 伴侣" [level=3]
+    - generic: ¥499
+    - paragraph: 灵感源自算力猫性格的桌面 AI 电子潮玩。安静趴在显示器下方的视觉盲区外，通过简洁的像素眼神反馈你的番茄钟状态、API 余额预警与日程倒计时。
+    - generic: 算力协同权益
+    - generic: 附赠 500K FAST 算力券
+    - heading "硬件与接口规格" [level=4]
+    - generic: 显示模组
+    - generic: 高对比 OLED 单色点阵屏
+    - generic: 外壳工艺
+    - generic: 哑光白环保 ABS + 紫色微动开关
+    - generic: 连接方式
+    - generic: Wi-Fi 6 / BLE / USB-C 供电
+    - generic: 桌面尺寸
+    - generic: 76 × 72 × 68 mm · 185g
+    - button "加入严选清单 · ¥499"
+- contentinfo:
+  - button "返回 AidaPass 首页":
+  - generic: AIDA
+  - generic: PASS
+  - generic: · 培养基地
+  - paragraph: 培育 AI 时代的思考者、创造者与智能组织者。Use. Own. Learn. Create. Organize.
+  - paragraph: aidapass.com.cn
+  - navigation:
+    - button "首页门户"
+    - button "AI前线"
+    - button "培养基地"
+    - button "极潮装备"
+    - button "算力补给站"
+  - generic: MINIMAL COMPUTE × MECHA CAT
+  - generic: ·
+  - generic: Power by DigQuant Technology

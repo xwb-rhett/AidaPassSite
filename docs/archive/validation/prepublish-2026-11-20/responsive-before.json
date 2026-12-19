@@ -1,0 +1,375 @@
+[
+  {
+    "route": "/",
+    "brokenImages": [],
+    "client": 305,
+    "loading": false,
+    "overflow": [
+      {
+        "cls": "flex items-center shrink-0",
+        "right": 338,
+        "tag": "DIV",
+        "text": "进入算力台"
+      },
+      {
+        "cls": "px-4 py-2 text-[13px] font-medium text-white bg-[#0F172A] hover:bg-[#1D4ED8] rounded-sm transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8] focus-visible:ring-offset-2",
+        "right": 338,
+        "tag": "BUTTON",
+        "text": "进入算力台"
+      }
+    ],
+    "scroll": 338,
+    "width": 320
+  },
+  {
+    "route": "/",
+    "brokenImages": [],
+    "client": 360,
+    "loading": false,
+    "overflow": [],
+    "scroll": 360,
+    "width": 375
+  },
+  {
+    "route": "/",
+    "brokenImages": [],
+    "client": 753,
+    "loading": false,
+    "overflow": [
+      {
+        "cls": "flex items-center shrink-0",
+        "right": 778,
+        "tag": "DIV",
+        "text": "进入算力台"
+      },
+      {
+        "cls": "px-4 py-2 text-[13px] font-medium text-white bg-[#0F172A] hover:bg-[#1D4ED8] rounded-sm transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8] focus-visible:ring-offset-2",
+        "right": 778,
+        "tag": "BUTTON",
+        "text": "进入算力台"
+      }
+    ],
+    "scroll": 778,
+    "width": 768
+  },
+  {
+    "route": "/",
+    "brokenImages": [],
+    "client": 1009,
+    "loading": false,
+    "overflow": [],
+    "scroll": 1009,
+    "width": 1024
+  },
+  {
+    "route": "/",
+    "brokenImages": [],
+    "client": 1425,
+    "loading": false,
+    "overflow": [],
+    "scroll": 1425,
+    "width": 1440
+  },
+  {
+    "route": "/news",
+    "brokenImages": [],
+    "client": 305,
+    "loading": false,
+    "overflow": [
+      {
+        "cls": "flex items-center shrink-0",
+        "right": 338,
+        "tag": "DIV",
+        "text": "进入算力台"
+      },
+      {
+        "cls": "px-4 py-2 text-[13px] font-medium text-white bg-[#0F172A] hover:bg-[#1D4ED8] rounded-sm transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8] focus-visible:ring-offset-2",
+        "right": 338,
+        "tag": "BUTTON",
+        "text": "进入算力台"
+      }
+    ],
+    "scroll": 338,
+    "width": 320
+  },
+  {
+    "route": "/news",
+    "brokenImages": [],
+    "client": 360,
+    "loading": false,
+    "overflow": [],
+    "scroll": 360,
+    "width": 375
+  },
+  {
+    "route": "/news",
+    "brokenImages": [],
+    "client": 753,
+    "loading": false,
+    "overflow": [
+      {
+        "cls": "flex items-center shrink-0",
+        "right": 778,
+        "tag": "DIV",
+        "text": "进入算力台"
+      },
+      {
+        "cls": "px-4 py-2 text-[13px] font-medium text-white bg-[#0F172A] hover:bg-[#1D4ED8] rounded-sm transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8] focus-visible:ring-offset-2",
+        "right": 778,
+        "tag": "BUTTON",
+        "text": "进入算力台"
+      }
+    ],
+    "scroll": 778,
+    "width": 768
+  },
+  {
+    "route": "/news",
+    "brokenImages": [],
+    "client": 1009,
+    "loading": false,
+    "overflow": [],
+    "scroll": 1009,
+    "width": 1024
+  },
+  {
+    "route": "/news",
+    "brokenImages": [],
+    "client": 1425,
+    "loading": false,
+    "overflow": [],
+    "scroll": 1425,
+    "width": 1440
+  },
+  {
+    "route": "/literacy",
+    "brokenImages": [],
+    "client": 305,
+    "loading": false,
+    "overflow": [
+      {
+        "cls": "flex items-center shrink-0",
+        "right": 338,
+        "tag": "DIV",
+        "text": "进入算力台"
+      },
+      {
+        "cls": "px-4 py-2 text-[13px] font-medium text-white bg-[#0F172A] hover:bg-[#1D4ED8] rounded-sm transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8] focus-visible:ring-offset-2",
+        "right": 338,
+        "tag": "BUTTON",
+        "text": "进入算力台"
+      }
+    ],
+    "scroll": 338,
+    "width": 320
+  },
+  {
+    "route": "/literacy",
+    "brokenImages": [],
+    "client": 360,
+    "loading": false,
+    "overflow": [],
+    "scroll": 360,
+    "width": 375
+  },
+  {
+    "route": "/literacy",
+    "brokenImages": [],
+    "client": 753,
+    "loading": false,
+    "overflow": [
+      {
+        "cls": "flex items-center shrink-0",
+        "right": 778,
+        "tag": "DIV",
+        "text": "进入算力台"
+      },
+      {
+        "cls": "px-4 py-2 text-[13px] font-medium text-white bg-[#0F172A] hover:bg-[#1D4ED8] rounded-sm transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8] focus-visible:ring-offset-2",
+        "right": 778,
+        "tag": "BUTTON",
+        "text": "进入算力台"
+      }
+    ],
+    "scroll": 778,
+    "width": 768
+  },
+  {
+    "route": "/literacy",
+    "brokenImages": [],
+    "client": 1009,
+    "loading": false,
+    "overflow": [],
+    "scroll": 1009,
+    "width": 1024
+  },
+  {
+    "route": "/literacy",
+    "brokenImages": [],
+    "client": 1425,
+    "loading": false,
+    "overflow": [],
+    "scroll": 1425,
+    "width": 1440
+  },
+  {
+    "route": "/gear",
+    "brokenImages": [],
+    "client": 305,
+    "loading": false,
+    "overflow": [
+      {
+        "cls": "flex items-center shrink-0",
+        "right": 338,
+        "tag": "DIV",
+        "text": "进入算力台"
+      },
+      {
+        "cls": "px-4 py-2 text-[13px] font-medium text-white bg-[#0F172A] hover:bg-[#1D4ED8] rounded-sm transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8] focus-visible:ring-offset-2",
+        "right": 338,
+        "tag": "BUTTON",
+        "text": "进入算力台"
+      }
+    ],
+    "scroll": 338,
+    "width": 320
+  },
+  {
+    "route": "/gear",
+    "brokenImages": [],
+    "client": 360,
+    "loading": false,
+    "overflow": [],
+    "scroll": 360,
+    "width": 375
+  },
+  {
+    "route": "/gear",
+    "brokenImages": [],
+    "client": 753,
+    "loading": false,
+    "overflow": [
+      {
+        "cls": "flex items-center shrink-0",
+        "right": 778,
+        "tag": "DIV",
+        "text": "进入算力台"
+      },
+      {
+        "cls": "px-4 py-2 text-[13px] font-medium text-white bg-[#0F172A] hover:bg-[#1D4ED8] rounded-sm transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8] focus-visible:ring-offset-2",
+        "right": 778,
+        "tag": "BUTTON",
+        "text": "进入算力台"
+      }
+    ],
+    "scroll": 778,
+    "width": 768
+  },
+  {
+    "route": "/gear",
+    "brokenImages": [],
+    "client": 1009,
+    "loading": false,
+    "overflow": [],
+    "scroll": 1009,
+    "width": 1024
+  },
+  {
+    "route": "/gear",
+    "brokenImages": [],
+    "client": 1425,
+    "loading": false,
+    "overflow": [],
+    "scroll": 1425,
+    "width": 1440
+  },
+  {
+    "route": "/compute",
+    "brokenImages": [],
+    "client": 305,
+    "loading": false,
+    "overflow": [
+      {
+        "cls": "flex items-center shrink-0",
+        "right": 338,
+        "tag": "DIV",
+        "text": "进入算力台"
+      },
+      {
+        "cls": "px-4 py-2 text-[13px] font-medium text-white bg-[#0F172A] hover:bg-[#1D4ED8] rounded-sm transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8] focus-visible:ring-offset-2",
+        "right": 338,
+        "tag": "BUTTON",
+        "text": "进入算力台"
+      },
+      {
+        "cls": "flex items-center gap-2 text-[11.5px] font-mono text-[#475569]",
+        "right": 374,
+        "tag": "DIV",
+        "text": "ROUTE TELEMETRY|点击通道筛选全网曲线：全网汇总FASTSMARTCODEVISION"
+      },
+      {
+        "cls": "inline-flex items-center gap-1",
+        "right": 374,
+        "tag": "DIV",
+        "text": "全网汇总FASTSMARTCODEVISION"
+      },
+      {
+        "cls": "px-2 py-0.5 text-[11px] font-mono font-semibold rounded-sm transition-colors cursor-pointer text-[#475569] hover:text-[#1D4ED8]",
+        "right": 374,
+        "tag": "BUTTON",
+        "text": "VISION"
+      }
+    ],
+    "scroll": 374,
+    "width": 320
+  },
+  {
+    "route": "/compute",
+    "brokenImages": [],
+    "client": 360,
+    "loading": false,
+    "overflow": [],
+    "scroll": 374,
+    "width": 375
+  },
+  {
+    "route": "/compute",
+    "brokenImages": [],
+    "client": 753,
+    "loading": false,
+    "overflow": [
+      {
+        "cls": "flex items-center shrink-0",
+        "right": 778,
+        "tag": "DIV",
+        "text": "进入算力台"
+      },
+      {
+        "cls": "px-4 py-2 text-[13px] font-medium text-white bg-[#0F172A] hover:bg-[#1D4ED8] rounded-sm transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8] focus-visible:ring-offset-2",
+        "right": 778,
+        "tag": "BUTTON",
+        "text": "进入算力台"
+      }
+    ],
+    "scroll": 778,
+    "width": 768
+  },
+  {
+    "route": "/compute",
+    "brokenImages": [],
+    "client": 1009,
+    "loading": false,
+    "overflow": [],
+    "scroll": 1009,
+    "width": 1024
+  },
+  {
+    "route": "/compute",
+    "brokenImages": [],
+    "client": 1425,
+    "loading": false,
+    "overflow": [],
+    "scroll": 1425,
+    "width": 1440
+  }
+]

@@ -1,0 +1,166 @@
+/* 四栏目入口板块（< 1344px）—— 装甲铭牌 */
+.pillar-portals {
+  padding: 0 var(--gutter);
+  background: #fff;
+}
+
+.pillar-portals-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+  border-top: 0;
+}
+
+.pillar-card {
+  --pc: var(--blue);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 154px;
+  padding: 1rem 1.05rem 0.9rem;
+  border: 0;
+  background:
+    linear-gradient(180deg, #ffffff 0%, #f8fafd 100%);
+  text-align: left;
+  overflow: hidden;
+  transition:
+    background-color var(--dur) var(--ease),
+    color var(--dur) var(--ease);
+}
+
+.pillar-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 3px;
+  background: var(--pc);
+}
+
+.pillar-card--yellow { --pc: #b7791f; }
+.pillar-card--red { --pc: #b4232a; }
+.pillar-card--white { --pc: var(--ink); }
+
+.pillar-card:hover {
+  background: var(--ink);
+  color: #fff;
+}
+
+.pillar-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.56rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--pc);
+}
+
+.pillar-card:hover .pillar-card-top {
+  color: var(--blue-glow);
+}
+
+.pillar-card-ticks {
+  display: flex;
+  gap: 3px;
+}
+
+.pillar-card-ticks i {
+  display: block;
+  width: 4px;
+  height: 4px;
+  background: currentColor;
+}
+
+.pillar-card-ticks i:nth-child(2) { opacity: 0.5; }
+.pillar-card-ticks i:nth-child(3) { opacity: 0.25; }
+
+.pillar-card-body {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.pillar-card-name {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  color: var(--ink);
+}
+
+.pillar-card:hover .pillar-card-name {
+  color: #fff;
+}
+
+.pillar-card-description {
+  display: block;
+  margin-top: 0.35rem;
+  font-size: 0.72rem;
+  line-height: 1.5;
+  color: var(--mute);
+}
+
+.pillar-card:hover .pillar-card-description {
+  color: #9fb1cb;
+}
+
+.pillar-card-icon {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  flex: none;
+  border: 1px solid color-mix(in srgb, var(--pc) 40%, transparent);
+  color: var(--pc);
+}
+
+.pillar-card:hover .pillar-card-icon {
+  border-color: rgba(255, 255, 255, 0.35);
+  color: var(--blue-glow);
+}
+
+.pillar-card-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 0.55rem;
+  border-top: 1px solid var(--line-faint);
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--mute);
+}
+
+.pillar-card:hover .pillar-card-bottom {
+  border-top-color: rgba(255, 255, 255, 0.18);
+  color: #c7d6ee;
+}
+
+.pillar-card:hover .pillar-card-bottom svg {
+  transform: translate(2px, -2px);
+}
+
+.pillar-card-bottom svg {
+  transition: transform var(--dur) var(--ease);
+}
+
+@media (min-width: 48rem) and (max-width: 83.99rem) {
+  .pillar-card {
+    min-height: 170px;
+    padding: 1.15rem 1.3rem 1rem;
+  }
+
+  .pillar-card-name {
+    font-size: 1.7rem;
+  }
+}

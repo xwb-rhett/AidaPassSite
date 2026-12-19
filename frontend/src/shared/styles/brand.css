@@ -1,0 +1,720 @@
+/* =========================================================================
+   AIDA·PASS 品牌页模块：首页、内容阵列、索引叠、机库、能量模块
+   以白色装甲为底，深色只用于文字与极小面积的结构标记。
+   ========================================================================= */
+
+.ap-home {
+  --home-divider: var(--line-soft);
+  overflow: hidden;
+}
+
+.ap-home > section {
+  border-bottom: 1px solid var(--home-divider);
+}
+
+.ap-label--user { color: var(--blue); }
+
+/* -------------------------------------------------------------------------
+   内容阵列
+   ------------------------------------------------------------------------- */
+.ap-story-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.ap-story {
+  overflow: hidden;
+}
+
+.ap-story-media {
+  display: block;
+  aspect-ratio: 16 / 10;
+}
+
+.ap-story-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.ap-story-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  flex: 1;
+  padding: 1.25rem 1.3rem 1.35rem;
+}
+
+.ap-story-copy h3 {
+  margin: 0.55rem 0 0.6rem;
+  font-size: clamp(1.12rem, 1.5vw, 1.32rem);
+  font-weight: 700;
+  line-height: 1.42;
+  letter-spacing: -0.02em;
+}
+
+.ap-story-copy p {
+  margin: 0 0 0.9rem;
+  font-size: 0.86rem;
+  line-height: 1.8;
+  color: var(--body-text);
+}
+
+.ap-story-copy .ap-action {
+  margin-top: auto;
+}
+
+.ap-title-link,
+.ap-brand a.ap-title-link {
+  color: inherit;
+  text-decoration: none;
+  transition: color 160ms var(--ease);
+}
+
+.ap-title-link:hover {
+  color: var(--blue);
+}
+
+.ap-feed-grid > .ap-story:first-child {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 1.08fr 1fr;
+  align-items: stretch;
+}
+
+.ap-feed-grid > .ap-story:first-child .ap-story-media {
+  aspect-ratio: auto;
+  height: 100%;
+  min-height: 340px;
+}
+
+.ap-feed-grid > .ap-story:first-child .ap-story-copy {
+  justify-content: center;
+  padding: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.ap-feed-grid > .ap-story:first-child h3 {
+  font-size: clamp(1.4rem, 2.4vw, 2rem);
+  line-height: 1.3;
+}
+
+.ap-feed-grid > .ap-story:first-child p {
+  font-size: 0.95rem;
+  max-width: 46ch;
+}
+
+.ap-feed-grid > .ap-story:first-child .ap-story-copy .ap-action {
+  margin-top: 0.75rem;
+}
+
+@media (max-width: 63.99rem) {
+  .ap-feed-grid > .ap-story:first-child {
+    grid-template-columns: 1fr;
+  }
+
+  .ap-feed-grid > .ap-story:first-child .ap-story-media {
+    aspect-ratio: 16 / 9;
+    min-height: 0;
+  }
+}
+
+@media (max-width: 47.99rem) {
+  .ap-story-grid {
+    grid-template-columns: 1fr;
+    gap: 1.1rem;
+  }
+}
+
+/* -------------------------------------------------------------------------
+   机库装备阵列
+   ------------------------------------------------------------------------- */
+.ap-gear-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.ap-gear {
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border: 1px solid var(--line);
+  transition: border-color var(--dur) var(--ease);
+}
+
+.ap-gear:hover {
+  border-color: rgba(15, 23, 42, 0.42);
+}
+
+.ap-gear-number {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 1rem;
+  border-bottom: 1px solid var(--line-soft);
+  background: var(--surface);
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--mute);
+}
+
+.ap-gear .ap-story-copy {
+  padding: 1.25rem 1.3rem 1.4rem;
+}
+
+.ap-gear .ap-story-copy h3 {
+  margin: 0.4rem 0 0.5rem;
+  font-size: clamp(1.15rem, 1.7vw, 1.45rem);
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.ap-history-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.9rem 0;
+  border-bottom: 1px solid var(--line-soft);
+  font-size: 0.9rem;
+}
+
+.ap-history-row button {
+  min-height: 38px;
+  padding: 0.35rem 0.8rem;
+  border: 1px solid var(--line);
+  background: #fff;
+  color: var(--body-text);
+  font-size: 0.8rem;
+}
+
+.ap-history-row button:hover {
+  border-color: var(--ink);
+  color: var(--ink);
+}
+
+@media (max-width: 47.99rem) {
+  .ap-gear-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* -------------------------------------------------------------------------
+   首页装备主推（Z1）
+   ------------------------------------------------------------------------- */
+.home-gear {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  background:
+    linear-gradient(180deg, #ffffff 0%, #f4f7fb 100%);
+  color: var(--text);
+  border-bottom: 1px solid var(--line-soft);
+  overflow: hidden;
+}
+
+.home-gear::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, rgba(15, 23, 42, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 23, 42, 0.045) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(120% 100% at 20% 50%, #000 0%, transparent 80%);
+}
+
+.home-gear-copy {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  padding: clamp(2rem, 4vw, 3.5rem) var(--gutter);
+}
+
+.home-gear h2 {
+  margin: 0.6rem 0 0.35rem;
+  font-size: clamp(2.3rem, 4.6vw, 4rem);
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: -0.05em;
+  color: var(--ink);
+}
+
+.home-gear h2 span {
+  color: var(--blue);
+}
+
+.home-gear-sub {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1rem, 1.7vw, 1.3rem);
+  font-weight: 600;
+  color: var(--body-text);
+}
+
+.home-gear-desc {
+  max-width: 38ch;
+  margin: 0.75rem 0 0;
+  font-size: 0.88rem;
+  line-height: 1.85;
+  color: var(--body-text);
+}
+
+.home-gear-specs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0;
+  width: 100%;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.home-gear-specs li {
+  display: grid;
+  gap: 0.2rem;
+  padding: 0.85rem 0.9rem 0.85rem 0;
+  border-right: 1px solid var(--line);
+}
+
+.home-gear-specs li:last-child {
+  border-right: 0;
+}
+
+.home-gear-specs li + li {
+  padding-left: 0.9rem;
+}
+
+.home-gear-specs strong {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.home-gear-specs span {
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: var(--mute);
+}
+
+.home-gear-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.25rem;
+  margin-top: 1.5rem;
+}
+
+.home-gear-price {
+  font-size: 0.8125rem;
+  color: var(--mute);
+}
+
+.home-gear-visual {
+  position: relative;
+  min-height: clamp(390px, 35vw, 510px);
+  overflow: hidden;
+  border-left: 1px solid var(--line-soft);
+  background: #fff;
+}
+
+.home-gear-visual img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+[data-theme="dark"] .home-gear { background: var(--reading-wash); }
+[data-theme="dark"] .home-gear-visual {
+  isolation: isolate;
+  background: radial-gradient(ellipse at center, #e5eaf3, #a8b5c9);
+}
+[data-theme="dark"] .home-gear-visual img { mix-blend-mode: darken; }
+[data-theme="dark"] .ap-console-visual { background: var(--surface); }
+
+@media (max-width: 63.99rem) {
+  .home-gear {
+    grid-template-columns: 1fr;
+  }
+
+  .home-gear-visual {
+    min-height: 0;
+    height: clamp(244px, 74vw, 380px);
+    border-left: 0;
+    order: -1;
+  }
+}
+
+@media (max-width: 47.99rem) {
+  .home-gear-specs {
+    grid-template-columns: 1fr;
+  }
+
+  .home-gear-specs li,
+  .home-gear-specs li + li {
+    padding: 0.7rem 0;
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .home-gear-specs li:last-child {
+    border-bottom: 0;
+  }
+}
+
+/* -------------------------------------------------------------------------
+   能量模块（首页）
+   ------------------------------------------------------------------------- */
+.ap-console {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  background: var(--surface);
+  color: var(--text);
+}
+
+.ap-console-visual {
+  position: relative;
+  min-width: 0;
+  min-height: 380px;
+  overflow: hidden;
+  background: #e9eff7;
+}
+
+.ap-console-visual .ap-media {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  margin: 0;
+  border: 0;
+}
+
+.ap-console-visual .ap-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.ap-console-visual .ap-media::after {
+  display: none;
+}
+
+.ap-console-visual .ap-media figcaption {
+  position: absolute;
+  right: 0.75rem;
+  bottom: 0.75rem;
+  z-index: 2;
+  padding: 0.25rem 0.5rem;
+  background: rgba(255, 255, 255, 0.9);
+  color: var(--body-text);
+  border: 1px solid var(--line);
+  font-family: var(--font-mono);
+  font-size: 0.54rem;
+  letter-spacing: 0.1em;
+}
+
+.ap-console-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 1.1rem 1.2rem;
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text);
+  pointer-events: none;
+}
+
+.ap-console-body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 0.6rem;
+  min-width: 0;
+  padding: clamp(2rem, 4vw, 3.25rem) var(--gutter);
+  border-left: 1px solid var(--line);
+  background: var(--plate);
+}
+
+.ap-console-body h2 {
+  margin: 0.35rem 0 0;
+  font-size: clamp(1.7rem, 3vw, 2.5rem);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+}
+
+.ap-console-body p {
+  margin: 0;
+  max-width: 40ch;
+  font-size: 0.9rem;
+  line-height: 1.8;
+  color: var(--body-text);
+}
+
+.ap-console-body .ap-kicker svg {
+  color: var(--blue);
+}
+
+.ap-energy-ticket {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  width: 100%;
+  margin-top: 0.9rem;
+  padding: 1rem 1.1rem;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--yellow);
+  background: var(--surface);
+}
+
+.ap-energy-ticket-icon {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  flex: none;
+  border: 1px solid var(--line);
+  background: #fff;
+  color: #8a5a00;
+}
+
+.ap-energy-ticket > div {
+  display: grid;
+  gap: 0.2rem;
+  flex: 1;
+  min-width: 0;
+}
+
+.ap-energy-ticket .ap-label {
+  color: #8a5a00;
+}
+
+.ap-energy-ticket strong {
+  font-size: 0.98rem;
+  color: var(--ink);
+}
+
+.ap-energy-ticket > div > span:last-child {
+  font-size: 0.74rem;
+  color: var(--mute);
+}
+
+.ap-energy-ticket-status {
+  flex: none;
+  padding: 0.25rem 0.5rem;
+  border: 1px solid #e8c47a;
+  background: #fff8e8;
+  color: #8a5a00;
+  font-family: var(--font-mono);
+  font-size: 0.56rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.ap-energy-preview-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  width: 100%;
+  margin-top: 0.75rem;
+}
+
+.ap-energy-preview-footer > span {
+  font-size: 0.8125rem;
+  color: var(--mute);
+}
+
+.ap-console-body .ap-filters {
+  margin-top: 0.25rem;
+}
+
+.ap-console-body .ap-filters button {
+  font-size: 0.76rem;
+}
+
+.ap-console-body .ap-action {
+  color: var(--blue);
+}
+
+/* 充能环 */
+.ap-charging-overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.ap-charging-ring {
+  transform-origin: 836px 450px;
+  opacity: 0.42;
+  animation: ap-charging-orbit 26s linear infinite;
+}
+
+@keyframes ap-charging-orbit {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 63.99rem) {
+  .ap-console {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ap-console-visual {
+    min-height: 0;
+    aspect-ratio: 16 / 9;
+  }
+
+  .ap-console-body {
+    border-left: 0;
+    border-top: 1px solid var(--line);
+    padding: 1.75rem var(--gutter) 2rem;
+  }
+}
+
+/* 整备面板指标（装备页） */
+.ap-indicators {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+  width: 100%;
+  margin-top: 1.25rem;
+  padding-top: 1.1rem;
+  border-top: 1px solid var(--line);
+}
+
+.ap-indicators > div {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--mute);
+}
+
+.ap-indicators .ap-indicator-index {
+  display: block;
+  margin-bottom: 0.3rem;
+  font-size: 0.66rem;
+  color: var(--blue);
+}
+
+.ap-indicator-track {
+  height: 3px;
+  margin-top: 0.55rem;
+  background: var(--surface-2);
+}
+
+.ap-indicator-track i {
+  display: block;
+  height: 100%;
+  background: var(--blue);
+}
+
+.ap-indicators > div:nth-child(2) .ap-indicator-track i {
+  background: var(--yellow);
+}
+
+.ap-indicators > div:nth-child(3) .ap-indicator-track i {
+  background: var(--red);
+}
+
+/* -------------------------------------------------------------------------
+   玩家社区引导条
+   ------------------------------------------------------------------------- */
+.ap-community {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: clamp(1.25rem, 3vw, 2.25rem);
+  align-items: start;
+  padding: clamp(2rem, 3.5vw, 3rem) var(--gutter);
+  border-bottom: 1px solid var(--line-soft);
+  background: var(--blue-soft);
+}
+
+.ap-community > svg {
+  width: 40px;
+  height: 40px;
+  flex: none;
+  padding: 0.6rem;
+  border: 1px solid rgba(29, 78, 216, 0.32);
+  color: var(--blue);
+}
+
+.ap-community h2 {
+  margin: 0.5rem 0 0.5rem;
+  font-size: clamp(1.35rem, 2.2vw, 1.9rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+.ap-community p {
+  max-width: 62ch;
+  margin: 0 0 0.5rem;
+  font-size: 0.88rem;
+}
+
+/* -------------------------------------------------------------------------
+   首页章节间距
+   ------------------------------------------------------------------------- */
+.ap-home .ap-section {
+  padding-block: clamp(2.25rem, 4vw, 3.5rem);
+}
+
+.ap-home .ap-head {
+  margin-bottom: 1.5rem;
+}
+
+@media (max-width: 47.99rem) {
+  .ap-home .ap-section {
+    padding-inline: var(--gutter);
+  }
+}
+
+/* -------------------------------------------------------------------------
+   首页能力模块的外框
+   ------------------------------------------------------------------------- */
+.ability-spotlight {
+  border-bottom: 1px solid var(--line-soft);
+}
+
+/* 索引叠：宽屏用横向叠卡，窄屏用装甲铭牌 */
+.home-deck--wide {
+  display: none;
+}
+
+@media (min-width: 84rem) and (min-height: 41rem) {
+  .home-deck--wide {
+    display: block;
+  }
+
+  .home-deck--compact {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ap-charging-ring {
+    animation: none;
+  }
+}

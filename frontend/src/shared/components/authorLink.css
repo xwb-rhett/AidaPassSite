@@ -1,0 +1,65 @@
+.ap-brand a.ap-author {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+  max-width: 100%;
+  min-height: 34px;
+  color: var(--ink);
+  font-weight: 550;
+  text-align: left;
+  vertical-align: middle;
+}
+.ap-brand .ap-author-name {
+  overflow-wrap: anywhere;
+}
+.ap-brand a.ap-author:hover {
+  color: var(--blue);
+}
+.ap-brand a.ap-author:hover .ap-author-name {
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+.ap-author .ap-plate {
+  flex: none;
+  font-size: 0.6875rem;
+}
+.ap-author-avatar {
+  flex: none;
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  color: white;
+  background: var(--action, var(--blue));
+  overflow: hidden;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1;
+}
+.ap-author-avatar img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ap-brand .ap-author {
+    transition: color var(--motion-fast);
+  }
+  .ap-author-avatar {
+    transition: transform 0.23s var(--ease);
+  }
+  .ap-author:hover .ap-author-avatar {
+    transform: scale(1.06);
+  }
+}
+@media (pointer: coarse), (max-width: 767px) {
+  .ap-brand a.ap-author {
+    min-width: 44px;
+    min-height: 44px;
+  }
+}

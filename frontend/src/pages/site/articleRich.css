@@ -1,0 +1,166 @@
+/* The same typographic and image rules apply in the editor, mobile proof and reader. */
+:is(.write-body, .ap-article-body) :is(strong, b) {
+  font-weight: 700;
+}
+:is(.write-body, .ap-article-body) :is(em, i) {
+  font-style: italic;
+}
+:is(.write-body, .ap-article-body) a[href] {
+  color: var(--blue, #2358d3);
+  text-underline-offset: 0.18em;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  overflow-wrap: anywhere;
+}
+:is(.write-body, .ap-article-body) a[href]:hover {
+  text-decoration-thickness: 2px;
+}
+.ap-article-body ol {
+  margin-block: 1em;
+  padding-left: 1.6em;
+  color: var(--body-text);
+  list-style: decimal;
+  line-height: 1.95;
+}
+.ap-article-body ol li::marker {
+  font-variant-numeric: tabular-nums;
+}
+:is(.write-body, .ap-article-body) :not(pre) > code {
+  font: 500 0.87em/1.5 var(--font-mono, monospace);
+  color: #2148ad;
+  background: #edf2fe;
+  padding: 0.11em 0.3em;
+  border-radius: 0.34em;
+  overflow-wrap: anywhere;
+}
+html[data-theme="dark"] :is(.write-body, .ap-article-body) :not(pre) > code {
+  color: var(--blue);
+  background: var(--blue-soft);
+}
+:is(.write-body, .ap-article-body) pre {
+  max-width: 100%;
+  margin: 1.2em 0;
+  padding: 1.05em 1.25em;
+  border-radius: 0.8em;
+  background: #152035;
+  color: #edf3ff;
+  overflow-x: auto;
+  white-space: pre;
+  font: 400 0.87em/1.77 var(--font-mono, monospace);
+  font-variant-ligatures: none;
+  tab-size: 2;
+  cursor: text;
+  text-align: left;
+  direction: ltr;
+}
+:is(.write-body, .ap-article-body) pre[data-lang]:not([data-lang=""])::before {
+  content: attr(data-lang);
+  display: block;
+  margin-bottom: 0.8em;
+  color: #bdcce7;
+  font: 500 0.86em var(--font-sans, sans-serif);
+  user-select: none;
+}
+:is(.write-body, .ap-article-body) pre code {
+  color: inherit;
+  font: inherit;
+  padding: 0;
+  background: none;
+  white-space: inherit;
+}
+.ap-article-body pre .ap-token-comment {
+  color: #afbed7;
+}
+.ap-article-body pre .ap-token-keyword {
+  color: #bca4fd;
+}
+.ap-article-body pre .ap-token-string {
+  color: #96e6bf;
+}
+.ap-article-body pre .ap-token-number {
+  color: #ffcc8e;
+}
+.write-phone-article .ap-article-body pre {
+  font-size: 11.5px;
+  padding: 0.8em 1em;
+}
+.write-phone-article .ap-article-body ol {
+  margin: 0.35em 0;
+  font-size: 0.79rem;
+  line-height: 1.82;
+}
+:is(.write-body, .ap-article-body) .ap-article-gallery {
+  display: grid;
+  align-items: start;
+  gap: 0.65em;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  clear: both;
+  margin: 1.1em 0;
+}
+:is(.write-body, .ap-article-body)
+  .ap-article-gallery:has(> :nth-child(3):last-child),
+:is(.write-body, .ap-article-body) .ap-article-gallery:has(> :nth-child(6)) {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+:is(.write-body, .ap-article-body) .ap-article-gallery:has(> :only-child) {
+  grid-template-columns: minmax(0, 1fr);
+}
+:is(.write-body, .ap-article-body) .ap-article-gallery > .ap-article-img {
+  margin: 0;
+  min-width: 0;
+  width: 100% !important;
+}
+.write-phone-article .ap-article-body .ap-article-gallery {
+  gap: 0.4em;
+}
+.write-body [data-gallery] [data-img] {
+  cursor: pointer;
+}
+.ap-article-body .ap-img-wrap[role="heading"] > span {
+  font-weight: 700;
+  font-size: 1.32em;
+  line-height: 1.4;
+  color: var(--ink);
+}
+.ap-article-body .ap-img-wrap[role="heading"][aria-level="3"] > span {
+  font-size: 1.15em;
+}
+.ap-article-body li.ap-img-wrap {
+  display: list-item;
+}
+:is(.write-body, .ap-article-body)
+  .ap-article-img-box:is([data-rotation="90"], [data-rotation="270"]) {
+  position: relative;
+  container-type: size;
+  width: 100%;
+  aspect-ratio: 1;
+}
+:is(.write-body, .ap-article-body)
+  .ap-article-img-box:is([data-rotation="90"], [data-rotation="270"])
+  > img {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+  width: 100cqb;
+  height: 100cqi;
+  max-width: none;
+  max-height: none;
+  object-fit: cover;
+}
+.ap-article-img-box > img[data-rotation="90"] {
+  rotate: 90deg;
+}
+.ap-article-img-box > img[data-rotation="270"] {
+  rotate: 270deg;
+}
+.ap-article-img-box > img[data-rotation="180"] {
+  rotate: 180deg;
+}
+.ap-article-img-box[data-ratio="auto"]:not(
+    [data-rotation="90"],
+    [data-rotation="270"]
+  )
+  > img {
+  height: auto;
+}

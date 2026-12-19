@@ -1,0 +1,519 @@
+/* Scoped to the native image dialog. Keep focus and the scrollable region inside it. */
+body:has(.ip-dialog[open]) {
+  overflow: hidden;
+}
+dialog.ip-dialog.write-dialog {
+  display: none;
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(910px, calc(100vw - 40px));
+  height: fit-content;
+  padding: 0;
+  border: 0;
+  max-width: none;
+  max-height: calc(100dvh - 40px);
+  border-radius: 20px;
+  background: var(--plate);
+  color: var(--wc-heading, #17233b);
+  overflow: hidden;
+  box-shadow:
+    0 28px 95px -30px #13274873,
+    0 3px 15px #1623470a;
+  font-size: 14px;
+  line-height: 1.55;
+  text-align: left;
+}
+dialog.ip-dialog.write-dialog[open] {
+  display: block;
+}
+dialog.ip-dialog.write-dialog:has(.ip-drop) {
+  width: min(580px, calc(100vw - 40px));
+}
+.ip-dialog::backdrop {
+  background: var(--wc-overlay, #0c19345e);
+  backdrop-filter: blur(5px);
+}
+.ip-panel {
+  width: 100%;
+  max-height: calc(100dvh - 40px);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+.ip-panel[data-dragging]::after {
+  content: "松开添加图片";
+  z-index: 3;
+  position: absolute;
+  inset: 8px;
+  border: 2px dashed var(--wc-accent, #5482ed);
+  border-radius: 14px;
+  color: var(--blue);
+  background: var(--wc-selected, #f1f6ffed);
+  pointer-events: none;
+  display: grid;
+  place-items: center;
+  font-size: 20px;
+  font-weight: 650;
+}
+.ip-dialog .ip-head,
+.ip-dialog .ip-foot {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 15px 25px;
+  flex-shrink: 0;
+}
+.ip-dialog .ip-head {
+  border-bottom: 1px solid var(--wc-divider, #e7ecf3);
+}
+.ip-head span,
+.ip-foot span {
+  color: var(--wc-muted, #627189);
+  font-size: 13px;
+}
+.ip-head > button {
+  margin-left: auto;
+}
+.ip-dialog .ip-head h2 {
+  margin: 0;
+  font-size: 20px;
+  line-height: 1.4;
+  letter-spacing: -0.02em;
+  font-weight: 650;
+}
+.ip-dialog .ip-foot {
+  justify-content: flex-end;
+  border-top: 1px solid var(--wc-divider, #e7ecf3);
+}
+.ip-dialog .ip-foot span {
+  margin-right: auto;
+}
+.ip-dialog .ip-foot button {
+  min-height: 42px;
+  border-radius: 10px;
+  white-space: nowrap;
+  font-size: 14px;
+  padding: 0 20px;
+  font-weight: 600;
+}
+.ip-dialog .ip-foot .ap-primary {
+  background: var(--action, var(--blue, #2054d7));
+  color: white;
+  border: 1px solid transparent;
+}
+.ip-dialog .ip-foot .ap-secondary {
+  border: 1px solid var(--wc-border, #d5dce6);
+  background: var(--paper);
+  color: var(--wc-label, #374561);
+  box-shadow: none;
+}
+.ip-dialog .ip-foot .ap-secondary:hover:not(:disabled) {
+  border-color: var(--wc-accent, #bbc8dd);
+  background: var(--wc-hover, #f7faff);
+  color: var(--blue);
+}
+.ip-dialog button:disabled,
+.ip-dialog fieldset:disabled {
+  opacity: 0.55;
+  cursor: wait;
+}
+.ip-dialog button:not(:disabled) {
+  cursor: pointer;
+}
+.ip-dialog .ip-scroll {
+  display: block;
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+  border: 0;
+  padding: 25px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.ip-dialog .ip-layout {
+  display: grid;
+  grid-template-columns: 1.38fr 1fr;
+  align-items: start;
+  gap: 30px;
+}
+.ip-dialog .ip-drop {
+  width: 100%;
+  border: 1.5px dashed var(--wc-border, #b9c9e4);
+  border-radius: 14px;
+  min-height: min(280px, 47dvh);
+  background: var(--wc-inset, #f8faff);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 22px;
+  gap: 8px;
+  color: var(--wc-muted, #53647c);
+}
+.ip-dialog .ip-drop:focus-visible {
+  outline-offset: 4px;
+  border-radius: 14px;
+}
+.ip-dialog .ip-drop:hover {
+  background: var(--wc-selected, #f1f6ff);
+  border-color: var(--wc-accent, #7da4ff);
+}
+.ip-dialog .ip-drop span:first-child {
+  background: var(--wc-selected, #e8efff);
+  color: var(--blue);
+  display: grid;
+  place-items: center;
+  border-radius: 15px;
+  width: 54px;
+  height: 54px;
+  margin-bottom: 5px;
+}
+.ip-drop strong {
+  font-size: 18px;
+  color: var(--wc-heading, #132443);
+}
+.ip-drop span {
+  font-size: 14px;
+}
+.ip-drop small,
+.ip-hint {
+  font-size: 12px;
+  line-height: 1.75;
+  color: var(--wc-muted, #5b6a82);
+}
+.ip-media,
+.ip-options {
+  min-width: 0;
+}
+.ip-mat {
+  border-radius: 13px;
+  background: var(--wc-inset, #f2f5fa);
+  border: 1px solid var(--wc-divider, #e3e9f1);
+  padding: 15px;
+}
+.ip-stage {
+  height: clamp(192px, 34dvh, 332px);
+  position: relative;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+.ip-frame {
+  position: absolute;
+  overflow: hidden;
+  border-radius: 6px;
+  user-select: none;
+}
+.ip-dialog .ip-frame img {
+  position: absolute;
+  max-width: none;
+  max-height: none;
+  pointer-events: none;
+  user-select: none;
+}
+.ip-frame[data-editing] {
+  touch-action: none;
+  cursor: grab;
+  border-radius: 2px;
+}
+.ip-frame[data-editing]:active {
+  cursor: grabbing;
+}
+.ip-frame:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: -3px;
+}
+.ip-grid {
+  position: absolute;
+  pointer-events: none;
+  inset: 0;
+  z-index: 2;
+  background:
+    linear-gradient(90deg, transparent calc(100% - 1px), #fff8 1px) 0 0/33.333%
+      100%,
+    linear-gradient(transparent calc(100% - 1px), #fff8 1px) 0 0/100% 33.333%;
+  box-shadow: inset 0 0 0 1px #ffffffd6;
+}
+.ip-actions,
+.ip-zoom,
+.ip-strip,
+.ip-row {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+.ip-actions {
+  margin-top: 10px;
+}
+.ip-dialog .ip-actions button,
+.ip-dialog .ip-icon,
+.ip-dialog .ip-row button,
+.ip-dialog .ip-strip button {
+  border: 0;
+  background: transparent;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 13px;
+  line-height: 1.35;
+  min-height: 38px;
+  padding: 0 10px;
+  border-radius: 9px;
+  color: var(--wc-label, #3d4b63);
+  white-space: nowrap;
+}
+.ip-dialog .ip-actions .ip-icon:first-of-type,
+.ip-dialog .ip-actions button:not(.ip-icon) + .ip-icon {
+  margin-left: auto;
+}
+.ip-dialog .ip-actions .ip-icon,
+.ip-dialog .ip-icon {
+  width: 38px;
+  flex-shrink: 0;
+  padding: 0;
+}
+.ip-actions .ip-suffix {
+  margin-left: -6px;
+}
+.ip-dialog .ip-actions button:hover,
+.ip-dialog .ip-icon:hover {
+  background: var(--wc-hover, #f1f5fc);
+  color: var(--blue);
+}
+.ip-dialog .ip-actions button[aria-pressed="true"] {
+  background: var(--wc-selected, #e9f0ff);
+  color: var(--blue);
+}
+.ip-dialog .ip-strip {
+  gap: 9px;
+  max-width: 100%;
+  padding: 4px 2px 8px;
+  margin-top: 10px;
+  overflow: auto;
+  scrollbar-width: thin;
+}
+.ip-dialog .ip-strip button {
+  flex: none;
+  width: 54px;
+  height: 50px;
+  border: 1px solid var(--wc-border, #d7e1ef);
+  padding: 3px;
+}
+.ip-dialog .ip-strip img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 6px;
+}
+.ip-dialog .ip-strip button[aria-pressed="true"] {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 1px var(--blue);
+}
+.ip-strip button:last-child {
+  border-style: dashed;
+}
+.ip-zoom {
+  margin-top: 5px;
+  padding: 0 6px;
+  gap: 12px;
+  color: var(--wc-muted, #4f627a);
+}
+.ip-zoom span {
+  min-width: 40px;
+  text-align: right;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.ip-zoom input[type="range"],
+.ip-width input[type="range"] {
+  min-width: 0;
+  flex: 1;
+  height: 20px;
+  width: 100%;
+  margin: 0;
+  cursor: pointer;
+  accent-color: var(--blue);
+}
+.ip-options {
+  display: grid;
+  gap: 19px;
+  color: var(--wc-label, #253550);
+}
+.ip-options h3,
+.ip-caption > span,
+.ip-width > span {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  margin: 0 0 9px;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.ip-options b {
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 550;
+  color: var(--blue);
+  margin-left: auto;
+}
+.ip-dialog .ip-row button {
+  background: var(--paper);
+  min-width: 0;
+  flex: 1;
+  border: 1px solid var(--wc-border, #dae2ef);
+  font-weight: 500;
+}
+.ip-dialog .ip-row button:hover {
+  border-color: var(--wc-accent, #a5bce5);
+}
+.ip-dialog .ip-row button[aria-pressed="true"] {
+  background: var(--wc-selected, #eef3ff);
+  border-color: var(--wc-accent, #83a6fb);
+  color: var(--blue);
+  font-weight: 600;
+}
+.ip-options .ip-ratios {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+}
+.ip-ratios button {
+  font-variant-numeric: tabular-nums;
+}
+.ip-caption small {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--wc-muted, #67758d);
+  margin-left: 9px;
+}
+.ip-caption .write-input {
+  max-width: none;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 9px 12px;
+  min-height: 42px;
+  background: var(--paper);
+  border: 1px solid var(--wc-border, #d5deeb);
+  border-radius: 9px;
+  color: var(--wc-heading, #1d2a41);
+  outline: 0;
+  font-size: 14px;
+  font-family: inherit;
+}
+.ip-dialog .ip-caption .write-input:focus-visible {
+  box-shadow: 0 0 0 3px #2862ff14;
+  border-color: var(--wc-accent, #82aaff);
+  outline: none;
+}
+.ip-dialog .ip-error {
+  color: var(--wc-danger, #b12f29);
+  background: var(--wc-danger-soft, #fff5f4);
+  padding: 10px 24px;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 800px) {
+  dialog.ip-dialog.write-dialog {
+    width: min(510px, calc(100vw - 20px));
+    max-height: calc(100dvh - 20px);
+    border-radius: 16px;
+  }
+  dialog.ip-dialog.write-dialog:has(.ip-drop) {
+    width: min(510px, calc(100vw - 20px));
+  }
+  .ip-dialog .ip-head,
+  .ip-dialog .ip-foot {
+    padding: 11px 15px;
+    gap: 8px;
+  }
+  .ip-dialog .ip-head h2 {
+    font-size: 18px;
+  }
+  .ip-dialog .ip-panel {
+    max-height: calc(100dvh - 20px);
+  }
+  .ip-dialog .ip-scroll {
+    padding: 14px 16px 20px;
+  }
+  .ip-dialog .ip-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+  .ip-dialog .ip-options {
+    gap: 13px;
+  }
+  .ip-dialog .ip-stage {
+    height: clamp(135px, 24dvh, 240px);
+  }
+  .ip-dialog .ip-mat {
+    padding: 9px;
+  }
+  .ip-dialog .ip-actions {
+    gap: 1px;
+    margin-top: 6px;
+  }
+  .ip-dialog .ip-actions button {
+    padding: 0 6px;
+    gap: 4px;
+  }
+  .ip-dialog .ip-actions .ip-icon {
+    width: 32px;
+  }
+  .ip-dialog .ip-strip {
+    margin-top: 2px;
+  }
+  .ip-dialog .ip-foot button {
+    padding-inline: 13px;
+  }
+  .ip-dialog .ip-caption .write-input {
+    font-size: 16px;
+  }
+  .ip-dialog .ip-error {
+    max-height: 20dvh;
+    overflow-y: auto;
+    padding: 8px 15px;
+  }
+  .ip-zoom input[type="range"],
+  .ip-width input[type="range"] {
+    height: 26px;
+  }
+}
+@media (max-width: 370px) {
+  .ip-actions .ip-suffix {
+    display: none;
+  }
+  .ip-dialog .ip-actions button {
+    font-size: 12px;
+    padding: 0 4px;
+  }
+  .ip-dialog .ip-actions .ip-icon {
+    width: 29px;
+  }
+  .ip-dialog .ip-foot button {
+    font-size: 13px;
+    padding-inline: 11px;
+  }
+  .ip-dialog .ip-foot span {
+    font-size: 11px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ip-dialog::backdrop {
+    animation: ap-fade 0.2s ease-out;
+  }
+  .ip-dialog .ip-panel {
+    animation: ap-pop 0.28s var(--ease) backwards;
+  }
+  .ip-dialog .ip-row button,
+  .ip-dialog .ip-icon,
+  .ip-dialog .ip-actions button,
+  .ip-dialog .ip-drop {
+    transition:
+      background-color 0.18s,
+      border-color 0.18s,
+      color 0.18s;
+  }
+}

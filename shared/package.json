@@ -1,0 +1,29 @@
+{
+  "name": "@aidapass/shared",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./artDirection": "./src/artDirection.ts",
+    "./articleBlocks": "./src/articleBlocks.ts",
+    "./articleImages": "./src/articleImages.ts",
+    "./articleInlines": "./src/articleInlines.ts",
+    "./articlePolicy": "./src/articlePolicy.ts",
+    "./articleLimits": "./src/articleLimits.ts",
+    "./catalog": "./src/catalog.ts",
+    "./gearInventory": "./src/gearInventory.ts",
+    "./modelProviders": "./src/modelProviders.ts",
+    "./sections": "./src/sections.ts",
+    "./types": "./src/types.ts",
+    "./editorial.openapi.json": "./editorial.openapi.json",
+    "./main.openapi.json": "./main.openapi.json",
+    "./openapi.json": "./openapi.json"
+  },
+  "scripts": {
+    "lint": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^22.14.0",
+    "typescript": "^7.0.2"
+  }
+}

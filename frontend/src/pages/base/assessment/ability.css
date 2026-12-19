@@ -1,0 +1,618 @@
+/* =========================================================================
+   AI 能力分析引擎 / ACF-2.0
+   ========================================================================= */
+
+.acf {
+  --acf-grid: rgba(15, 23, 42, 0.04);
+  --acf-hover: var(--ink);
+  position: relative;
+  max-width: 1180px;
+  margin-inline: auto;
+  padding: 0 var(--gutter) clamp(3rem, 6vw, 5rem);
+  background: var(--paper);
+  border-inline: 1px solid var(--line-soft);
+  color: var(--text);
+}
+
+html[data-theme="dark"] .acf {
+  --acf-grid: rgb(138 175 255 / 7%);
+  --acf-grid-line: #435473;
+  --acf-hover: var(--action-hover);
+  --acf-option-hover: var(--surface);
+  --acf-option-edge: #5979b8;
+}
+
+.acf-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding-block: 0.75rem;
+}
+
+.acf-nav > a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  text-transform: uppercase;
+  color: var(--mute);
+  text-decoration: none;
+}
+
+.acf-nav > a:hover {
+  color: var(--blue);
+}
+
+.acf header {
+  position: relative;
+  padding: clamp(1.5rem, 3vw, 2.25rem) 0 clamp(1.75rem, 3vw, 2.25rem);
+  border-bottom: 1px solid var(--line);
+  background-image:
+    linear-gradient(to right, var(--acf-grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--acf-grid) 1px, transparent 1px);
+  background-size: 32px 32px;
+  background-position: -1px -1px;
+}
+
+.acf header::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  width: 84px;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    var(--blue) 0 62%,
+    var(--yellow) 62% 82%,
+    var(--red) 82%
+  );
+}
+
+.acf h1:focus,
+.acf h2:focus,
+.acf h1:focus-visible,
+.acf h2:focus-visible {
+  outline: none;
+}
+
+.acf h1 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(2.1rem, 4vw, 3.2rem);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.045em;
+  color: var(--ink);
+}
+
+.acf header p {
+  margin: 0.8rem 0 0;
+  font-size: 0.85rem;
+  color: var(--mute);
+}
+
+.acf h2 {
+  margin: 1.9rem 0 0.7rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.3rem, 2.2vw, 1.7rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+}
+
+.acf h3 {
+  margin: 0.9rem 0 0.5rem;
+  font-family: var(--font-display);
+  font-size: 1.08rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.acf p {
+  margin: 0.5rem 0;
+  font-size: 0.9rem;
+  line-height: 1.85;
+  color: var(--body-text);
+}
+
+.acf button,
+.acf a.acf-login {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-height: 44px;
+  padding: 0.6rem 1.1rem;
+  border: 1px solid var(--action, var(--blue));
+  border-radius: 10px;
+  background: var(--action, var(--blue));
+  color: #fff;
+  font-size: 0.84rem;
+  font-weight: 600;
+  transition:
+    background-color 160ms var(--ease),
+    border-color 160ms var(--ease),
+    color 160ms var(--ease);
+}
+
+.acf button:hover:not(:disabled) {
+  background: var(--acf-hover);
+  border-color: var(--acf-hover);
+}
+
+.acf button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.acf button.acf-secondary {
+  border-color: var(--line);
+  background: transparent;
+  color: var(--text);
+}
+
+.acf button.acf-secondary:hover:not(:disabled) {
+  color: #fff;
+}
+
+.acf :focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 3px;
+}
+
+.acf a {
+  color: var(--blue);
+  text-decoration: none;
+}
+
+.acf a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.acf a.acf-login {
+  background: var(--paper);
+  color: var(--blue);
+}
+
+.acf a.acf-login:hover {
+  background: var(--blue-soft);
+  text-decoration: none;
+}
+
+/* 账号行 */
+.acf-account {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  overflow-wrap: anywhere;
+  font-size: 0.875rem;
+  color: var(--mute);
+}
+
+.acf-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+/* 介绍双栏 */
+.acf-intro {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1rem, 2vw, 1.5rem);
+  margin-block: 1.5rem;
+}
+
+.acf-intro h2,
+.acf-intro p {
+  margin: 0;
+}
+
+.acf-choice {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: 1rem;
+  padding: 1.5rem;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface);
+}
+
+.acf-consent {
+  display: flex;
+  margin-top: 1.5rem;
+  width: fit-content;
+  align-items: flex-start;
+  gap: 0.75rem;
+  cursor: pointer;
+  font-size: 0.9rem;
+  line-height: 1.8;
+  color: var(--body-text);
+}
+
+.acf-consent input {
+  width: 18px;
+  height: 18px;
+  margin-top: 0.25rem;
+  accent-color: var(--blue);
+  flex: none;
+}
+
+/* 历史记录 */
+.acf-history {
+  margin: 0.75rem 0 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--line);
+}
+
+.acf-history li {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  flex-wrap: wrap;
+  padding: 0.9rem 0;
+  border-bottom: 1px solid var(--line-faint);
+  font-size: 0.84rem;
+}
+
+.acf-history span {
+  flex: 1;
+  color: var(--body-text);
+}
+
+/* 答题 */
+.acf-quiz {
+  max-width: 820px;
+  padding: 1rem 0 0.5rem;
+}
+
+.acf progress {
+  display: block;
+  width: 100%;
+  height: 6px;
+  margin: 0.5rem 0 1.5rem;
+  border: 0;
+  accent-color: var(--blue);
+  background: var(--surface-2);
+}
+
+.acf fieldset {
+  margin: 1.5rem 0;
+  padding: 0;
+  border: 0;
+}
+
+.acf legend {
+  margin-bottom: 1rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.2rem, 2vw, 1.55rem);
+  font-weight: 600;
+  line-height: 1.45;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.acf-option {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.8rem;
+  margin: 0.5rem 0;
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--line);
+  background: var(--plate);
+  font-size: 0.88rem;
+  line-height: 1.7;
+  color: var(--body-text);
+  cursor: pointer;
+  transition:
+    border-color 160ms var(--ease),
+    background-color 160ms var(--ease);
+}
+
+.acf-option:hover {
+  border-color: var(--acf-option-edge, rgba(29, 78, 216, 0.5));
+  background: var(--acf-option-hover, #fbfcff);
+}
+
+.acf-option input {
+  margin-top: 0.3rem;
+  accent-color: var(--blue);
+  flex: none;
+}
+
+.acf-option:has(input:checked) {
+  border-color: var(--blue);
+  background: var(--blue-soft);
+  color: var(--ink);
+}
+
+.acf input:not([type="checkbox"]):not([type="radio"]),
+.acf select {
+  display: block;
+  width: 100%;
+  min-height: 46px;
+  margin: 0.4rem 0 1rem;
+  padding: 0.65rem 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: 0;
+  background: var(--plate);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.9rem;
+}
+
+.acf input:not([type="checkbox"]):not([type="radio"]):focus,
+.acf select:focus {
+  border-color: var(--blue);
+}
+
+.acf-sjt {
+  display: grid;
+  gap: 1.1rem;
+}
+
+/* 状态块 */
+.acf-error {
+  margin: 1.25rem 0;
+  padding: 1rem 1.15rem;
+  border: 1px solid #f0c7c7;
+  border-left: 3px solid var(--red);
+  background: #fff5f5;
+  color: #7f1d1d;
+  font-size: 0.86rem;
+  line-height: 1.8;
+}
+
+.acf-error p {
+  color: inherit;
+}
+
+.acf-auth {
+  max-width: 520px;
+  padding: 1.5rem 0;
+}
+
+.acf-locked {
+  margin: 1.25rem 0;
+  padding: 1.1rem 1.25rem;
+  border: 1px solid #e8c47a;
+  border-left: 3px solid var(--yellow);
+  background: #fff8e8;
+  color: #6b4a00;
+  font-size: 0.86rem;
+  line-height: 1.8;
+}
+
+.acf-locked p {
+  color: inherit;
+}
+
+.acf-locked h2 {
+  font-size: 1.08rem;
+  margin: 0;
+}
+
+@media screen {
+  html[data-theme="dark"] .acf-error {
+    border-color: #67383f;
+    border-left-color: var(--red);
+    background: #371f28;
+    color: var(--red);
+  }
+
+  html[data-theme="dark"] .acf-locked {
+    border-color: #67512e;
+    border-left-color: var(--yellow);
+    background: #302617;
+    color: #ffd28a;
+  }
+}
+
+.acf-evidence {
+  display: grid;
+  grid-template-columns: 280px minmax(0, 1fr);
+  gap: 2rem;
+  align-items: center;
+  margin: 1.5rem 0;
+}
+
+.acf-evidence svg {
+  width: 100%;
+  height: auto;
+}
+
+.acf table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1rem 0;
+  font-size: 0.84rem;
+}
+
+.acf th,
+.acf td {
+  padding: 0.7rem 0.75rem;
+  border-bottom: 1px solid var(--line-faint);
+  text-align: left;
+}
+
+.acf th {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--mute);
+}
+
+.acf caption {
+  padding-bottom: 0.5rem;
+  text-align: left;
+  font-weight: 600;
+}
+
+.acf-data {
+  margin: 0.75rem 0;
+  padding-left: 1rem;
+}
+
+.acf-data > div {
+  margin: 0.9rem 0;
+}
+
+.acf-data dt {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.acf-data dd {
+  margin: 0.2rem 0 0 0.9rem;
+  color: var(--body-text);
+}
+
+.acf summary {
+  padding: 0.9rem 0;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.acf-method {
+  margin-top: 2.25rem;
+  border-top: 1px solid var(--line);
+}
+
+.acf-back {
+  margin-top: 1.25rem;
+}
+
+.acf-report {
+  padding-top: 1rem;
+}
+
+.acf-report strong {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 700;
+  color: var(--blue);
+}
+
+@media (max-width: 47.99rem) {
+  .acf {
+    padding-inline: 1.1rem;
+  }
+
+  .acf-intro,
+  .acf-evidence {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .acf-evidence svg {
+    max-width: 260px;
+    margin-inline: auto;
+  }
+
+  .acf th,
+  .acf td {
+    padding: 0.55rem;
+    font-size: 0.8rem;
+  }
+
+  .acf-history span {
+    flex-basis: 100%;
+  }
+}
+
+@media print {
+  body > * {
+    background: #fff !important;
+  }
+
+  /* 纸质报告和导出的独立 SVG 都使用白底深字。 */
+  html[data-theme="dark"] .acf {
+    color-scheme: light;
+    --paper: #fff;
+    --surface: #f3f6fa;
+    --ink: #0b1220;
+    --text: #0f172a;
+    --body-text: #273449;
+    --mute: #56667c;
+    --blue: #1d4ed8;
+    --line-faint: #e1e7f0;
+    --acf-grid-line: #cbd5e1;
+  }
+
+  .acf-nav,
+  .acf header,
+  .acf-no-print,
+  .acf-back,
+  .acf-method,
+  .acf-auth {
+    display: none !important;
+  }
+
+  .acf {
+    padding: 0;
+    border: 0;
+    max-width: none;
+  }
+
+  .acf-report details {
+    display: block;
+  }
+
+  .acf-report h2 {
+    margin-top: 0;
+  }
+
+  header,
+  footer {
+    display: none !important;
+  }
+}
+
+.acf-practice {
+  margin: 1.25rem 0;
+  padding: 1rem 1.25rem;
+  background: var(--surface);
+  border-left: 3px solid var(--blue);
+}
+.acf-practice h3 {
+  margin-top: 0;
+}
+.acf .acf-evidence th {
+  font: 500 0.86rem/1.5 var(--font-sans);
+  letter-spacing: 0;
+  color: var(--body-text);
+}
+.acf :is(.acf-quiz, .acf-report, .acf-locked):focus {
+  outline: none;
+}
+@media (max-width: 47.99rem) {
+  .acf .acf-evidence th {
+    font-size: 0.8rem;
+  }
+  .acf header {
+    padding-block: 1rem;
+  }
+  .acf h1 {
+    font-size: clamp(1.75rem, 7vw, 2.1rem);
+  }
+  .acf .acf-choice {
+    padding: 1rem;
+  }
+  .acf .acf-report h2 {
+    margin-top: 0.5rem;
+  }
+  .acf .acf-intro h2 {
+    font-size: 1.15rem;
+  }
+}

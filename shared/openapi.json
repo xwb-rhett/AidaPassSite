@@ -1,0 +1,1825 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "AidaPass 装备交易联调",
+    "version": "1.0.0",
+    "description": "仅供本机隔离测试，测试价格和库存均为示例。只填写虚构收货资料。支付和退款不产生资金流，录入运单不触发真实寄件。\n\n在 Swagger 的 Authorize 填入 `demo-buyer` 或 `demo-other` 代表两个不同的买家。发货和审核时切换至 `demo-operator`。除公开商品目录外，请求均使用 `Authorization: Bearer <测试身份>`。\n\n用买家身份读取商品和试算金额，将 `totalFen` 作为 `expectedTotalFen` 创建订单。金额使用人民币分。后续路径中的 `id` 使用返回的订单 ID。每次独立写操作使用新的 `Idempotency-Key`。同一操作的重试沿用原键和原请求体。\n\n买家创建支付流水后，用返回的 `payments` 中待支付流水 ID 模拟支付结果。成功后由运营录入快递，再切换买家确认收货。订单详情包含支付、运单、售后和操作时间线。\n\n售后按整单处理。发货前审核通过直接退款，发货后审核通过需买家提交退货运单、运营确认收货后再退款。审核和退货使用当前 `afterSales` 中最新的售后单 ID。\n\n请求体使用 JSON，最大 24 KiB。网页只允许从本机同源调用，在线 Swagger 页面可浏览文档。调试请求请使用本机同源页面或本机 API 客户端。"
+  },
+  "servers": [
+    {
+      "url": "http://127.0.0.1:3117/api/shop",
+      "description": "本地交易沙箱"
+    }
+  ],
+  "tags": [
+    {
+      "name": "商品与结算"
+    },
+    {
+      "name": "订单"
+    },
+    {
+      "name": "测试支付"
+    },
+    {
+      "name": "发货与签收"
+    },
+    {
+      "name": "售后"
+    }
+  ],
+  "security": [
+    {
+      "demoBearer": []
+    }
+  ],
+  "paths": {
+    "/products": {
+      "get": {
+        "operationId": "listProducts",
+        "tags": [
+          "商品与结算"
+        ],
+        "summary": "查询测试商品与可用库存",
+        "description": "公开接口，按 SKU 排序。单价和库存仅供本机测试。",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "规格列表及当前可用数量。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Products"
+                }
+              }
+            }
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "500": {
+            "$ref": "#/components/responses/ServerError"
+          }
+        }
+      }
+    },
+    "/quote": {
+      "post": {
+        "operationId": "quoteOrder",
+        "tags": [
+          "商品与结算"
+        ],
+        "summary": "试算订单金额",
+        "description": "买家提交商品规格与数量。服务端核对库存并计算总价，试算不占用库存，无需幂等键。",
+        "x-roles": [
+          "buyer"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/QuoteInput"
+              },
+              "example": {
+                "items": [
+                  {
+                    "sku": "demo-z1-black",
+                    "quantity": 1
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "本次试算明细和应付金额。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Quote"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "409": {
+            "$ref": "#/components/responses/Conflict"
+          },
+          "413": {
+            "$ref": "#/components/responses/TooLarge"
+          },
+          "415": {
+            "$ref": "#/components/responses/UnsupportedMediaType"
+          },
+          "500": {
+            "$ref": "#/components/responses/ServerError"
+          }
+        }
+      }
+    },
+    "/orders": {
+      "post": {
+        "operationId": "createOrder",
+        "tags": [
+          "订单"
+        ],
+        "summary": "创建订单",
+        "description": "买家将试算金额填入 expectedTotalFen。服务端重新核价并预留库存，订单进入 pending_payment。超过 30 分钟未付款时，下一次访问交易接口会关闭逾期订单并释放库存。",
+        "x-roles": [
+          "buyer"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/idempotencyKey"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateOrder"
+              },
+              "example": {
+                "items": [
+                  {
+                    "sku": "demo-z1-black",
+                    "quantity": 1
+                  }
+                ],
+                "address": {
+                  "recipient": "联调买家",
+                  "phone": "10000000000",
+                  "address": "测试市联调路 1 号"
+                },
+                "expectedTotalFen": 19900
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "新订单。相同请求使用原幂等键重试也返回 201 和最新订单。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Order"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "409": {
+            "$ref": "#/components/responses/Conflict"
+          },
+          "413": {
+            "$ref": "#/components/responses/TooLarge"
+          },
+          "415": {
+            "$ref": "#/components/responses/UnsupportedMediaType"
+          },
+          "500": {
+            "$ref": "#/components/responses/ServerError"
+          }
+        }
+      },
+      "get": {
+        "operationId": "listOrders",
+        "tags": [
+          "订单"
+        ],
+        "summary": "分页查询订单",
+        "description": "买家查看自己的订单，运营查看全部订单。按创建时间倒序排列。",
+        "x-roles": [
+          "buyer",
+          "operator"
+        ],
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "description": "每页数量。",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 50
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "description": "跳过的订单数。",
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991,
+              "default": 0
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "当前页的订单列表。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Orders"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "500": {
+            "$ref": "#/components/responses/ServerError"
+          }
+        }
+      }
+    },
+    "/orders/{id}": {
+      "get": {
+        "operationId": "getOrder",
+        "tags": [
+          "订单"
+        ],
+        "summary": "查询订单详情",
+        "description": "买家仅能查看自己的订单，运营可查看任意订单。",
+        "x-roles": [
+          "buyer",
+          "operator"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/orderId"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "订单当前状态及历史记录。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Order"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "500": {
+            "$ref": "#/components/responses/ServerError"
+          }
+        }
+      }
+    },
+    "/orders/{id}/cancel": {
+      "post": {
+        "operationId": "cancelOrder",
+        "tags": [
+          "订单"
+        ],
+        "summary": "取消待支付订单",
+        "description": "买家只能取消 pending_payment 订单。取消后订单变为 cancelled，待处理的支付流水关闭，库存恢复。",
+        "x-roles": [
+          "buyer"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/orderId"
+          },
+          {
+            "$ref": "#/components/parameters/idempotencyKey"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EmptyAction"
+              },
+              "example": {}
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "操作后的完整订单。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Order"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "409": {
+            "$ref": "#/components/responses/Conflict"
+          },
+          "413": {
+            "$ref": "#/components/responses/TooLarge"
+          },
+          "415": {
+            "$ref": "#/components/responses/UnsupportedMediaType"
+          },
+          "500": {
+            "$ref": "#/components/responses/ServerError"
+          }
+        }
+      }
+    },
+    "/orders/{id}/payments": {
+      "post": {
+        "operationId": "startPayment",
+        "tags": [
+          "测试支付"
+        ],
+        "summary": "发起测试支付",
+        "description": "买家为 pending_payment 订单发起支付。若已有 pending 流水则复用。使用返回订单中 pending 流水的 id 模拟支付结果。",
+        "x-roles": [
+          "buyer"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/orderId"
+          },
+          {
+            "$ref": "#/components/parameters/idempotencyKey"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EmptyAction"
+              },
+              "example": {}
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "操作后的完整订单。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Order"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "409": {
+            "$ref": "#/components/responses/Conflict"
+          },
+          "413": {
+            "$ref": "#/components/responses/TooLarge"
+          },
+          "415": {
+            "$ref": "#/components/responses/UnsupportedMediaType"
+          },
+          "500": {
+            "$ref": "#/components/responses/ServerError"
+          }
+        }
+      }
+    },
+    "/orders/{id}/simulate-payment": {
+      "post": {
+        "operationId": "simulatePayment",
+        "tags": [
+          "测试支付"
+        ],
+        "summary": "提交模拟支付结果",
+        "description": "买家使用本订单的实际支付流水 ID。success 将订单变为 paid，failure 令该流水失败，订单仍待支付，可重新发起支付。同一流水重复提交相同结果不会重复扣款或回退订单。",
+        "x-roles": [
+          "buyer"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/orderId"
+          },
+          {
+            "$ref": "#/components/parameters/idempotencyKey"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PaymentResult"
+              },
+              "example": {
+                "paymentId": "e06e0fd5-f32d-4eb3-b2f4-610478b48d52",
+                "result": "success"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "操作后的完整订单。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Order"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "409": {
+            "$ref": "#/components/responses/Conflict"
+          },
+          "413": {
+            "$ref": "#/components/responses/TooLarge"
+          },
+          "415": {
+            "$ref": "#/components/responses/UnsupportedMediaType"
+          },
+          "500": {
+            "$ref": "#/components/responses/ServerError"
+          }
+        }
+      }
+    },
+    "/orders/{id}/shipment": {
+      "post": {
+        "operationId": "shipOrder",
+        "tags": [
+          "发货与签收"
+        ],
+        "summary": "人工录入发货运单",
+        "description": "运营仅可为已付款且无进行中售后的订单录入一次运单。订单从 paid 变为 shipped。",
+        "x-roles": [
+          "operator"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/orderId"
+          },
+          {
+            "$ref": "#/components/parameters/idempotencyKey"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ShipmentInput"
+              },
+              "example": {
+                "carrier": "联调快递",
+                "trackingNo": "TEST-0001"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "操作后的完整订单。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Order"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "409": {
+            "$ref": "#/components/responses/Conflict"
+          },
+          "413": {
+            "$ref": "#/components/responses/TooLarge"
+          },
+          "415": {
+            "$ref": "#/components/responses/UnsupportedMediaType"
+          },
+          "500": {
+            "$ref": "#/components/responses/ServerError"
+          }
+        }
+      }
+    },
+    "/orders/{id}/confirm-receipt": {
+      "post": {
+        "operationId": "confirmReceipt",
+        "tags": [
+          "发货与签收"
+        ],
+        "summary": "确认收货",
+        "description": "买家在已发货且无进行中售后时确认收货。订单从 shipped 变为 completed。",
+        "x-roles": [
+          "buyer"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/orderId"
+          },
+          {
+            "$ref": "#/components/parameters/idempotencyKey"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EmptyAction"
+              },
+              "example": {}
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "操作后的完整订单。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Order"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "409": {
+            "$ref": "#/components/responses/Conflict"
+          },
+          "413": {
+            "$ref": "#/components/responses/TooLarge"
+          },
+          "415": {
+            "$ref": "#/components/responses/UnsupportedMediaType"
+          },
+          "500": {
+            "$ref": "#/components/responses/ServerError"
+          }
+        }
+      }
+    },
+    "/orders/{id}/after-sales": {
+      "post": {
+        "operationId": "requestAfterSale",
+        "tags": [
+          "售后"
+        ],
+        "summary": "申请整单售后",
+        "description": "买家提交原因。paid 订单走 refund_only，shipped 和 completed 订单走 return_refund。每个订单同时只可有一笔进行中的售后，办理期间暂停发货和确认收货。",
+        "x-roles": [
+          "buyer"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/orderId"
+          },
+          {
+            "$ref": "#/components/parameters/idempotencyKey"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AfterSaleInput"
+              },
+              "example": {
+                "reason": "模拟商品退货"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "操作后的完整订单。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Order"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "409": {
+            "$ref": "#/components/responses/Conflict"
+          },
+          "413": {
+            "$ref": "#/components/responses/TooLarge"
+          },
+          "415": {
+            "$ref": "#/components/responses/UnsupportedMediaType"
+          },
+          "500": {
+            "$ref": "#/components/responses/ServerError"
+          }
+        }
+      }
+    },
+    "/orders/{id}/after-sales/review": {
+      "post": {
+        "operationId": "reviewAfterSale",
+        "tags": [
+          "售后"
+        ],
+        "summary": "审核售后",
+        "description": "运营审核最新的 requested 售后单。拒绝时必须填写 note，买家可再次申请。未发货订单通过审核后全额退款并恢复库存。已发货订单通过审核后售后单进入 awaiting_return。",
+        "x-roles": [
+          "operator"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/orderId"
+          },
+          {
+            "$ref": "#/components/parameters/idempotencyKey"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReviewInput"
+              },
+              "example": {
+                "caseId": "58ed2eb1-8f5d-4af5-99c1-0321bcea8fc8",
+                "decision": "approve"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "操作后的完整订单。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Order"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "409": {
+            "$ref": "#/components/responses/Conflict"
+          },
+          "413": {
+            "$ref": "#/components/responses/TooLarge"
+          },
+          "415": {
+            "$ref": "#/components/responses/UnsupportedMediaType"
+          },
+          "500": {
+            "$ref": "#/components/responses/ServerError"
+          }
+        }
+      }
+    },
+    "/orders/{id}/after-sales/return": {
+      "post": {
+        "operationId": "submitReturnShipment",
+        "tags": [
+          "售后"
+        ],
+        "summary": "提交退货运单",
+        "description": "买家为当前 awaiting_return 售后单录入退货运单，售后单进入 return_shipped。",
+        "x-roles": [
+          "buyer"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/orderId"
+          },
+          {
+            "$ref": "#/components/parameters/idempotencyKey"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReturnInput"
+              },
+              "example": {
+                "caseId": "58ed2eb1-8f5d-4af5-99c1-0321bcea8fc8",
+                "carrier": "联调快递",
+                "trackingNo": "RETURN-0001"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "操作后的完整订单。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Order"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "409": {
+            "$ref": "#/components/responses/Conflict"
+          },
+          "413": {
+            "$ref": "#/components/responses/TooLarge"
+          },
+          "415": {
+            "$ref": "#/components/responses/UnsupportedMediaType"
+          },
+          "500": {
+            "$ref": "#/components/responses/ServerError"
+          }
+        }
+      }
+    },
+    "/orders/{id}/after-sales/receive": {
+      "post": {
+        "operationId": "receiveReturn",
+        "tags": [
+          "售后"
+        ],
+        "summary": "确认退货并退款",
+        "description": "运营确认收到 return_shipped 退货单对应的商品，执行整单全额测试退款，订单和售后单均变为 refunded。restock 决定是否恢复库存。",
+        "x-roles": [
+          "operator"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/orderId"
+          },
+          {
+            "$ref": "#/components/parameters/idempotencyKey"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReceiveInput"
+              },
+              "example": {
+                "caseId": "58ed2eb1-8f5d-4af5-99c1-0321bcea8fc8",
+                "restock": true
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "操作后的完整订单。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Order"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "409": {
+            "$ref": "#/components/responses/Conflict"
+          },
+          "413": {
+            "$ref": "#/components/responses/TooLarge"
+          },
+          "415": {
+            "$ref": "#/components/responses/UnsupportedMediaType"
+          },
+          "500": {
+            "$ref": "#/components/responses/ServerError"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "demoBearer": {
+        "type": "http",
+        "scheme": "bearer",
+        "description": "仅用于本机沙箱。买家用 demo-buyer 或 demo-other，运营用 demo-operator。"
+      }
+    },
+    "parameters": {
+      "orderId": {
+        "name": "id",
+        "in": "path",
+        "description": "创建订单返回的订单 ID。",
+        "required": true,
+        "schema": {
+          "$ref": "#/components/schemas/Id"
+        }
+      },
+      "idempotencyKey": {
+        "name": "Idempotency-Key",
+        "in": "header",
+        "description": "每个测试身份下唯一，建议使用随机 UUID。同一键不能跨操作或更换参数重复使用。 同一请求成功后重试返回订单的最新状态。",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 96,
+          "pattern": "^[A-Za-z0-9._:-]+$"
+        }
+      }
+    },
+    "schemas": {
+      "Id": {
+        "type": "string",
+        "format": "uuid"
+      },
+      "Error": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "error": {
+            "type": "string",
+            "description": "面向操作人的错误信息。"
+          }
+        },
+        "required": [
+          "error"
+        ]
+      },
+      "EmptyAction": {
+        "type": "object",
+        "additionalProperties": false,
+        "examples": [
+          {}
+        ]
+      },
+      "Product": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "sku": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80,
+            "pattern": "^(?=.*\\S)[^\\u0000-\\u001F\\u007F]+$",
+            "examples": [
+              "demo-z1-black"
+            ]
+          },
+          "name": {
+            "type": "string"
+          },
+          "image": {
+            "type": "string",
+            "format": "uri-reference",
+            "description": "相对联调服务站点根目录的图片路径。"
+          },
+          "unitPriceFen": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "人民币分"
+          },
+          "stock": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "sku",
+          "name",
+          "image",
+          "unitPriceFen",
+          "stock"
+        ]
+      },
+      "Products": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Product"
+            }
+          }
+        },
+        "required": [
+          "items"
+        ]
+      },
+      "RequestedLine": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "sku": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80,
+            "pattern": "^(?=.*\\S)[^\\u0000-\\u001F\\u007F]+$",
+            "examples": [
+              "demo-z1-black"
+            ]
+          },
+          "quantity": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 99
+          }
+        },
+        "required": [
+          "sku",
+          "quantity"
+        ]
+      },
+      "Line": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "sku": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80,
+            "pattern": "^(?=.*\\S)[^\\u0000-\\u001F\\u007F]+$",
+            "examples": [
+              "demo-z1-black"
+            ]
+          },
+          "name": {
+            "type": "string"
+          },
+          "unitPriceFen": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "人民币分"
+          },
+          "quantity": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 99
+          }
+        },
+        "required": [
+          "sku",
+          "name",
+          "unitPriceFen",
+          "quantity"
+        ]
+      },
+      "Address": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "recipient": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 40,
+            "pattern": "^(?=.*\\S)[^\\u0000-\\u001F\\u007F]+$",
+            "examples": [
+              "联调买家"
+            ]
+          },
+          "phone": {
+            "type": "string",
+            "pattern": "^1[0-9]{10}$",
+            "examples": [
+              "10000000000"
+            ]
+          },
+          "address": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200,
+            "pattern": "^(?=.*\\S)[^\\u0000-\\u001F\\u007F]+$",
+            "examples": [
+              "测试市联调路 1 号"
+            ]
+          }
+        },
+        "required": [
+          "recipient",
+          "phone",
+          "address"
+        ]
+      },
+      "QuoteInput": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/RequestedLine"
+            },
+            "minItems": 1,
+            "maxItems": 20,
+            "description": "每个 SKU 只能出现一次。请先合并相同 SKU 的数量。"
+          }
+        },
+        "required": [
+          "items"
+        ]
+      },
+      "Quote": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Line"
+            },
+            "minItems": 1,
+            "maxItems": 20
+          },
+          "subtotalFen": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "人民币分"
+          },
+          "shippingFen": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "人民币分"
+          },
+          "totalFen": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "人民币分"
+          },
+          "currency": {
+            "type": "string",
+            "enum": [
+              "CNY"
+            ]
+          }
+        },
+        "required": [
+          "items",
+          "subtotalFen",
+          "shippingFen",
+          "totalFen",
+          "currency"
+        ]
+      },
+      "CreateOrder": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/RequestedLine"
+            },
+            "minItems": 1,
+            "maxItems": 20,
+            "description": "每个 SKU 只能出现一次。请先合并相同 SKU 的数量。"
+          },
+          "address": {
+            "$ref": "#/components/schemas/Address"
+          },
+          "expectedTotalFen": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "使用最近一次试算返回的 totalFen。后台会重新核价。"
+          }
+        },
+        "required": [
+          "items",
+          "address",
+          "expectedTotalFen"
+        ]
+      },
+      "PaymentResult": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "paymentId": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "result": {
+            "type": "string",
+            "enum": [
+              "success",
+              "failure"
+            ]
+          }
+        },
+        "required": [
+          "paymentId",
+          "result"
+        ]
+      },
+      "Payment": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "amountFen": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "人民币分"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "pending",
+              "succeeded",
+              "failed",
+              "closed"
+            ],
+            "description": "待确认、支付成功、支付失败或订单关闭。"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "settledAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "id",
+          "amountFen",
+          "status",
+          "createdAt"
+        ]
+      },
+      "ShipmentInput": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "carrier": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 48,
+            "pattern": "^(?=.*\\S)[^\\u0000-\\u001F\\u007F]+$",
+            "examples": [
+              "联调快递"
+            ]
+          },
+          "trackingNo": {
+            "type": "string",
+            "minLength": 4,
+            "maxLength": 64,
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9-]{2,62}[a-zA-Z0-9]$",
+            "examples": [
+              "TEST-0001"
+            ]
+          }
+        },
+        "required": [
+          "carrier",
+          "trackingNo"
+        ]
+      },
+      "Shipment": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "carrier": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 48,
+            "pattern": "^(?=.*\\S)[^\\u0000-\\u001F\\u007F]+$",
+            "examples": [
+              "联调快递"
+            ]
+          },
+          "trackingNo": {
+            "type": "string",
+            "minLength": 4,
+            "maxLength": 64,
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9-]{2,62}[a-zA-Z0-9]$",
+            "examples": [
+              "TEST-0001"
+            ]
+          },
+          "shippedAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "carrier",
+          "trackingNo",
+          "shippedAt"
+        ]
+      },
+      "AfterSaleInput": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "reason": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 300,
+            "pattern": "^(?=.*\\S)[^\\u0000-\\u001F\\u007F]+$",
+            "examples": [
+              "模拟商品退货"
+            ]
+          }
+        },
+        "required": [
+          "reason"
+        ]
+      },
+      "ReviewInput": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "caseId": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "decision": {
+            "type": "string",
+            "enum": [
+              "approve",
+              "reject"
+            ]
+          },
+          "note": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 300,
+            "pattern": "^(?=.*\\S)[^\\u0000-\\u001F\\u007F]+$",
+            "examples": [
+              "请补充售后原因"
+            ]
+          }
+        },
+        "required": [
+          "caseId",
+          "decision"
+        ],
+        "if": {
+          "properties": {
+            "decision": {
+              "const": "reject"
+            }
+          }
+        },
+        "then": {
+          "required": [
+            "note"
+          ]
+        },
+        "description": "拒绝时必须填写 note。同意时可省略。"
+      },
+      "ReturnInput": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "caseId": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "carrier": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 48,
+            "pattern": "^(?=.*\\S)[^\\u0000-\\u001F\\u007F]+$",
+            "examples": [
+              "联调快递"
+            ]
+          },
+          "trackingNo": {
+            "type": "string",
+            "minLength": 4,
+            "maxLength": 64,
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9-]{2,62}[a-zA-Z0-9]$",
+            "examples": [
+              "TEST-0001"
+            ]
+          }
+        },
+        "required": [
+          "caseId",
+          "carrier",
+          "trackingNo"
+        ]
+      },
+      "ReceiveInput": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "caseId": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "restock": {
+            "type": "boolean",
+            "description": "勾选后恢复本订单全部库存。选择不入库仍会执行全额测试退款。"
+          }
+        },
+        "required": [
+          "caseId",
+          "restock"
+        ]
+      },
+      "AfterSale": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "refund_only",
+              "return_refund"
+            ],
+            "description": "未发货仅退款，已发货退货退款。"
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 300,
+            "pattern": "^(?=.*\\S)[^\\u0000-\\u001F\\u007F]+$",
+            "examples": [
+              "模拟商品退货"
+            ]
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "requested",
+              "rejected",
+              "awaiting_return",
+              "return_shipped",
+              "refunded"
+            ],
+            "description": "已申请、已拒绝、待买家退货、退货已寄出或已退款。"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "reviewedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "note": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 300,
+            "pattern": "^(?=.*\\S)[^\\u0000-\\u001F\\u007F]+$",
+            "examples": [
+              "运营审核说明"
+            ]
+          },
+          "returnShipment": {
+            "$ref": "#/components/schemas/Shipment"
+          },
+          "receivedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "restocked": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "id",
+          "kind",
+          "reason",
+          "status",
+          "createdAt"
+        ]
+      },
+      "Refund": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "paymentId": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "caseId": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "amountFen": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "人民币分"
+          },
+          "refundedAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "id",
+          "paymentId",
+          "caseId",
+          "amountFen",
+          "refundedAt"
+        ]
+      },
+      "OrderEvent": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "action": {
+            "type": "string",
+            "enum": [
+              "create",
+              "cancel",
+              "expire",
+              "payments",
+              "simulate-payment",
+              "shipment",
+              "confirm-receipt",
+              "after-sales",
+              "after-sales/review",
+              "after-sales/return",
+              "after-sales/receive"
+            ]
+          },
+          "at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "actor": {
+            "type": "string",
+            "enum": [
+              "buyer",
+              "operator",
+              "system"
+            ]
+          }
+        },
+        "required": [
+          "action",
+          "at",
+          "actor"
+        ]
+      },
+      "Order": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Line"
+            },
+            "minItems": 1,
+            "maxItems": 20
+          },
+          "subtotalFen": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "人民币分"
+          },
+          "shippingFen": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "人民币分"
+          },
+          "totalFen": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "人民币分"
+          },
+          "currency": {
+            "type": "string",
+            "enum": [
+              "CNY"
+            ]
+          },
+          "id": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "buyerId": {
+            "type": "string"
+          },
+          "address": {
+            "$ref": "#/components/schemas/Address"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "pending_payment",
+              "paid",
+              "shipped",
+              "completed",
+              "cancelled",
+              "expired",
+              "refunded"
+            ],
+            "description": "待支付、已支付待发货、已发货、已完成、已取消、已超时或已退款。"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "expiresAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "创建订单后 30 分钟的支付截止时间。已支付订单不再按此时间关闭。"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "paidAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "completedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "payments": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Payment"
+            }
+          },
+          "shipment": {
+            "$ref": "#/components/schemas/Shipment"
+          },
+          "afterSales": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AfterSale"
+            }
+          },
+          "refund": {
+            "$ref": "#/components/schemas/Refund"
+          },
+          "events": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/OrderEvent"
+            },
+            "description": "按发生顺序记录订单变更。重复请求未改变订单时不追加事件。"
+          }
+        },
+        "required": [
+          "items",
+          "subtotalFen",
+          "shippingFen",
+          "totalFen",
+          "currency",
+          "id",
+          "buyerId",
+          "address",
+          "status",
+          "createdAt",
+          "expiresAt",
+          "updatedAt",
+          "payments",
+          "afterSales",
+          "events"
+        ]
+      },
+      "Orders": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Order"
+            }
+          }
+        },
+        "required": [
+          "items"
+        ]
+      }
+    },
+    "responses": {
+      "BadRequest": {
+        "description": "请求体或参数错误，包括缺少幂等键、字段不合法或出现未定义字段。",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Unauthorized": {
+        "description": "缺少有效的本机联调身份。",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Forbidden": {
+        "description": "当前角色不可执行此操作，或请求未通过本机同源检查。",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "NotFound": {
+        "description": "商品规格或订单不存在，或该订单归属另一位买家。",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Conflict": {
+        "description": "库存不足、价格变化、订单状态冲突、流水不匹配或重复使用幂等键提交了不同操作。",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "TooLarge": {
+        "description": "请求体超过 24 KiB。",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "UnsupportedMediaType": {
+        "description": "请使用支持的编码发送 application/json 请求体。",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "ServerError": {
+        "description": "联调服务发生错误。",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      }
+    }
+  }
+}

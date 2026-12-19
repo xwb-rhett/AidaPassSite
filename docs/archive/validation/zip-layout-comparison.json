@@ -1,0 +1,239 @@
+[
+  {
+    "section": "home",
+    "reference": {
+      "heading": {
+        "color": "rgb(15, 23, 42)",
+        "font": "Outfit, \"PingFang SC\", \"Noto Sans SC\", \"Microsoft YaHei\", sans-serif",
+        "height": 42,
+        "lineHeight": "41.536px",
+        "size": "35.2px",
+        "text": "培育 AI 时代的思考者、创造者与智能组织者。",
+        "weight": "700",
+        "width": 1100
+      },
+      "image": {
+        "height": 520,
+        "loaded": true,
+        "width": 780
+      },
+      "section": {
+        "height": 1373,
+        "width": 1265
+      },
+      "tables": 0,
+      "viewport": 1280
+    },
+    "current": {
+      "heading": {
+        "color": "rgb(15, 23, 42)",
+        "font": "Outfit, \"PingFang SC\", \"Noto Sans SC\", \"Microsoft YaHei\", sans-serif",
+        "height": 42,
+        "lineHeight": "41.536px",
+        "size": "35.2px",
+        "text": "培育 AI 时代的思考者、创造者与智能组织者。",
+        "weight": "700",
+        "width": 1100
+      },
+      "image": {
+        "height": 520,
+        "loaded": true,
+        "width": 780
+      },
+      "section": {
+        "height": 1373,
+        "width": 1265
+      },
+      "tables": 0,
+      "viewport": 1280
+    }
+  },
+  {
+    "section": "news",
+    "reference": {
+      "heading": {
+        "color": "rgb(15, 23, 42)",
+        "font": "Outfit, \"PingFang SC\", \"Noto Sans SC\", \"Microsoft YaHei\", sans-serif",
+        "height": 54,
+        "lineHeight": "54px",
+        "size": "36px",
+        "text": "追踪前沿动态与极客观察",
+        "weight": "700",
+        "width": 425
+      },
+      "image": {
+        "height": 343,
+        "loaded": true,
+        "width": 549
+      },
+      "section": {
+        "height": 1638,
+        "width": 1265
+      },
+      "tables": 0,
+      "viewport": 1280
+    },
+    "current": {
+      "heading": {
+        "color": "rgb(15, 23, 42)",
+        "font": "Outfit, \"PingFang SC\", \"Noto Sans SC\", \"Microsoft YaHei\", sans-serif",
+        "height": 54,
+        "lineHeight": "54px",
+        "size": "36px",
+        "text": "追踪前沿动态与极客观察",
+        "weight": "700",
+        "width": 398
+      },
+      "image": {
+        "height": 343,
+        "loaded": true,
+        "width": 549
+      },
+      "section": {
+        "height": 1638,
+        "width": 1265
+      },
+      "tables": 0,
+      "viewport": 1280
+    }
+  },
+  {
+    "section": "literacy",
+    "reference": {
+      "heading": {
+        "color": "rgb(15, 23, 42)",
+        "font": "Outfit, \"PingFang SC\", \"Noto Sans SC\", \"Microsoft YaHei\", sans-serif",
+        "height": 42,
+        "lineHeight": "42.48px",
+        "size": "36px",
+        "text": "从思考者跃迁为智能组织者",
+        "weight": "700",
+        "width": 656
+      },
+      "image": {
+        "height": 288,
+        "loaded": true,
+        "width": 460
+      },
+      "section": {
+        "height": 1664,
+        "width": 1265
+      },
+      "tables": 0,
+      "viewport": 1280
+    },
+    "current": {
+      "heading": {
+        "color": "rgb(15, 23, 42)",
+        "font": "Outfit, \"PingFang SC\", \"Noto Sans SC\", \"Microsoft YaHei\", sans-serif",
+        "height": 42,
+        "lineHeight": "42.48px",
+        "size": "36px",
+        "text": "从思考者跃迁为智能组织者",
+        "weight": "700",
+        "width": 656
+      },
+      "image": {
+        "height": 288,
+        "loaded": true,
+        "width": 460
+      },
+      "section": {
+        "height": 1664,
+        "width": 1265
+      },
+      "tables": 0,
+      "viewport": 1280
+    }
+  },
+  {
+    "section": "gear",
+    "reference": {
+      "heading": {
+        "color": "rgb(15, 23, 42)",
+        "font": "Outfit, \"PingFang SC\", \"Noto Sans SC\", \"Microsoft YaHei\", sans-serif",
+        "height": 51,
+        "lineHeight": "51px",
+        "size": "34px",
+        "text": "严选极客电子潮玩与桌面算力",
+        "weight": "700",
+        "width": 431
+      },
+      "image": {
+        "height": 343,
+        "loaded": true,
+        "width": 549
+      },
+      "section": {
+        "height": 2448,
+        "width": 1265
+      },
+      "tables": 0,
+      "viewport": 1280
+    },
+    "current": {
+      "heading": {
+        "color": "rgb(15, 23, 42)",
+        "font": "Outfit, \"PingFang SC\", \"Noto Sans SC\", \"Microsoft YaHei\", sans-serif",
+        "height": 51,
+        "lineHeight": "51px",
+        "size": "34px",
+        "text": "严选极客电子潮玩与桌面算力",
+        "weight": "700",
+        "width": 431
+      },
+      "image": {
+        "height": 343,
+        "loaded": true,
+        "width": 549
+      },
+      "section": {
+        "height": 2450,
+        "width": 1265
+      },
+      "tables": 0,
+      "viewport": 1280
+    }
+  },
+  {
+    "section": "compute",
+    "reference": {
+      "heading": {
+        "color": "rgb(15, 23, 42)",
+        "font": "Outfit, \"PingFang SC\", \"Noto Sans SC\", \"Microsoft YaHei\", sans-serif",
+        "height": 51,
+        "lineHeight": "51px",
+        "size": "34px",
+        "text": "全网算力流动 · 即申即用",
+        "weight": "700",
+        "width": 539
+      },
+      "image": null,
+      "section": {
+        "height": 1485,
+        "width": 1265
+      },
+      "tables": 1,
+      "viewport": 1280
+    },
+    "current": {
+      "heading": {
+        "color": "rgb(15, 23, 42)",
+        "font": "Outfit, \"PingFang SC\", \"Noto Sans SC\", \"Microsoft YaHei\", sans-serif",
+        "height": 51,
+        "lineHeight": "51px",
+        "size": "34px",
+        "text": "全网算力流动 · 即申即用",
+        "weight": "700",
+        "width": 513
+      },
+      "image": null,
+      "section": {
+        "height": 1485,
+        "width": 1265
+      },
+      "tables": 1,
+      "viewport": 1280
+    }
+  }
+]

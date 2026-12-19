@@ -1,0 +1,111 @@
+[
+  {
+    "file": "src/index.css",
+    "byteIdentical": true,
+    "originalClassCount": 0,
+    "currentClassCount": 0,
+    "removedClasses": [],
+    "addedClasses": []
+  },
+  {
+    "file": "src/components/Header.tsx",
+    "byteIdentical": false,
+    "originalClassCount": 14,
+    "currentClassCount": 14,
+    "removedClasses": [],
+    "addedClasses": []
+  },
+  {
+    "file": "src/components/Footer.tsx",
+    "byteIdentical": false,
+    "originalClassCount": 25,
+    "currentClassCount": 24,
+    "removedClasses": [
+      "text-[#0F172A]/25"
+    ],
+    "addedClasses": []
+  },
+  {
+    "file": "src/components/HeroScene.tsx",
+    "byteIdentical": true,
+    "originalClassCount": 34,
+    "currentClassCount": 34,
+    "removedClasses": [],
+    "addedClasses": []
+  },
+  {
+    "file": "src/components/PillarPortalStrip.tsx",
+    "byteIdentical": false,
+    "originalClassCount": 8,
+    "currentClassCount": 8,
+    "removedClasses": [],
+    "addedClasses": []
+  },
+  {
+    "file": "src/components/BrandMark.tsx",
+    "byteIdentical": true,
+    "originalClassCount": 6,
+    "currentClassCount": 6,
+    "removedClasses": [],
+    "addedClasses": []
+  },
+  {
+    "file": "src/components/LiteracyRadarDashboard.tsx",
+    "byteIdentical": true,
+    "originalClassCount": 44,
+    "currentClassCount": 44,
+    "removedClasses": [],
+    "addedClasses": []
+  },
+  {
+    "file": "src/components/AssessmentSection.tsx",
+    "byteIdentical": false,
+    "originalClassCount": 35,
+    "currentClassCount": 35,
+    "removedClasses": [],
+    "addedClasses": []
+  },
+  {
+    "file": "src/components/NewsSection.tsx",
+    "byteIdentical": false,
+    "originalClassCount": 135,
+    "currentClassCount": 135,
+    "removedClasses": [],
+    "addedClasses": []
+  },
+  {
+    "file": "src/components/LiteracySection.tsx",
+    "byteIdentical": false,
+    "originalClassCount": 155,
+    "currentClassCount": 155,
+    "removedClasses": [],
+    "addedClasses": []
+  },
+  {
+    "file": "src/components/GearSection.tsx",
+    "byteIdentical": false,
+    "originalClassCount": 183,
+    "currentClassCount": 183,
+    "removedClasses": [],
+    "addedClasses": []
+  },
+  {
+    "file": "src/components/ComputeSection.tsx",
+    "byteIdentical": false,
+    "originalClassCount": 155,
+    "currentClassCount": 153,
+    "removedClasses": [
+      "text-[#1D4ED8] font-mono",
+      "font-mono text-[#1D4ED8]"
+    ],
+    "addedClasses": []
+  },
+  {
+    "file": "src/components/GeekTerminal.tsx",
+    "byteIdentical": true,
+    "originalClassCount": 34,
+    "currentClassCount": 34,
+    "removedClasses": [],
+    "addedClasses": []
+  }
+]

@@ -1,0 +1,220 @@
+/* 首页五维能力模块 */
+.ability-spotlight {
+  --ability-grid: rgba(15, 23, 42, 0.045);
+  --ability-fade: #f7f9fc;
+  display: grid;
+  grid-template-columns: minmax(0, 0.94fr) minmax(0, 1.06fr);
+  background: var(--paper);
+  color: var(--text);
+}
+
+html[data-theme="dark"] .ability-spotlight {
+  --ability-grid: rgb(138 175 255 / 7%);
+  --ability-fade: var(--plate);
+}
+
+.ability-spotlight-intro,
+.ability-spotlight-console {
+  background: linear-gradient(180deg, var(--paper), var(--ability-fade));
+}
+
+.ability-spotlight-intro {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  padding: clamp(2rem, 4vw, 3.25rem) var(--gutter);
+  overflow: hidden;
+}
+
+.ability-spotlight-intro::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, var(--ability-grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--ability-grid) 1px, transparent 1px);
+  background-size: 28px 28px;
+  mask-image: radial-gradient(90% 90% at 15% 20%, #000 0%, transparent 75%);
+  pointer-events: none;
+}
+
+.ability-spotlight-intro h2 {
+  position: relative;
+  margin: 0.65rem 0 0.85rem;
+  font-size: clamp(1.9rem, 3.6vw, 3rem);
+  font-weight: 700;
+  line-height: 1.14;
+  letter-spacing: -0.04em;
+  color: var(--text);
+}
+
+.ability-spotlight-intro h2 span {
+  color: var(--blue);
+}
+
+.ability-spotlight-intro > p {
+  position: relative;
+  max-width: 28em;
+  text-wrap: balance;
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.85;
+  color: var(--body-text);
+}
+
+.ability-spotlight-actions {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.875rem 1.125rem;
+  margin-top: 1.6rem;
+  font-size: 0.8125rem;
+  line-height: 1.65;
+  color: var(--mute);
+}
+
+.ability-spotlight-console {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: clamp(1.5rem, 2.6vw, 2rem) var(--gutter);
+  border-left: 1px solid var(--line);
+  color: var(--text);
+}
+
+.ability-console-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.8125rem;
+  color: var(--mute);
+}
+
+.ability-console-content {
+  margin-block: auto;
+  padding-block: 0.5rem 1rem;
+}
+
+.ability-radar {
+  max-width: 360px;
+  margin-inline: auto;
+  min-width: 0;
+}
+
+.ability-radar-visual {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 280 / 230;
+}
+
+.ability-radar-visual svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.ability-radar-sweep {
+  transform-origin: 140px 116px;
+  animation: ability-radar-scan 14s linear infinite;
+  animation-play-state: paused;
+}
+
+.ability-radar-visual svg[data-scanning="true"] .ability-radar-sweep {
+  animation-play-state: running;
+}
+
+@keyframes ability-radar-scan {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.ability-radar-node {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  transform: translate(-50%, -50%);
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+}
+
+.ability-radar-node span {
+  width: 9px;
+  height: 9px;
+  border: 2px solid var(--paper);
+  border-radius: 50%;
+  background: var(--blue);
+  transition:
+    transform 0.25s var(--ease),
+    background-color 0.25s var(--ease),
+    box-shadow 0.25s var(--ease);
+}
+
+.ability-radar-node[aria-pressed="true"] span {
+  background: var(--yellow);
+  transform: scale(1.5);
+  box-shadow:
+    0 0 0 4px rgba(245, 158, 11, 0.22),
+    0 0 0 8px rgba(245, 158, 11, 0.1);
+}
+
+.ability-radar-node:hover span {
+  transform: scale(1.4);
+}
+
+.ability-console-detail {
+  min-height: 5.65rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line-soft);
+}
+
+.ability-console-detail strong {
+  font-size: 1rem;
+  color: var(--ink);
+}
+
+.ability-console-detail p {
+  margin: 0.25rem 0 0;
+  font-size: 0.875rem;
+  line-height: 1.65;
+  color: var(--body-text);
+}
+
+.ability-radar-toggle {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--blue-soft);
+  color: var(--blue);
+}
+
+.ability-radar-toggle:hover {
+  background: var(--action, var(--blue));
+  color: white;
+}
+
+@media (max-width: 53rem) {
+  .ability-spotlight {
+    grid-template-columns: 1fr;
+  }
+
+  .ability-spotlight-console {
+    border-left: 0;
+    border-top: 1px solid var(--line);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ability-radar-sweep { display: none; }
+  .ability-radar-node span { transition: none; }
+}

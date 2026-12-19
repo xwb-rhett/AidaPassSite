@@ -1,0 +1,294 @@
+body:has(.ap-drafts[open]) {
+  overflow: hidden;
+}
+dialog.ap-drafts {
+  position: fixed;
+  inset: 0 auto 0 0;
+  margin: 0;
+  padding: 0;
+  width: min(470px, 100vw);
+  height: 100dvh;
+  max-height: none;
+  max-width: none;
+  border: 0;
+  border-radius: 0;
+  color: var(--ink);
+  background: var(--plate);
+  box-shadow: 20px 0 70px -30px #0a19364d;
+  overflow: hidden;
+}
+.ap-drafts::backdrop {
+  background: var(--wc-overlay, #14254442);
+  backdrop-filter: blur(4px);
+}
+.ap-drafts .draft-sheet {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  font: 400 14px/1.55 var(--font-sans);
+  --draft-pad: clamp(18px, 5vw, 28px);
+  padding-top: env(safe-area-inset-top);
+}
+.ap-drafts .draft-head,
+.ap-drafts .draft-actions,
+.ap-drafts .draft-meta,
+.ap-drafts .draft-search,
+.ap-drafts .draft-actions button,
+.ap-drafts .draft-icon {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.ap-drafts .draft-head,
+.ap-drafts .draft-actions {
+  padding: 17px var(--draft-pad);
+  flex: none;
+}
+.ap-drafts .draft-head {
+  border-bottom: 1px solid var(--line-soft);
+}
+.ap-drafts .draft-head h2 {
+  font: 650 20px/1.4 var(--font-sans);
+  margin: 0;
+}
+.ap-drafts .draft-head > span {
+  color: var(--mute);
+}
+.ap-drafts .draft-icon {
+  width: 39px;
+  height: 39px;
+  justify-content: center;
+  border-radius: 9px;
+  color: var(--muted);
+}
+.ap-drafts .draft-icon:last-child {
+  margin-left: auto;
+}
+.ap-drafts .draft-icon:hover {
+  background: var(--surface);
+  color: var(--blue);
+}
+.ap-drafts .draft-instructions {
+  padding: 18px var(--draft-pad) 4px;
+}
+.ap-drafts .draft-instructions p,
+.ap-drafts .draft-empty p {
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--mute);
+  margin: 0;
+}
+.ap-drafts .draft-search {
+  margin: 18px 0 2px;
+  padding: 0 12px;
+  color: var(--mute);
+  border-radius: 10px;
+  background: var(--surface);
+  border: 1px solid var(--line-soft);
+}
+.ap-drafts .draft-search:focus-within {
+  background: var(--paper);
+  border-color: var(--blue);
+}
+.ap-drafts .draft-search input {
+  height: 42px;
+  flex: 1;
+  min-width: 0;
+  color: var(--ink);
+  outline: none;
+  border: 0;
+  background: transparent;
+}
+.ap-drafts .draft-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  padding: 14px var(--draft-pad) max(22px, env(safe-area-inset-bottom));
+}
+.ap-drafts .draft-scroll > ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 10px;
+}
+.ap-drafts .draft-scroll > ul > li {
+  min-width: 0;
+}
+.ap-drafts .draft-scroll .draft-row {
+  display: grid;
+  gap: 8px;
+  grid-template-columns: minmax(0, 1fr);
+  padding: 15px 33px 15px 16px;
+  width: 100%;
+  text-align: left;
+  position: relative;
+  border: 1px solid var(--line-soft);
+  border-radius: 12px;
+  background: var(--paper);
+}
+.ap-drafts .draft-row[aria-current="true"] {
+  background: var(--wc-selected, #f6f9ff);
+  border-color: var(--wc-accent, #c1d3fc);
+}
+.ap-drafts .draft-row:is(:hover, :focus-visible) {
+  border-color: var(--wc-accent, #84a9f5);
+  background: var(--wc-inset, #f8faff);
+}
+.ap-drafts .draft-meta {
+  color: var(--blue);
+  font-size: 13px;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.ap-drafts .draft-meta b {
+  font-size: 12px;
+  font-weight: 500;
+  background: var(--wc-selected, #e6eeff);
+  padding: 1px 6px;
+  border-radius: 5px;
+}
+.ap-drafts .draft-meta time,
+.ap-drafts .draft-topic {
+  font-size: 12px;
+  color: var(--mute);
+}
+.ap-drafts .draft-meta time {
+  margin-left: auto;
+  font-variant-numeric: tabular-nums;
+}
+.ap-drafts .draft-row strong {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+.ap-drafts .draft-arrow {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--mute);
+}
+.ap-drafts .draft-reader {
+  padding: 9px 0 30px;
+  overflow-wrap: anywhere;
+}
+.ap-drafts .draft-reader > h3 {
+  font-size: 24px;
+  line-height: 1.4;
+  margin: 10px 0 15px;
+  font-weight: 650;
+  text-wrap: balance;
+}
+.ap-drafts .draft-reader > .draft-meta:nth-child(3) {
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--line-soft);
+  color: var(--mute);
+}
+.ap-drafts .draft-reader > p {
+  font-size: 15px;
+  color: var(--mute);
+  line-height: 1.8;
+  margin: 16px 0;
+}
+.ap-drafts .draft-cover {
+  display: block;
+  border-radius: 10px;
+  margin-top: 18px;
+  width: 100%;
+}
+.ap-drafts .draft-empty {
+  display: grid;
+  justify-items: center;
+  gap: 9px;
+  text-align: center;
+  margin: 60px auto 28px;
+  max-width: 265px;
+}
+.ap-drafts .draft-empty b {
+  font-size: 16px;
+  font-weight: 600;
+}
+.ap-drafts .draft-empty svg {
+  color: var(--blue);
+  margin-bottom: 4px;
+}
+.ap-drafts .draft-actions {
+  justify-content: flex-end;
+  border-top: 1px solid var(--line-soft);
+  padding-bottom: max(18px, env(safe-area-inset-bottom));
+}
+.ap-drafts .draft-actions button {
+  min-height: 43px;
+  padding: 0 15px;
+  border-radius: 9px;
+  border: 1px solid var(--line-soft);
+  font-weight: 550;
+  justify-content: center;
+}
+.ap-drafts .draft-actions .draft-primary {
+  background: var(--action, var(--blue));
+  color: white;
+  border-color: var(--action, var(--blue));
+}
+.ap-drafts .draft-actions .draft-primary:hover {
+  background: var(--wc-action-hover, var(--blue-deep));
+}
+.ap-drafts .draft-actions .draft-remove {
+  margin-right: auto;
+  color: var(--wc-danger, #b32828);
+  border-color: transparent;
+  padding-inline: 6px;
+}
+.ap-drafts .draft-actions .draft-delete {
+  background: #bc252d;
+  border-color: #bc252d;
+  color: white;
+}
+.ap-drafts .draft-issue {
+  margin: 12px var(--draft-pad);
+  padding: 10px 12px;
+  color: var(--wc-danger, #941f28);
+  background: var(--wc-danger-soft, #fff1f1);
+  border-radius: 8px;
+  font-size: 13px;
+  line-height: 1.7;
+}
+@keyframes draft-enter {
+  from {
+    opacity: 0.6;
+    transform: translateX(-32px);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  dialog.ap-drafts[open] {
+    animation: draft-enter 0.3s var(--ease);
+  }
+  .ap-drafts[open]::backdrop {
+    animation: ap-fade 0.24s both;
+  }
+  .ap-drafts .draft-reader {
+    animation: ap-enter 0.22s var(--ease);
+  }
+  .ap-drafts button {
+    transition:
+      color 0.2s,
+      border-color 0.2s,
+      background-color 0.2s;
+  }
+}
+@media (max-width: 600px) {
+  .ap-drafts .draft-search input {
+    font-size: 16px;
+  }
+  .ap-drafts .draft-head {
+    padding-block: 10px;
+  }
+}

@@ -1,0 +1,583 @@
+/* =========================================================================
+   CYBERSIGHT Z1 / 装备机库与产品详情
+   ========================================================================= */
+
+/* ---------- 机库 Hero ---------- */
+.z1-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  background: linear-gradient(180deg, #ffffff 0%, #f4f7fb 100%);
+  color: var(--text);
+  border-bottom: 1px solid var(--line-soft);
+  overflow: hidden;
+}
+
+.z1-hero-copy {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  padding: clamp(2rem, 4vw, 3.5rem) var(--gutter);
+}
+
+.z1-hero-copy::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, rgba(15, 23, 42, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 23, 42, 0.045) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: radial-gradient(100% 100% at 20% 30%, #000 0%, transparent 78%);
+  pointer-events: none;
+}
+
+.z1-hero-copy .ap-kicker {
+  position: relative;
+}
+
+.z1-hero h1 {
+  position: relative;
+  margin: 0.9rem 0 0.35rem;
+  font-family: var(--font-display);
+  font-size: clamp(2.8rem, 5.4vw, 4.6rem);
+  font-weight: 700;
+  line-height: 0.98;
+  letter-spacing: -0.055em;
+  color: var(--ink);
+}
+
+.z1-hero h1 span {
+  color: var(--blue);
+}
+
+.z1-hero h2 {
+  position: relative;
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.1rem, 1.9vw, 1.45rem);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--body-text);
+}
+
+.z1-hero p {
+  position: relative;
+  max-width: 38ch;
+  margin: 0.9rem 0 0;
+  font-size: 0.88rem;
+  line-height: 1.85;
+  color: var(--body-text);
+}
+
+.z1-hero-image {
+  position: relative;
+  display: block;
+  min-height: 400px;
+  padding: clamp(1rem, 3vw, 2.25rem);
+  background:
+    linear-gradient(to right, rgba(15, 23, 42, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 23, 42, 0.045) 1px, transparent 1px),
+    radial-gradient(80% 80% at 55% 45%, #ffffff 0%, #e6edf7 82%);
+  background-size:
+    40px 40px,
+    40px 40px,
+    auto;
+  border-left: 1px solid var(--line);
+  overflow: hidden;
+}
+
+.z1-hero-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: transform 700ms var(--ease);
+}
+
+.z1-hero-image:hover img {
+  transform: scale(1.02);
+}
+
+.z1-hero-image > span,
+.z1-gallery > span {
+  position: absolute;
+  left: 1rem;
+  bottom: 0.9rem;
+  z-index: 2;
+  padding: 0.3rem 0.55rem;
+  border: 1px solid rgba(15, 23, 42, 0.16);
+  background: rgba(255, 255, 255, 0.9);
+  color: var(--body-text);
+  font-family: var(--font-mono);
+  font-size: 0.56rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.z1-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 1.2rem 0 0;
+}
+
+.z1-tags > span {
+  padding: 0.35rem 0.6rem;
+  border: 1px solid var(--line);
+  background: #fff;
+  color: var(--body-text);
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.08em;
+}
+
+.z1-hero-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.25rem;
+  margin-top: 1.5rem;
+}
+
+.z1-hero-actions .ap-muted {
+  color: var(--mute);
+}
+
+/* ---------- 机库首页产品阵列 ---------- */
+.z1-card-image {
+  display: block;
+  aspect-ratio: 4 / 3;
+  background: radial-gradient(70% 70% at 50% 45%, #ffffff 0%, #eef2f8 80%);
+  overflow: hidden;
+}
+
+.z1-card-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: transform 600ms var(--ease);
+}
+
+.ap-gear:hover .z1-card-image img {
+  transform: scale(1.03);
+}
+
+.z1-card-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: auto;
+  padding-top: 0.8rem;
+  border-top: 1px solid var(--line-soft);
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--mute);
+}
+
+/* ---------- 产品详情 ---------- */
+.z1-product .z1-first {
+  padding-block: 1.35rem 2.6rem;
+}
+.z1-product-top {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  align-items: start;
+  column-gap: clamp(1.5rem, 4vw, 3.25rem);
+  margin-top: 1.1rem;
+}
+.z1-photos {
+  grid-area: 1/1/3/2;
+}
+.z1-gallery {
+  position: relative;
+  aspect-ratio: 1.68;
+  border: 1px solid var(--line);
+  background: #fff;
+  overflow: hidden;
+}
+
+.z1-gallery img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.z1-thumbnails {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 0.5rem;
+  margin-top: 0.6rem;
+}
+
+.z1-thumbnails button {
+  padding: 3px;
+  border: 1px solid var(--line);
+  background: #fff;
+  aspect-ratio: 1;
+  transition: border-color var(--dur) var(--ease);
+}
+
+.z1-thumbnails button:hover {
+  border-color: var(--blue);
+}
+
+.z1-thumbnails button[aria-pressed="true"] {
+  border: 2px solid var(--blue);
+  padding: 2px;
+}
+
+.z1-thumbnails img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.z1-product-copy h1 {
+  margin: 0.6rem 0 0.35rem;
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 3.8vw, 3.2rem);
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: -0.05em;
+  color: var(--ink);
+}
+
+.z1-product-copy h1 span {
+  color: var(--blue);
+}
+.z1-product-copy p {
+  font-size: 1.16rem;
+  margin-top: 0.4rem;
+}
+.z1-availability {
+  display: inline-block;
+  color: #78530f;
+  padding: 0.5rem 0.75rem;
+  background: #fffaec;
+  border-left: 3px solid var(--yellow);
+  font-size: 0.875rem;
+  margin: 1.25rem 0 0.75rem;
+}
+.z1-facts dl > div {
+  display: flex;
+  gap: 1.5rem;
+  padding: 0.85rem 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 0.94rem;
+}
+.z1-facts dt {
+  color: var(--mute);
+  flex-shrink: 0;
+}
+.z1-facts .discover-buttons {
+  margin-top: 1.45rem;
+}
+.z1-facts .ap-caption {
+  font-size: 0.8rem;
+  margin-top: 0.65rem;
+}
+.z1-thumbnails button {
+  min-height: 44px;
+}
+
+/* ---------- 场景带 ---------- */
+.z1-lifestyle {
+  position: relative;
+  display: grid;
+  align-items: end;
+  justify-items: start;
+  aspect-ratio: 16 / 6.5;
+  min-height: 300px;
+  border-bottom: 1px solid var(--line-soft);
+  background: var(--surface);
+  overflow: hidden;
+}
+
+.z1-lifestyle > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.z1-lifestyle::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.55) 0%,
+    rgba(255, 255, 255, 0.1) 45%,
+    transparent 62%
+  );
+  pointer-events: none;
+}
+
+.z1-lifestyle > div {
+  position: relative;
+  z-index: 1;
+  width: min(52%, 520px);
+  margin: clamp(1.25rem, 3vw, 2.5rem);
+  padding: clamp(1.25rem, 2.6vw, 2rem);
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.94);
+  color: var(--text);
+  backdrop-filter: blur(3px);
+}
+
+.z1-lifestyle span {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--blue);
+}
+
+.z1-lifestyle h2 {
+  margin: 0.5rem 0 0.4rem;
+  font-size: clamp(1.5rem, 3vw, 2.4rem);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+}
+
+.z1-lifestyle p {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--mute);
+}
+
+/* ---------- 特性 ---------- */
+.z1-features {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0;
+  margin: 1.75rem 0;
+  border-top: 1px solid var(--line);
+  border-left: 1px solid var(--line);
+}
+
+.z1-features article {
+  padding: 1.35rem 1.4rem;
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  background: var(--plate);
+}
+
+.z1-features h3 {
+  margin: 0.55rem 0 0.45rem;
+  font-size: 1.06rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.z1-features p {
+  margin: 0;
+  font-size: 0.84rem;
+  line-height: 1.8;
+}
+
+.ap-indicator-index {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  color: var(--blue);
+}
+
+.z1-detail-pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 0;
+  margin-top: 2rem;
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.z1-detail-pair img {
+  width: 100%;
+  height: 100%;
+  min-height: 320px;
+  object-fit: cover;
+}
+
+.z1-detail-pair > div {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  padding: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.z1-detail-pair h2 {
+  margin: 0.5rem 0 0.75rem;
+  font-size: clamp(1.4rem, 2.4vw, 2rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+.z1-detail-pair p {
+  margin: 0 0 0.75rem;
+  font-size: 0.88rem;
+  line-height: 1.85;
+}
+
+/* ---------- 参数 ---------- */
+.z1-specs {
+  background: var(--surface);
+}
+
+.z1-specs dl {
+  display: grid;
+  margin: 1.5rem 0;
+  border-top: 1px solid var(--line);
+}
+
+.z1-specs dl > div {
+  display: grid;
+  grid-template-columns: 170px minmax(0, 1fr);
+  gap: 1.5rem;
+  padding: 0.9rem 0;
+  border-bottom: 1px solid var(--line-faint);
+}
+
+.z1-specs dt {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--mute);
+}
+
+.z1-specs dd {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.8;
+  color: var(--text);
+}
+
+.z1-video {
+  display: block;
+  width: 100%;
+  max-height: 620px;
+  margin-top: 1.25rem;
+  background: var(--ink);
+}
+
+.z1-product .ap-caption {
+  margin-top: 0.6rem;
+}
+
+@media (max-width: 63.99rem) {
+  .z1-hero,
+  .z1-product-top,
+  .z1-detail-pair {
+    grid-template-columns: 1fr;
+  }
+
+  .z1-hero-image {
+    min-height: 0;
+    aspect-ratio: 16 / 10;
+    border-left: 0;
+    border-top: 1px solid var(--line);
+    order: -1;
+  }
+
+  .z1-photos {
+    grid-area: auto;
+    max-width: 630px;
+    width: 100%;
+    justify-self: center;
+  }
+  .z1-product-top {
+    gap: 1rem;
+    grid-template-rows: auto;
+  }
+
+  .z1-lifestyle {
+    aspect-ratio: 4 / 3;
+    min-height: 0;
+  }
+
+  .z1-lifestyle > div {
+    width: min(78%, 420px);
+  }
+
+  .z1-detail-pair img {
+    min-height: 240px;
+  }
+}
+
+@media (max-width: 47.99rem) {
+  .z1-features {
+    grid-template-columns: 1fr;
+  }
+
+  .z1-thumbnails {
+    gap: 5px;
+    margin-top: 8px;
+  }
+  .z1-product .z1-first {
+    padding-block: 0.65rem 1.25rem;
+  }
+  .z1-product-top {
+    gap: 0.8rem;
+    margin-top: 0.25rem;
+  }
+  .z1-product-copy h1 {
+    margin: 0;
+    font-size: clamp(1.7rem, 8.5vw, 2.4rem);
+  }
+  .z1-product-copy p {
+    font-size: 1rem;
+  }
+  .z1-availability {
+    margin: 0;
+    font-size: 0.8rem;
+  }
+  .z1-facts dl > div {
+    font-size: 0.83rem;
+    gap: 1rem;
+    padding: 0.55rem 0;
+  }
+  .z1-facts .discover-buttons {
+    margin-top: 1rem;
+  }
+  .z1-gallery > span {
+    font-size: 0.64rem;
+    bottom: 0.4rem;
+    left: 0.4rem;
+  }
+
+  .z1-specs dl > div {
+    grid-template-columns: 96px minmax(0, 1fr);
+    gap: 0.9rem;
+  }
+
+  .z1-specs dd {
+    font-size: 0.84rem;
+  }
+
+  .z1-lifestyle::after {
+    background: linear-gradient(
+      0deg,
+      rgba(255, 255, 255, 0.72) 0%,
+      rgba(255, 255, 255, 0.2) 55%,
+      transparent 85%
+    );
+  }
+
+  .z1-lifestyle > div {
+    width: calc(100% - 2rem);
+    margin: 1rem;
+  }
+}

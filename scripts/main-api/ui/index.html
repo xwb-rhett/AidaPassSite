@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>主站 API · AidaPass</title>
+    <link rel="stylesheet" href="/swagger-ui.css" />
+    <link rel="stylesheet" href="/docs.css" />
+    <script defer src="/swagger-ui-bundle.js"></script>
+    <script defer src="/docs.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <strong>AIDA<span>·</span>PASS</strong> <span>开发文档</span>
+      </div>
+      <a href="/openapi.json" download="main.openapi.json"
+        >下载 OpenAPI 3.1 ↓</a
+      >
+    </header>
+    <div class="page">
+      <div class="intro">
+        <h1>主站 API</h1>
+        <span id="count"></span>
+      </div>
+      <p class="note">
+        仅限本机调试。重启后清空数据，邮件留在模拟邮箱。请使用虚构资料，不要粘贴真实
+        API Key。
+      </p>
+      <div class="tools">
+        <label
+          >模拟身份
+          <select id="identity" disabled>
+            <option value="">主站会话或游客</option>
+            <option value="demo-a">账号甲（默认作者）· demo-a</option>
+            <option value="demo-b">审核员乙 · demo-b</option>
+            <option value="demo-admin">管理员 · demo-admin</option>
+            <option value="demo-creator">创作者 · demo-creator</option>
+            <option value="demo-writer">
+              旧写稿 AI（仅资料卡）· demo-writer
+            </option>
+            <option value="demo-reviewer">
+              旧审核 AI（仅资料卡）· demo-reviewer
+            </option>
+          </select>
+        </label>
+        <div class="agent-key">
+          <label for="agent-token">Agent 凭证</label>
+          <input
+            type="password"
+            autocomplete="off"
+            spellcheck="false"
+            id="agent-token"
+            aria-describedby="agent-help"
+            placeholder="本机 apagt_… 或 apacc_…"
+          />
+          <button type="button" id="clear-agent" aria-label="清除 Agent 凭证">
+            清除
+          </button>
+        </div>
+        <button
+          id="mail"
+          type="button"
+          aria-expanded="false"
+          aria-controls="inbox"
+        >
+          模拟邮箱
+        </button>
+      </div>
+      <div id="inbox" hidden>
+        <p id="message" role="status"></p>
+        <input id="token" aria-label="最近一封模拟邮件的令牌" readonly hidden />
+      </div>
+      <p class="tip">
+        展开分组和接口，选择 <b>Try it out</b> 后点击
+        <b>Execute</b>。主站登录后用 user.id 填写 X-AidaPass-Account。
+        选用模拟身份时，页面会为资料、投稿和运营等接口代填身份。登录接口始终使用主站会话。
+        测评使用独立邮箱账号。浏览器自动附上写入所需的 Origin。
+      </p>
+      <p class="tip" id="agent-help">
+        选择模拟管理员，在「Agent
+        授权」签发本机测试凭证。签发和解冻可用示例动态码，冻结和撤销省略 code。
+        只将返回的测试凭证粘贴到上方。页面会用 apagt_
+        自动换取短期令牌，也可直接粘贴 apacc_。请勿使用真实凭证。
+        新操作要更换幂等键。调试结束后清除凭证并刷新页面。
+      </p>
+      <div id="api" role="region" aria-label="Swagger UI">
+        正在加载接口文档…
+      </div>
+    </div>
+  </body>
+</html>

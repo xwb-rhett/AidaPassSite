@@ -1,0 +1,6 @@
+{
+  "name": "AidaPass — AI 素质培养与极客潮流站",
+  "description": "培育 AI 时代的思考者、创造者与智能组织者。AidaPass 集 AI 素质培养体系、前沿 AI 资讯、AI 电子潮玩好物与即开即用算力服务于一体。",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,111 @@
+- link "跳到主要内容":
+  - /url: "#main"
+- banner:
+  - button "返回 AidaPass 首页":
+    - generic: AIDA
+    - generic: PASS
+  - navigation "主导航":
+    - button "01AI前线"
+    - button "02培养基地"
+    - button "03极潮装备"
+    - button "04算力补给站"
+  - button "进入算力台"
+- main:
+  - img "AidaPass 四位年轻极客与趴卧的算力猫"
+  - button "与算力猫互动"
+  - paragraph:
+    - generic: AIDA
+    - generic: PASS · AI 原生，触手可及
+  - heading "培育 AI 时代的思考者、创造者与智能组织者。" [level=1]
+  - button "开始 AI 能力测评":
+    - generic: 开始 AI 能力测评
+  - button "算力通行证":
+    - generic: 算力通行证
+  - region "四大栏目导览":
+    - button "01 AI前线":
+      - generic: "01"
+      - generic: AI前线
+    - button "02 培养基地":
+      - generic: "02"
+      - generic: 培养基地
+    - button "03 极潮装备":
+      - generic: "03"
+      - generic: 极潮装备
+    - button "04 算力补给站":
+      - generic: "04"
+      - generic: 算力补给站
+  - generic: AI 能力测评 · Q02 / 04
+  - button "上一题":
+    - generic: 上一题
+  - button "重置":
+    - generic: 重置
+  - heading "你更倾向于采取哪种处理方式？" [level=2]
+  - button "让第二个不同模型充当审稿人进行交叉质询与事实核查":
+    - generic: 让第二个不同模型充当审稿人进行交叉质询与事实核查
+  - button "把结论放进代码或真实场景里跑一遍测试用例看看结果":
+    - generic: 把结论放进代码或真实场景里跑一遍测试用例看看结果
+  - button "调整结构化输出 Schema 与人工复核节点，防止同类失误流转":
+    - generic: 调整结构化输出 Schema 与人工复核节点，防止同类失误流转
+  - generic: COCKPIT HUD · 素养战术仪
+  - generic: "|"
+  - text: SYNC
+  - strong: 43%
+  - generic: → 49%
+  - generic: "|"
+  - generic: STEP 01/04
+  - button "实测矢量"
+  - button "修课增幅"
+  - img "浅色高达机舱风格 AI 素质五维战术雷达":
+    - generic: 提示词工程
+    - generic: 模型认知
+    - generic: 伦理素养
+    - generic: 工程创造
+    - generic: Agent 调度
+  - button "PRM-01 提示词工程 50% +6%":
+    - generic: PRM-01
+    - generic: 提示词工程
+    - generic: 50%
+    - generic: +6%
+  - button "COG-02 模型认知 49% +6%":
+    - generic: COG-02
+    - generic: 模型认知
+    - generic: 49%
+    - generic: +6%
+  - button "ETH-03 伦理素养 50% +6%":
+    - generic: ETH-03
+    - generic: 伦理素养
+    - generic: 50%
+    - generic: +6%
+  - button "ENG-04 工程创造 34% +6%":
+    - generic: ENG-04
+    - generic: 工程创造
+    - generic: 34%
+    - generic: +6%
+  - button "ORC-05 Agent 调度 34% +6%":
+    - generic: ORC-05
+    - generic: Agent 调度
+    - generic: 34%
+    - generic: +6%
+  - generic: TARGET LOCK · PRM-01
+  - generic: 50% → 56%
+  - paragraph:
+    - generic: 提示词工程：
+    - text: 结构化上下文设计、输出 Schema 约束与多轮任务拆解能力。
+  - button "打开极客终端":
+    - generic: 极客终端
+- contentinfo:
+  - button "返回 AidaPass 首页":
+  - generic: AIDA
+  - generic: PASS
+  - generic: · 培养基地
+  - paragraph: 培育 AI 时代的思考者、创造者与智能组织者。Use. Own. Learn. Create. Organize.
+  - paragraph: aidapass.com.cn
+  - navigation:
+    - button "首页门户"
+    - button "AI前线"
+    - button "培养基地"
+    - button "极潮装备"
+    - button "算力补给站"
+  - generic: MINIMAL COMPUTE × MECHA CAT
+  - generic: ·
+  - generic: Power by DigQuant Technology

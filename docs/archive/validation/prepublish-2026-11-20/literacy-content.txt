@@ -1,0 +1,150 @@
+- link "跳到主要内容":
+  - /url: "#main"
+- banner:
+  - button "返回 AidaPass 首页":
+    - generic: AIDA
+    - generic: PASS
+  - navigation "主导航":
+    - button "01AI前线"
+    - button "02培养基地": 02培养基地
+    - button "03极潮装备"
+    - button "04算力补给站"
+  - button "进入算力台"
+- main:
+  - button "返回 AidaPass 首页门户":
+    - generic: 返回 AidaPass 首页门户
+  - generic: DECK · literacy
+  - generic: 02 · PILOT ACADEMY · 培养基地
+  - generic: /
+  - generic: 已选整备课程 0 / 4
+  - heading "从思考者跃迁为智能组织者" [level=2]
+  - paragraph:
+    - generic: 思考者：
+    - text: 不被模型幻觉与信息洪流裹挟，具备对问题本质的拆解力、对提示词逻辑的审视力以及对多源结论的核验力。
+  - generic: 驾驶员职阶切换 · PILOT CLASS SELECTOR
+  - button "01 · Thinker SMART 思考者":
+    - generic: 01 · Thinker
+    - generic: SMART
+    - generic: 思考者
+  - button "02 · Creator CODE 创造者":
+    - generic: 02 · Creator
+    - generic: CODE
+    - generic: 创造者
+  - button "03 · Intelligent Organizer FAST 智能组织者":
+    - generic: 03 · Intelligent Organizer
+    - generic: FAST
+    - generic: 智能组织者
+  - img "AidaPass 未来感装甲校准舱与全息实训控制台"
+  - generic: UNIT-01 · Human as Observer · 思辨与判断
+  - text: 推荐算力档位：
+  - strong: SMART
+  - generic: 子栏目 01 · 驾驶员职阶能力矩阵
+  - generic: 点击下方航路节点或能力维度切换查看各阶段核心素养与毕业产物
+  - generic: EVOLUTION PATH · 三阶同步演进拓扑
+  - img "思考者到创造者再到智能组织者的三阶演进机甲拓扑图":
+    - generic: PILOT SYNC ARCHITECTURE · STAGE 01 → 03
+    - generic: "01"
+    - generic: 思考者
+    - generic: SMART
+    - generic: "02"
+    - generic: 创造者
+    - generic: CODE
+    - generic: "03"
+    - generic: 智能组织者
+    - generic: FAST
+  - generic: CORE QUESTION · 核心追问
+  - generic: “这个问题值得问 AI 吗？它的推理边界在哪里？”
+  - generic: UNIT-01 · THINKER · 思辨与事实核查
+  - heading "思考者核心能力规格" [level=3]
+  - generic: 算力协同档位：SMART
+  - generic: MOD-01
+  - generic: 第一性原理拆解与结构化提问
+  - generic: MOD-02
+  - generic: 模型输出溯源、交叉验证与事实审计
+  - generic: MOD-03
+  - generic: AI 伦理、数据隐私与学术规范判断
+  - generic: MISSION DELIVERABLE · 阶段实训产物
+  - generic: 独立完成一份带完整引用验证链条的行业研究简报。
+  - button "查看 SMART 算力":
+    - generic: 查看 SMART 算力
+  - generic: 子栏目 02 · 模块化实训整备舱
+  - button "全部课程"
+  - button "高校实验室"
+  - button "Agent 实战"
+  - button "素养基础"
+  - button "创造力工坊"
+  - button "CRS-01高校实验室 · 6 周 · 12 学时实验 CODE 金融科技实验课：AI 量化分析与合规审计 金融科技 / 数字经济本科与研究生 点击预览":
+    - generic: CRS-01
+    - generic: 高校实验室 · 6 周 · 12 学时实验
+    - generic: CODE
+    - generic: 金融科技实验课：AI 量化分析与合规审计
+    - generic: 金融科技 / 数字经济本科与研究生
+    - generic: 点击预览
+  - button "CRS-02Agent 实战 · 4 周 · 8 个实战任务 SMART 智能组织者实战：从单次对话到多 Agent 编排 开发者 / 产品设计 / AI 极客 点击预览":
+    - generic: CRS-02
+    - generic: Agent 实战 · 4 周 · 8 个实战任务
+    - generic: SMART
+    - generic: 智能组织者实战：从单次对话到多 Agent 编排
+    - generic: 开发者 / 产品设计 / AI 极客
+    - generic: 点击预览
+  - button "CRS-03素养基础 · 3 周 · 轻量化入门 FAST AI 原生素养导论：提示词工程之外的思维训练 商科 / 人文社科师生及 AI 初学者 点击预览":
+    - generic: CRS-03
+    - generic: 素养基础 · 3 周 · 轻量化入门
+    - generic: FAST
+    - generic: AI 原生素养导论：提示词工程之外的思维训练
+    - generic: 商科 / 人文社科师生及 AI 初学者
+    - generic: 点击预览
+  - button "CRS-04创造力工坊 · 周末 Workshop · 2 天 VISION 桌面电子潮玩工坊：给你的桌宠接入大脑 硬件玩家 / 潮流科技爱好者 / 高校创客社团 点击预览":
+    - generic: CRS-04
+    - generic: 创造力工坊 · 周末 Workshop · 2 天
+    - generic: VISION
+    - generic: 桌面电子潮玩工坊：给你的桌宠接入大脑
+    - generic: 硬件玩家 / 潮流科技爱好者 / 高校创客社团
+    - generic: 点击预览
+  - generic: CRS-01 · 高校实验室 · 6 周 · 12 学时实验
+  - generic: 算力配额：500K Tokens / 人 · 档位 CODE
+  - heading "金融科技实验课：AI 量化分析与合规审计" [level=3]
+  - paragraph: 承接高校金融科技实践教学场景，学生在隔离预算池内调用 CODE 与 SMART 算力，完成财报文本解析、因子代码生成与风控提示词审计。
+  - generic: OBJECTIVES · 核心培养目标
+  - list:
+    - generic: ◆
+    - generic: 理解大模型在结构化与非结构化金融数据中的能力边界
+    - generic: ◆
+    - generic: 掌握使用 CODE 档位生成并回测 Python 数据管道
+    - generic: ◆
+    - generic: 学会为研究工作流设置可追溯的 API Key 与用量上限
+  - generic: LAB STEPPER · 实验单元切换
+  - button "Week 1"
+  - button "Week 2"
+  - button "Week 3"
+  - button "Week 4"
+  - generic: 算力账户与实验环境初始化
+  - generic: 实验内容：领取课程算力券，配置 OpenAI-compatible 接入
+  - button "加入学习路径":
+    - generic: 加入学习路径
+  - button "展开完整大纲":
+    - generic: 展开完整大纲
+  - button "分配课程算力预算 →"
+  - generic: STEP 01 · 班级预算隔离
+  - paragraph: 教师可在实验开课前一键为 120 人班级签发受限 Scoped Key 与单人 500K Token 上限，避免账单失控。
+  - generic: STEP 02 · 潮玩硬件联动
+  - paragraph: 在「桌面电子潮玩工坊」中把学习成果烧录进 Petti 点阵桌宠，通过真实 MQTT 触发构建与余额提醒。
+  - generic: STEP 03 · 实时算力接驳
+  - paragraph: 完成课程整备后，直接进入算力控制台领取体验算力券。
+  - button "算力台 →"
+- contentinfo:
+  - button "返回 AidaPass 首页":
+  - generic: AIDA
+  - generic: PASS
+  - generic: · 培养基地
+  - paragraph: 培育 AI 时代的思考者、创造者与智能组织者。Use. Own. Learn. Create. Organize.
+  - paragraph: aidapass.com.cn
+  - navigation:
+    - button "首页门户"
+    - button "AI前线"
+    - button "培养基地"
+    - button "极潮装备"
+    - button "算力补给站"
+  - generic: MINIMAL COMPUTE × MECHA CAT
+  - generic: ·
+  - generic: Power by DigQuant Technology

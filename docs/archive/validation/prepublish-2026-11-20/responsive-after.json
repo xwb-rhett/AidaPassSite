@@ -1,0 +1,177 @@
+[
+  {
+    "route": "/",
+    "brokenImages": [],
+    "client": 305,
+    "scroll": 306,
+    "width": 320
+  },
+  {
+    "route": "/",
+    "brokenImages": [],
+    "client": 360,
+    "scroll": 360,
+    "width": 375
+  },
+  {
+    "route": "/",
+    "brokenImages": [],
+    "client": 753,
+    "scroll": 753,
+    "width": 768
+  },
+  {
+    "route": "/",
+    "brokenImages": [],
+    "client": 1009,
+    "scroll": 1009,
+    "width": 1024
+  },
+  {
+    "route": "/",
+    "brokenImages": [],
+    "client": 1425,
+    "scroll": 1425,
+    "width": 1440
+  },
+  {
+    "route": "/news",
+    "brokenImages": [],
+    "client": 305,
+    "scroll": 306,
+    "width": 320
+  },
+  {
+    "route": "/news",
+    "brokenImages": [],
+    "client": 360,
+    "scroll": 360,
+    "width": 375
+  },
+  {
+    "route": "/news",
+    "brokenImages": [],
+    "client": 753,
+    "scroll": 753,
+    "width": 768
+  },
+  {
+    "route": "/news",
+    "brokenImages": [],
+    "client": 1009,
+    "scroll": 1009,
+    "width": 1024
+  },
+  {
+    "route": "/news",
+    "brokenImages": [],
+    "client": 1425,
+    "scroll": 1425,
+    "width": 1440
+  },
+  {
+    "route": "/literacy",
+    "brokenImages": [],
+    "client": 305,
+    "scroll": 306,
+    "width": 320
+  },
+  {
+    "route": "/literacy",
+    "brokenImages": [],
+    "client": 360,
+    "scroll": 360,
+    "width": 375
+  },
+  {
+    "route": "/literacy",
+    "brokenImages": [],
+    "client": 753,
+    "scroll": 753,
+    "width": 768
+  },
+  {
+    "route": "/literacy",
+    "brokenImages": [],
+    "client": 1009,
+    "scroll": 1009,
+    "width": 1024
+  },
+  {
+    "route": "/literacy",
+    "brokenImages": [],
+    "client": 1425,
+    "scroll": 1425,
+    "width": 1440
+  },
+  {
+    "route": "/gear",
+    "brokenImages": [],
+    "client": 305,
+    "scroll": 306,
+    "width": 320
+  },
+  {
+    "route": "/gear",
+    "brokenImages": [],
+    "client": 360,
+    "scroll": 360,
+    "width": 375
+  },
+  {
+    "route": "/gear",
+    "brokenImages": [],
+    "client": 753,
+    "scroll": 753,
+    "width": 768
+  },
+  {
+    "route": "/gear",
+    "brokenImages": [],
+    "client": 1009,
+    "scroll": 1009,
+    "width": 1024
+  },
+  {
+    "route": "/gear",
+    "brokenImages": [],
+    "client": 1425,
+    "scroll": 1425,
+    "width": 1440
+  },
+  {
+    "route": "/compute",
+    "brokenImages": [],
+    "client": 305,
+    "scroll": 306,
+    "width": 320
+  },
+  {
+    "route": "/compute",
+    "brokenImages": [],
+    "client": 360,
+    "scroll": 360,
+    "width": 375
+  },
+  {
+    "route": "/compute",
+    "brokenImages": [],
+    "client": 753,
+    "scroll": 753,
+    "width": 768
+  },
+  {
+    "route": "/compute",
+    "brokenImages": [],
+    "client": 1009,
+    "scroll": 1009,
+    "width": 1024
+  },
+  {
+    "route": "/compute",
+    "brokenImages": [],
+    "client": 1425,
+    "scroll": 1425,
+    "width": 1440
+  }
+]

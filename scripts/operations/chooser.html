@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>选择演示账号 · AidaPass 运营后台</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #f7f9fc;
+        color: #101c36;
+        font:
+          16px/1.6 "Segoe UI",
+          "Microsoft YaHei",
+          sans-serif;
+        display: grid;
+        min-height: 100svh;
+        place-items: center;
+      }
+      main {
+        width: min(448px, 100%);
+        padding: 36px 26px;
+      }
+      header {
+        color: #1d4ed8;
+        font-weight: 750;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        letter-spacing: -0.04em;
+        font-size: 22px;
+      }
+      header span {
+        font-size: 14px;
+        font-weight: 500;
+        color: #475569;
+        border-left: 1px solid #cbd5e1;
+        padding-left: 12px;
+        letter-spacing: 0;
+      }
+      h1 {
+        margin: 42px 0 22px;
+        font-size: 28px;
+        letter-spacing: -0.03em;
+      }
+      button {
+        background: white;
+        color: inherit;
+        font: inherit;
+        cursor: pointer;
+        display: grid;
+        grid-template-columns: auto 1fr auto;
+        align-items: center;
+        gap: 12px;
+        width: 100%;
+        padding: 18px 20px;
+        text-align: left;
+        border: 1px solid #dbe2ee;
+        border-radius: 12px;
+        margin: 12px 0;
+      }
+      button::after {
+        content: "";
+        width: 7px;
+        height: 7px;
+        border: solid #1d4ed8;
+        border-width: 1.5px 1.5px 0 0;
+        transform: rotate(45deg);
+      }
+      button:hover,
+      button:focus-visible {
+        border-color: #1d4ed8;
+        outline: 2px solid #dbeafe;
+        color: #1d4ed8;
+      }
+      small,
+      p {
+        color: #52637e;
+        font-size: 14px;
+      }
+      p {
+        margin: 22px 0;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>AidaPass <span>运营后台</span></header>
+      <h1>选择本机演示账号</h1>
+      <button data-account="ops-admin">
+        <strong>admin</strong><small>管理员</small>
+      </button>
+      <button data-account="ops-reviewer">
+        <strong>reviewer</strong><small>审核员</small>
+      </button>
+      <button data-account="ops-author">
+        <strong>author</strong><small>普通作者，可调整角色</small>
+      </button>
+      <p>仅使用本机模拟数据，重启演示服务后重置。</p>
+    </main>
+    <script src="/__demo.js"></script>
+  </body>
+</html>

@@ -1,0 +1,1047 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>AidaPass 首页原型 · 一览无遗</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet" />
+<style>
+/* ============================================================
+   AidaPass 首页原型
+   原则：一览无遗 / 多选少找（docs/archive/设想/03-站点原则-一览无遗.md）
+   视觉：高达配色比例 + 极客机能风（docs/archive/设想/07-视觉风格方向.md）
+   ============================================================ */
+
+:root {
+  --armor: #F4F6FA;
+  --armor-pure: #FFFFFF;
+  --frame: #0F172A;
+  --frame-soft: #1B2540;
+  --cobalt: #1D4ED8;
+  --cobalt-soft: #E8EEFF;
+  --vfin: #F59E0B;
+  --vfin-soft: #FEF6E4;
+  --core: #DC2626;
+  --core-soft: #FDECEC;
+
+  --ink: #0F172A;
+  --ink-2: #273449;
+  --ink-3: #55657F;
+  --seam: #D5DCE8;
+  --seam-strong: #B7C2D4;
+
+  --font-display: "Outfit", "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+  --font-sans: "DM Sans", "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --strip-w: 156px;
+  --card-open-w: 636px;
+}
+
+* { box-sizing: border-box; }
+
+html, body { min-width: 1400px;
+  margin: 0;
+  height: 100%;
+  background: var(--armor);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  overflow: hidden;            /* 首屏即索引：不靠滚动发现内容 */
+  display: flex;
+  flex-direction: column;
+}
+
+button { font: inherit; color: inherit; cursor: pointer; }
+
+/* ---------- 背景：甲板网格 + 扫描线 ---------- */
+.deck-bg {
+  position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background-color: var(--armor);
+  background-image:
+    linear-gradient(to right, rgba(15, 23, 42, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 23, 42, 0.045) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+.deck-bg::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(to bottom,
+    transparent 0%, rgba(29,78,216,.045) 46%, rgba(29,78,216,.085) 50%,
+    rgba(29,78,216,.045) 54%, transparent 100%);
+  animation: scan 11s linear infinite;
+}
+@keyframes scan { from { transform: translateY(-100%); } to { transform: translateY(100%); } }
+
+/* ---------- 顶栏 ---------- */
+.topbar {
+  position: relative; z-index: 3; flex: 0 0 auto;
+  display: flex; align-items: center; gap: 26px;
+  padding: 0 26px; height: 62px;
+  background: var(--armor-pure);
+  border-bottom: 1px solid var(--seam);
+}
+.topbar::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px;
+  background: linear-gradient(to right,
+    var(--cobalt) 0 78%, transparent 78% 91%, var(--vfin) 91% 96%, var(--core) 96%);
+}
+
+/* 首页热区：Logo 与「首页」同属一个按钮，整块可点 */
+.home-hit {
+  display: inline-flex; align-items: center; gap: 14px;
+  background: none; border: 0;
+  padding: 7px 12px 7px 8px; border-radius: 3px;
+  transition: background-color .18s;
+}
+.home-hit:hover { background: var(--cobalt-soft); }
+.home-hit:focus-visible { outline: 2px solid var(--cobalt); outline-offset: 2px; }
+.home-hit svg { display: block; flex: none; }
+
+.brand-word {
+  font-family: var(--font-display); font-weight: 700; font-size: 17px;
+  letter-spacing: .06em; line-height: 1; display: inline-flex; align-items: center;
+}
+.brand-word i { width: 6px; height: 6px; border-radius: 50%; background: var(--core); margin: 0 6px; flex: none; }
+.brand-word .a { color: #222736; }
+.brand-word .p { color: #8D6DC0; }
+
+/* 首页文字按钮：同属热区内部，视觉上是一段文字 */
+.home-label {
+  font-size: 15px; line-height: 1; letter-spacing: .01em;
+  color: var(--ink); padding-left: 14px;
+  border-left: 1px solid var(--seam);
+  transition: color .18s;
+}
+.home-hit:hover .home-label { color: var(--cobalt); }
+.home-label[data-current="true"] { color: var(--cobalt); font-weight: 500; }
+
+/* 四个栏目：纯文字平铺，B 站式 */
+.topbar-nav { display: flex; align-items: center; gap: 2px; margin-left: 14px; }
+.topbar-nav button {
+  position: relative;
+  padding: 9px 13px; background: none; border: 0;
+  font-size: 14.5px; line-height: 1; color: var(--ink-2);
+  transition: color .16s;
+}
+.topbar-nav button::after {
+  content: ""; position: absolute; left: 13px; right: 13px; bottom: 2px;
+  height: 2px; background: var(--cobalt);
+  transform: scaleX(0); transform-origin: left;
+  transition: transform .24s var(--ease-out);
+}
+.topbar-nav button:hover { color: var(--cobalt); }
+.topbar-nav button[aria-current] { color: var(--cobalt); font-weight: 600; }
+.topbar-nav button[aria-current]::after { transform: scaleX(1); }
+.topbar-nav button:hover::after { transform: scaleX(1); }
+.topbar-nav button[aria-current="true"] { color: var(--cobalt); }
+.topbar-nav button[aria-current="true"]::after { transform: scaleX(1); }
+
+
+.topbar-right { margin-left: auto; display: flex; align-items: center; gap: 10px; }
+.badge-code {
+  font-family: var(--font-mono); font-size: 10px; letter-spacing: .08em;
+  color: var(--ink-3); padding: 5px 9px; border: 1px solid var(--seam); background: var(--armor);
+}
+.badge-code b { color: var(--cobalt); font-weight: 600; }
+
+/* 顶栏 CTA：参照 B 站「投稿」的独立高亮按钮 */
+.top-cta {
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 8px 16px; background: var(--cobalt); color: #fff; border: 0;
+  font-size: 13.5px; font-weight: 500;
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 7px), calc(100% - 7px) 100%, 0 100%);
+  transition: background-color .2s;
+}
+.top-cta:hover { background: var(--frame); }
+.top-cta svg { transition: transform .2s var(--ease-out); }
+.top-cta:hover svg { transform: translateX(3px); }
+
+.nameplate {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 6px 10px 6px 12px; background: var(--frame); color: #fff; border: 0;
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 7px), calc(100% - 7px) 100%, 0 100%);
+  transition: background-color .2s;
+}
+.nameplate:hover { background: var(--cobalt); }
+.nameplate em { font-style: normal; font-family: var(--font-mono); font-size: 10px; letter-spacing: .08em; color: rgba(255,255,255,.62); }
+.nameplate strong { font-family: var(--font-display); font-weight: 600; font-size: 14px; letter-spacing: .12em; }
+
+/* ---------- 主体 ---------- */
+.stage {
+  position: relative; z-index: 2; flex: 1 1 auto; min-height: 0;
+  display: grid; grid-template-columns: minmax(0,1fr) 366px;
+}
+
+/* ---- 左侧：档案夹 + 横向抽出 ---- */
+.vault {
+  position: relative; min-width: 0; min-height: 0;
+  display: flex; flex-direction: column; justify-content: center;
+  padding: 16px 24px; border-right: 1px solid var(--seam);
+}
+
+.vault-head { flex: none; display: flex; align-items: flex-end; justify-content: space-between; gap: 22px; margin-bottom: 14px; }
+.kicker {
+  display: flex; align-items: center; gap: 9px; margin-bottom: 7px;
+  font-family: var(--font-mono); font-size: 10px; font-weight: 500;
+  letter-spacing: .1em; color: var(--ink-3);
+}
+.kicker::before { content: ""; width: 22px; height: 3px; background: var(--cobalt); flex: none; }
+.vault-title h1 {
+  margin: 0; font-family: var(--font-display); font-weight: 700;
+  font-size: clamp(20px, 1.55vw, 24px); line-height: 1.2; letter-spacing: -.025em;
+  white-space: nowrap;
+}
+.vault-title h1 .hl { color: var(--cobalt); }
+.vault-sub { margin: 6px 0 0; font-size: 11.5px; line-height: 1.55; color: var(--ink-2); max-width: 600px; }
+
+.hint {
+  flex: none; display: flex; align-items: center; gap: 10px;
+  padding: 7px 10px; background: var(--armor-pure); border: 1px solid var(--seam);
+}
+.hint-label { font-size: 10.5px; color: var(--ink-3); font-family: var(--font-mono); letter-spacing: .06em; }
+.hint-steps { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; color: var(--ink-2); }
+.hint-steps b {
+  display: inline-grid; place-items: center; width: 16px; height: 16px;
+  background: var(--seam-strong); color: #fff; font-family: var(--font-mono);
+  font-size: 9.5px; font-weight: 600; transition: background-color .2s;
+}
+.hint-steps b.on { background: var(--cobalt); }
+.hint-sep { color: var(--seam-strong); font-size: 11px; }
+
+/* ============ 容器 + 卡片 ============ */
+.archive {
+  --chamfer: 18px;
+  --chamfer-sm: 9px;
+  --strip: 177px;
+  --tray-line: rgba(255, 255, 255, .10);
+  --tray-dim: rgba(255, 255, 255, .34);
+
+  flex: 0 0 auto; height: clamp(330px, 44vh, 400px);
+  display: grid; grid-template-columns: 126px minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  position: relative; overflow: hidden;
+  background: linear-gradient(180deg, #26313F 0%, #1B2431 26%, #141C27 66%, #101822 100%);
+  border: 1px solid #0A0F16;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.10),
+    inset 0 0 0 1px rgba(255,255,255,.03),
+    0 2px 0 rgba(255,255,255,.45),
+    0 10px 24px -8px rgba(15,23,42,.35);
+}
+.archive::before {
+  content: "";
+  position: absolute; left: 126px; right: 0; top: 0; height: 11px;
+  background: linear-gradient(180deg, #5A6B84 0%, #3D4C60 40%, #2E3B4C 100%);
+  border-bottom: 1px solid rgba(0, 0, 0, .50);
+  box-shadow: 0 6px 13px rgba(0, 0, 0, .45);
+  pointer-events: none; z-index: 30;
+}
+.archive::after {
+  content: ""; position: absolute; right: 6px; bottom: 22px; width: 26px; height: 26px;
+  border-right: 1px solid rgba(255,255,255,.22);
+  border-bottom: 1px solid rgba(255,255,255,.22);
+  pointer-events: none; z-index: 30;
+}
+
+/* 容器本体（左） */
+.spine {
+  position: relative;
+  display: flex; flex-direction: column; justify-content: center;
+  padding: 6px; min-height: 0; height: 100%;
+  background: linear-gradient(180deg, #3A4759 0%, #2C3849 32%, #232E3D 72%, #1E2733 100%);
+  border-right: 1px solid rgba(0,0,0,.55);
+  box-shadow: inset 1px 0 0 rgba(255,255,255,.10), 14px 0 26px rgba(0, 0, 0, .34);
+  z-index: 20;
+}
+.spine-mark {
+  position: absolute; left: 0; top: 0; bottom: 0; width: 27px;
+  display: flex; align-items: center; justify-content: center;
+  border-right: 1px solid var(--tray-line);
+  background: linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,0));
+}
+.spine-mark span {
+  writing-mode: vertical-rl;
+  font-family: var(--font-mono); font-size: 9px; font-weight: 500;
+  letter-spacing: .26em; color: var(--tray-dim);
+}
+.spine::before {
+  content: ""; position: absolute; left: 0; top: 0; width: 27px; height: 4px;
+  background: repeating-linear-gradient(-45deg, var(--vfin) 0 6px, transparent 6px 12px);
+  opacity: .9;
+}
+.spine-ticks {
+  position: absolute; right: 0; top: 12px; bottom: 12px; width: 9px;
+  display: flex; flex-direction: column; justify-content: space-between;
+  pointer-events: none;
+}
+.spine-ticks i { display: block; height: 1px; background: rgba(255,255,255,.18); }
+.spine-ticks i:nth-child(3n) { width: 100%; background: rgba(255,255,255,.30); }
+.spine-ticks i:nth-child(3n+1) { width: 55%; }
+
+/* 托盘：四张卡并排，抽出的那张向右展开 */
+.tray {
+  position: relative;
+  overflow: hidden;
+  container-type: inline-size;
+  display: flex; align-items: stretch;
+  padding: 11px 7px 10px; min-height: 0; height: 100%;
+  background-image:
+    linear-gradient(0deg, rgba(0,0,0,.42) 0%, rgba(0,0,0,.14) 9%, transparent 22%),
+    linear-gradient(180deg, rgba(0,0,0,.34) 0%, rgba(0,0,0,.10) 8%, transparent 20%),
+    repeating-linear-gradient(to right, rgba(255,255,255,.10) 0 1px, transparent 1px 64px),
+    linear-gradient(to right, rgba(0,0,0,.30) 0%, transparent 6%),
+    radial-gradient(120% 90% at 78% 88%, rgba(120,152,200,.16) 0%, transparent 62%),
+    linear-gradient(100deg, #26313F 0%, #1C2634 46%, #151E2A 100%);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%;
+}
+.tray::before {
+  content: "";
+  position: absolute; left: 0; right: 0; bottom: 0; height: 7px;
+  background: linear-gradient(180deg, #46556B 0%, #303D4E 40%, #232E3D 100%);
+  border-top: 1px solid rgba(255, 255, 255, .18);
+  box-shadow: 0 -4px 9px rgba(0, 0, 0, .34), inset 0 -1px 0 rgba(0, 0, 0, .35);
+  z-index: 30; pointer-events: none;
+}
+.tray::after {
+  content: ""; position: absolute; right: 0; top: 0; bottom: 0; width: 6px;
+  background-image: linear-gradient(to bottom, rgba(255,255,255,.20) 1px, transparent 1px);
+  background-size: 100% 9px;
+  opacity: .45; pointer-events: none; z-index: 30;
+  border-left: 1px solid var(--tray-line);
+}
+
+/* 承载投影的一层 */
+/* ---- 卡包里的四张卡：尺寸恒定，整体滑动进出 ---- */
+.fileslot {
+  position: relative;
+  flex: 0 0 var(--strip);
+  min-width: 0; min-height: 0;
+  display: flex;
+  /* 让位也走 transform：flex-grow 过渡会按终值算位置，槽位会先跳再拉伸 */
+  transition: transform .56s var(--ease-out);
+}
+.fileslot + .fileslot { margin-left: -26px; }
+.fileslot:nth-of-type(1) { z-index: 5; }
+.fileslot:nth-of-type(2) { z-index: 4; }
+.fileslot:nth-of-type(3) { z-index: 3; }
+.fileslot:nth-of-type(4) { z-index: 2; }
+/* 抽出：原地向右展开，层级不动 */
+.fileslot[data-open] .file { transform: translateX(0); }
+.fileslot[data-after] { transform: translateX(var(--pull, 413px)); }
+
+
+.fileslot::before {
+  content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 20px;
+  background: linear-gradient(to bottom,
+    rgba(15, 23, 42, .24) 0%,
+    rgba(15, 23, 42, .13) 22%,
+    rgba(15, 23, 42, .055) 50%,
+    rgba(15, 23, 42, .018) 78%,
+    transparent 100%);
+  pointer-events: none; z-index: -1;
+}
+
+/* 空出来的卡位 */
+
+/* ---- 卡片本体 ---- */
+.file {
+  --accent: var(--cobalt);
+  /* 锚在槽位左缘（该位置静态，不随 flex 动画变化）
+     宽度恒定，位移全部由 transform 驱动 → 合成层逐帧更新，卡片是真的在滑 */
+  position: absolute; top: 0; bottom: 0; left: 0;
+  width: var(--file-w, 590px);
+  display: block;
+  transform: translateX(calc(-100% + var(--strip)));
+  min-width: 0; min-height: 0;
+  background: linear-gradient(90deg, #FFFFFF 0%, #FFFFFF 72%, #F2F5FA 100%);
+  border: 1px solid rgba(255,255,255,.16);
+  border-right-color: rgba(0,0,0,.22);
+  border-top: 4px solid var(--accent);
+  overflow: hidden;
+  /* 只留这一条 transition：后声明的会覆盖前面的 */
+  transition: transform .56s var(--ease-out), border-color .2s;
+}
+
+/* 边缘层次 */
+.file::before {
+  content: ""; position: absolute; inset: 0; z-index: 4; pointer-events: none;
+  background:
+    linear-gradient(90deg, rgba(255,255,255,.95) 0 1px, transparent 4px),
+    linear-gradient(270deg, rgba(15,23,42,.16) 0 1px, rgba(15,23,42,.05) 5px, transparent 16px);
+}
+
+/* 标题条：固定宽度、锚在卡片右缘 */
+.file-tab {
+  position: absolute; top: 0; right: 0; bottom: 0;
+  width: var(--strip);
+  display: flex; flex-direction: column; align-items: center;
+  justify-content: space-between;
+  padding: 8px 6px 20px;
+  background: transparent; border: 0; text-align: center;
+  z-index: 5;
+}
+
+.tab-top {
+  display: flex; flex-direction: column; align-items: center; gap: 3px;
+  font-family: var(--font-mono); font-size: 8.5px; letter-spacing: .04em;
+  line-height: 1.2; color: var(--ink-3); flex: none;
+  white-space: nowrap;
+}
+.tab-top b { font-weight: 600; color: var(--accent); font-size: 9.5px; }
+.tab-top u { text-decoration: none; display: flex; gap: 2px; margin-top: 2px; }
+.tab-top u i { width: 4px; height: 4px; background: var(--accent); display: block; }
+.tab-top u i:nth-child(2) { opacity: .55; }
+.tab-top u i:nth-child(3) { opacity: .25; }
+
+/* 以卡片右缘中点为基准 */
+.tab-name {
+  position: absolute; top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  writing-mode: vertical-rl; text-orientation: upright;
+  margin: 0; padding: 0;
+  font-family: var(--font-display); font-weight: 700;
+  font-size: 19px; letter-spacing: .1em; line-height: 1;
+  color: var(--ink); transition: color .2s;
+}
+.file-tab:hover .tab-name, .file[data-open] .tab-name { color: var(--accent); }
+
+.tab-foot {
+  writing-mode: vertical-rl;
+  font-family: var(--font-mono); font-size: 8.5px; letter-spacing: .1em;
+  color: var(--ink-3); flex: none;
+}
+
+/* 卡面：占据标题条左侧的固定区域，随卡片一起平移 */
+.file-face {
+  position: absolute; top: 0; bottom: 0; left: 0; right: var(--strip);
+  min-width: 0; overflow: hidden;
+  display: flex; flex-direction: column; align-items: flex-start;
+  /* 收起时水平内距必须为 0，否则会漏出一条内容 */
+  padding: 16px 0 18px 0;
+  pointer-events: none;
+}
+.fileslot[data-open] .file-face {
+  /* 展开：左侧留出 34px 空白，被邻居压住的是空白而不是正文 */
+  padding: 16px 8px 18px 52px;
+  pointer-events: auto;
+}
+
+.face-text, .face-list, .face-act { width: var(--content-w, 356px); }
+
+.face-text { margin: 0; font-size: 13px; line-height: 1.75; color: var(--ink-2); }
+
+.face-list {
+  margin-top: 13px; padding-top: 3px;
+  border-top: 1px solid var(--seam);
+  min-width: 0;
+}
+.face-list ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; }
+.face-list li {
+  display: flex; align-items: baseline; gap: 10px;
+  padding: 6.5px 0; border-bottom: 1px solid var(--seam);
+  font-size: 12px; line-height: 1.35; color: var(--ink);
+}
+.face-list li:last-child { border-bottom: 0; }
+.face-list li b {
+  font-family: var(--font-mono); font-size: 9px; font-weight: 600;
+  letter-spacing: .04em; color: var(--accent); flex: none; min-width: 30px;
+}
+
+.face-act {
+  margin-top: auto; padding-top: 12px;
+  display: flex; align-items: center; justify-content: space-between; gap: 14px;
+}
+.face-num { display: flex; align-items: baseline; gap: 7px; }
+.face-num strong {
+  font-family: var(--font-display); font-weight: 700;
+  font-size: 26px; line-height: 1; letter-spacing: -.03em;
+  font-variant-numeric: tabular-nums;
+}
+.face-num span { font-size: 10.5px; color: var(--ink-3); }
+
+.enter {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 9px 14px; background: var(--accent); color: #fff; border: 0;
+  font-size: 12.5px; font-weight: 500; white-space: nowrap;
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 7px), calc(100% - 7px) 100%, 0 100%);
+  transition: background-color .2s, transform .2s var(--ease-out);
+}
+.enter:hover { background: var(--frame); transform: translateX(2px); }
+.enter[data-entered] {
+  background: var(--armor-pure); color: var(--accent);
+  box-shadow: inset 0 0 0 1.5px var(--accent);
+  cursor: default;
+}
+.enter[data-entered]:hover { background: var(--armor-pure); transform: none; }
+
+/* 四色 */
+.file--signal { --accent: var(--cobalt); }
+.file--base   { --accent: var(--frame); }
+.file--hangar { --accent: var(--core); }
+.file--energy { --accent: var(--vfin); }
+
+/* ---- 右栏 ---- */
+.rail {
+  position: relative; min-width: 0; min-height: 0;
+  display: flex; flex-direction: column; justify-content: center;
+  background: var(--armor-pure); overflow: hidden;
+}
+.rail-head { padding: 18px 22px 14px; border-bottom: 1px solid var(--seam); }
+.rail-head h2 { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: 16px; letter-spacing: -.01em; }
+.rail-head p { margin: 6px 0 0; font-size: 11.5px; line-height: 1.6; color: var(--ink-2); }
+
+.plate {
+  position: relative; margin: 15px 22px 0; padding: 15px 15px 14px;
+  background: var(--frame); color: #fff;
+  clip-path: polygon(0 0, calc(100% - 15px) 0, 100% 15px, 100% 100%, 15px 100%, 0 calc(100% - 15px));
+  overflow: hidden; cursor: pointer;
+  transition: background-color .25s;
+}
+.plate:hover { background: var(--frame-soft); }
+.plate::before {
+  content: ""; position: absolute; top: 0; left: 0; right: 0; height: 5px;
+  background: repeating-linear-gradient(-45deg, var(--vfin) 0 7px, var(--frame) 7px 14px);
+}
+.plate-top {
+  display: flex; align-items: center; justify-content: space-between; margin-top: 3px;
+  font-family: var(--font-mono); font-size: 9.5px; letter-spacing: .1em;
+  color: rgba(255,255,255,.58);
+}
+.plate-letters { display: grid; grid-template-columns: repeat(4,1fr); gap: 5px; margin: 11px 0 9px; }
+.plate-letters div {
+  display: grid; place-items: center; height: 44px;
+  background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.16);
+  font-family: var(--font-display); font-weight: 700; font-size: 21px;
+}
+.plate-letters div:nth-child(1) { border-bottom: 2px solid var(--cobalt); }
+.plate-letters div:nth-child(2) { border-bottom: 2px solid var(--vfin); }
+.plate-letters div:nth-child(3) { border-bottom: 2px solid var(--core); }
+.plate-letters div:nth-child(4) { border-bottom: 2px solid rgba(255,255,255,.5); }
+.plate-axes {
+  display: grid; grid-template-columns: repeat(4,1fr); gap: 5px;
+  font-family: var(--font-mono); font-size: 9px; letter-spacing: .04em;
+  color: rgba(255,255,255,.55); text-align: center;
+}
+.plate-tagline {
+  margin: 12px 0 0; padding-top: 11px; border-top: 1px solid rgba(255,255,255,.14);
+  font-size: 12px; line-height: 1.62; color: rgba(255,255,255,.86);
+}
+
+/* 六扇门：三组，每组一对 */
+.doors { padding: 16px 22px 16px; }
+.doors-head { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 10px; }
+.doors-head h3 { margin: 0; font-family: var(--font-display); font-weight: 600; font-size: 12.5px; }
+.doors-head span { font-family: var(--font-mono); font-size: 9.5px; letter-spacing: .06em; color: var(--ink-3); }
+.doors-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 8px; }
+.door-group { display: flex; flex-direction: column; gap: 5px; }
+.door-axis {
+  font-family: var(--font-mono); font-size: 9px; letter-spacing: .06em;
+  color: var(--ink-3); padding-bottom: 3px; border-bottom: 1px solid var(--seam);
+  margin-bottom: 2px; text-align: center;
+}
+.door {
+  padding: 7px 6px; background: var(--armor); border: 1px solid var(--seam);
+  text-align: center; font-size: 11px; line-height: 1.3;
+  transition: background-color .18s, border-color .18s, color .18s;
+}
+.door:hover { border-color: var(--cobalt); color: var(--cobalt); }
+.door[aria-pressed="true"] {
+  background: var(--cobalt); border-color: var(--cobalt); color: #fff; font-weight: 600;
+}
+.door[aria-pressed="true"]:hover { background: var(--frame); border-color: var(--frame); color: #fff; }
+.door[aria-pressed="true"] { background: var(--cobalt); border-color: var(--cobalt); color: #fff; }
+
+.rail-foot { padding: 16px 22px 20px; border-top: 1px solid var(--seam); background: var(--armor); }
+.cta {
+  width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 13px 15px; background: var(--cobalt); color: #fff; border: 0;
+  font-size: 13.5px; font-weight: 500; text-align: left;
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 9px), calc(100% - 9px) 100%, 0 100%);
+  transition: background-color .2s;
+}
+.cta:hover { background: var(--frame); }
+.cta small {
+  display: block; margin-top: 3px; font-family: var(--font-mono);
+  font-size: 9.5px; letter-spacing: .05em; color: rgba(255,255,255,.74); font-weight: 400;
+}
+.cta svg { flex: none; transition: transform .24s var(--ease-out); }
+.cta:hover svg { transform: translateX(4px); }
+.rail-note { margin: 10px 0 0; font-size: 10.5px; line-height: 1.55; color: var(--ink-3); }
+
+/* ---------- 底栏 ---------- */
+.footbar {
+  position: relative; z-index: 3; flex: 0 0 auto;
+  display: flex; align-items: center; justify-content: space-between; gap: 18px;
+  padding: 0 26px; height: 36px;
+  background: var(--frame); color: rgba(255,255,255,.64);
+  font-family: var(--font-mono); font-size: 9.5px; letter-spacing: .09em;
+}
+.footbar b { color: #fff; font-weight: 500; }
+.footbar .sep { color: rgba(255,255,255,.26); margin: 0 9px; }
+.footbar-right { display: flex; align-items: center; gap: 8px; }
+.lamp { width: 6px; height: 6px; background: var(--vfin); display: block; animation: blink 2.4s steps(1) infinite; }
+@keyframes blink { 50% { opacity: .25; } }
+
+/* ---------- 窄屏：整页纵向流 ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important; animation-iteration-count: 1 !important;
+    animation-delay: 0s !important; transition-duration: .01ms !important;
+  }
+}
+</style>
+</head>
+<body>
+<div class="deck-bg" aria-hidden="true"></div>
+
+<!-- ================= 顶栏 ================= -->
+<header class="topbar">
+  <!-- Logo 与「首页」同属一个按钮：整块都是回首页的热区 -->
+  <button class="home-hit" type="button" data-go-home aria-label="返回 AidaPass 首页">
+    <svg width="58" height="28" viewBox="22 12 244 118" fill="none" aria-hidden="true">
+      <path d="M66 38V21C66 18.2386 68.2386 16 71 16H76C78.7614 16 81 18.2386 81 21V38H66Z" fill="#5498CE"/>
+      <path d="M136 38V21C136 18.2386 138.2386 16 141 16H147C149.7614 16 152 18.2386 152 21V38H136Z" fill="#8D6DC0"/>
+      <path d="M206 38V21C206 18.2386 208.2386 16 211 16H217C219.7614 16 222 18.2386 222 21V38H206Z" fill="#DA8938"/>
+      <path d="M59 117H88V122C88 124.209 86.2091 126 84 126H63C60.7909 126 59 124.209 59 122V117Z" fill="#222736"/>
+      <path d="M200 117H229V122C229 124.209 227.209 126 225 126H204C201.791 126 200 124.209 200 122V117Z" fill="#222736"/>
+      <rect x="27" y="38" width="234" height="81" rx="26" fill="#222736"/>
+      <rect x="38" y="49" width="212" height="59" rx="16" fill="#FFFFFF"/>
+      <text x="109" y="87" textAnchor="end" fill="#222736" fontFamily="DM Sans, Outfit, sans-serif" fontWeight="600" fontSize="22" letterSpacing="0.6">AIDA</text>
+      <circle cx="116.5" cy="79" r="3" fill="#DC2626"/>
+      <text x="124" y="87" textAnchor="start" fill="#8D6DC0" fontFamily="DM Sans, Outfit, sans-serif" fontWeight="600" fontSize="22" letterSpacing="0.6">PASS</text>
+      <g stroke="#222736" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M212 74L205 67"/><path d="M205 72.5V67H210.5"/>
+        <path d="M220 74L227 67"/><path d="M221.5 67H227V72.5"/>
+        <path d="M212 82L205 89"/><path d="M205 83.5V89H210.5"/>
+        <path d="M220 82L227 89"/><path d="M221.5 89H227V83.5"/>
+      </g>
+    </svg>
+    <span class="brand-word"><span class="a">AIDA</span><i></i><span class="p">PASS</span></span>
+    <span class="home-label" data-current="true">首页</span>
+  </button>
+
+  <nav class="topbar-nav" aria-label="主导航">
+    <button type="button" data-pillar="news">前线</button>
+    <button type="button" data-pillar="literacy">基地</button>
+    <button type="button" data-pillar="gear">装备</button>
+    <button type="button" data-pillar="compute">能量仓</button>
+  </nav>
+
+  <div class="topbar-right">
+    <button class="nameplate" type="button" id="plateBtn">
+      <em>铭牌</em><strong id="plateCode">IATE</strong>
+    </button>
+    <button class="top-cta" type="button" id="topCta">
+      开始测评
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+    </button>
+  </div>
+</header>
+
+<!-- ================= 主体 ================= -->
+<main class="stage">
+  <section class="vault" aria-label="内容索引">
+    <div class="vault-head">
+      <div class="vault-title">
+        <div class="kicker">AIDAPASS / 探索基地</div>
+        <h1>能看见的都摊在上面，<span class="hl">用点选来选</span>。</h1>
+        <p class="vault-sub">
+          四张卡并排收在左边的容器里，只看得到各自的标题。点一条标题，这张卡就从左往右抽出来，展开卡面上的详情；标题仍留在卡片上。
+        </p>
+      </div>
+      <div class="hint" role="status">
+        <span class="hint-label">点击</span>
+        <span class="hint-steps">抽出卡片看详情</span>
+        <span class="hint-sep">·</span>
+        <span class="hint-steps">再点进入</span>
+      </div>
+    </div>
+
+    <div class="archive">
+      <div class="spine" aria-hidden="true">
+        <div class="spine-mark"><span>ARCHIVE</span></div>
+        <div class="spine-ticks"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      </div>
+      <div class="tray" id="deck" role="list">
+        <div class="fileslot">
+          <article class="file file--signal" role="listitem" data-card data-open>
+            <div class="file-face">
+              <p class="face-text">新鲜科技、品牌发现、装备观察，按主题分叠收纳。不刷信息流，一屏先看清有哪些可看。</p>
+              <div class="face-list">
+                <ul>
+              <li><b>01</b>Agent 走进桌面</li>
+              <li><b>02</b>一张桌面的个性</li>
+              <li><b>03</b>小型开发板</li>
+                </ul>
+              </div>
+              <div class="face-act">
+                <div class="face-num"><strong>3</strong><span>篇在架</span></div>
+                <button class="enter" type="button" data-go="news">进入前线 →</button>
+              </div>
+            </div>
+            <button class="file-tab" type="button" data-strip aria-expanded="true">
+              <span class="tab-top"><b>01</b>SIGNAL<u aria-hidden="true"><i></i><i></i><i></i></u></span>
+              <span class="tab-name">前线</span>
+              <span class="tab-foot">3 篇在架</span>
+            </button>
+          </article>
+        </div>
+        <div class="fileslot">
+          <article class="file file--base" role="listitem" data-card>
+            <div class="file-face">
+              <p class="face-text">社区本身。做完测评拿到铭牌，再按铭牌和六扇门去看别人真实的做法。</p>
+              <div class="face-list">
+                <ul>
+              <li><b>测评</b>四道题定出铭牌</li>
+              <li><b>铭牌</b>十六型图鉴</li>
+              <li><b>工作流</b>能拿走的做法</li>
+              <li><b>科普</b>术语与模型差距</li>
+                </ul>
+              </div>
+              <div class="face-act">
+                <div class="face-num"><strong>16</strong><span>种铭牌</span></div>
+                <button class="enter" type="button" data-go="literacy">进入基地 →</button>
+              </div>
+            </div>
+            <button class="file-tab" type="button" data-strip aria-expanded="false">
+              <span class="tab-top"><b>02</b>BASE<u aria-hidden="true"><i></i><i></i><i></i></u></span>
+              <span class="tab-name">基地</span>
+              <span class="tab-foot">16 型铭牌</span>
+            </button>
+          </article>
+        </div>
+        <div class="fileslot">
+          <article class="file file--hangar" role="listitem" data-card>
+            <div class="file-face">
+              <p class="face-text">商品介绍与商城在同一处：看完参数可直接加购下单。</p>
+              <div class="face-list">
+                <ul>
+              <li><b>Z1</b>开放式音频运动墨镜</li>
+              <li><b>配件</b>机械键盘与定制</li>
+              <li><b>装置</b>开发板与桌面</li>
+              <li><b>下单</b>购物车与售后</li>
+                </ul>
+              </div>
+              <div class="face-act">
+                <div class="face-num"><strong>1</strong><span>件在售</span></div>
+                <button class="enter" type="button" data-go="gear">进入装备 →</button>
+              </div>
+            </div>
+            <button class="file-tab" type="button" data-strip aria-expanded="false">
+              <span class="tab-top"><b>03</b>HANGAR<u aria-hidden="true"><i></i><i></i><i></i></u></span>
+              <span class="tab-name">装备</span>
+              <span class="tab-foot">1 件在售</span>
+            </button>
+          </article>
+        </div>
+        <div class="fileslot">
+          <article class="file file--energy" role="listitem" data-card>
+            <div class="file-face">
+              <p class="face-text">这里卖 Token。充完先给密钥、可用模型、调用地址三样能直接用的。</p>
+              <div class="face-list">
+                <ul>
+              <li><b>KEY</b>密钥列表</li>
+              <li><b>MODEL</b>可用模型</li>
+              <li><b>URL</b>调用地址</li>
+              <li><b>管理</b>用量与明细</li>
+                </ul>
+              </div>
+              <div class="face-act">
+                <div class="face-num"><strong>3</strong><span>档在售</span></div>
+                <button class="enter" type="button" data-go="compute">进入能量仓 →</button>
+              </div>
+            </div>
+            <button class="file-tab" type="button" data-strip aria-expanded="false">
+              <span class="tab-top"><b>04</b>ENERGY<u aria-hidden="true"><i></i><i></i><i></i></u></span>
+              <span class="tab-name">能量仓</span>
+              <span class="tab-foot">3 档在售</span>
+            </button>
+          </article>
+        </div>
+      </div>
+    </div>
+    </section>
+
+  <aside class="rail" aria-label="极客铭牌与测评">
+    <div class="rail-head">
+      <h2>先有身份，再看同类怎么用 AI</h2>
+      <p>测评给出初次推荐，看完类型图鉴可以自己改；铭牌才是「我是谁」。</p>
+    </div>
+
+    <div class="plate" id="plate" role="button" tabindex="0" aria-label="切换铭牌类型">
+      <div class="plate-top">
+        <span>GEEK NAMEPLATE</span>
+        <span id="plateSerial">No. 01 / 16</span>
+      </div>
+      <div class="plate-letters" id="plateLetters"><div>I</div><div>A</div><div>T</div><div>E</div></div>
+      <div class="plate-axes" id="plateAxes"><span>独立</span><span>应用</span><span>实体</span><span>安心</span></div>
+      <p class="plate-tagline" id="plateTagline">独自把实物做出来才踏实，用 AI 把创造力拉开，用起来安心。</p>
+    </div>
+
+    <div class="doors">
+      <div class="doors-head">
+        <h3>六扇门 · 逛法自己选</h3>
+        <span>可单开，可叠选</span>
+      </div>
+      <div class="doors-grid" id="doors">
+        <div class="door-group">
+          <span class="door-axis">独立 / 协作</span>
+          <button class="door" type="button" aria-pressed="false">独立开发</button>
+          <button class="door" type="button" aria-pressed="false">合作交流</button>
+        </div>
+        <div class="door-group">
+          <span class="door-axis">实体 / 虚拟</span>
+          <button class="door" type="button" aria-pressed="false">实体项目</button>
+          <button class="door" type="button" aria-pressed="false">虚拟项目</button>
+        </div>
+        <div class="door-group">
+          <span class="door-axis">应用 / 开发</span>
+          <button class="door" type="button" aria-pressed="false">应用工作流</button>
+          <button class="door" type="button" aria-pressed="false">原理开发</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="rail-foot">
+      <button class="cta" type="button" id="cta">
+        <span>
+          测一测你是哪种极客
+          <small>4 道题 · 约 1 分钟 · 得到可认领的铭牌</small>
+        </span>
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+      </button>
+      <p class="rail-note">安心 / 忧虑不做公开板块，只用来调内容的味道。铭牌可以随时隐藏。</p>
+    </div>
+  </aside>
+</main>
+
+<!-- ================= 底栏 ================= -->
+<footer class="footbar">
+  <div>
+    <b>MINIMAL COMPUTE</b> × <b>MECHA CAT</b>
+    <span class="sep">/</span>Power by DigQuant Technology
+    <span class="sep">/</span>aidapass.com.cn
+  </div>
+  <div class="footbar-right">
+    <i class="lamp" aria-hidden="true"></i>
+    <span>多选少找 · 一屏看完</span>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const cards = Array.from(document.querySelectorAll('[data-card]'));
+  const navs = Array.from(document.querySelectorAll('[data-pillar]'));
+  const ROUTES = ['news', 'literacy', 'gear', 'compute'];
+
+  const hashPillar = () => {
+    const h = location.hash.replace(/^#/, '').split('/')[0];
+    return ROUTES.indexOf(h);
+  };
+
+  /* ---------- 唯一状态源：hash ----------
+     hash 有值 = 已进入该栏目；无值 = 停在首页索引（默认预览第一张） */
+  let entered = -1;
+  let previewIdx = 0;
+
+  function paint() {
+    const openIdx = entered >= 0 ? entered : previewIdx;
+
+    cards.forEach((card, i) => {
+      const on = i === openIdx;
+      const strip = card.querySelector('[data-strip]');
+      const face = card.querySelector('.file-face');
+      card.toggleAttribute('data-open', on);
+      const slot = card.closest('.fileslot');
+      if (slot) {
+        slot.toggleAttribute('data-open', on);
+        slot.toggleAttribute('data-after', i > openIdx);
+      }
+      strip.setAttribute('aria-expanded', String(on));
+      if (face) face.inert = !on;      /* 未展开的卡片移出 Tab 序与无障碍树 */
+    });
+
+    navs.forEach((n) => {
+      if (entered >= 0 && n.dataset.pillar === ROUTES[entered]) n.setAttribute('aria-current', 'page');
+      else n.removeAttribute('aria-current');
+    });
+
+    cards.forEach((card, i) => {
+      const btn = card.querySelector('[data-go]');
+      if (!btn) return;
+      const on = entered === i;
+      btn.toggleAttribute('data-entered', on);
+      btn.textContent = on ? '已进入 ' + card.querySelector('.tab-name').textContent : btn.dataset.label;
+    });
+
+    const home = document.querySelector('.home-label');
+    if (home) {
+      if (entered >= 0) home.removeAttribute('data-current');
+      else home.setAttribute('data-current', 'true');
+    }
+  }
+
+  function syncFromHash() {
+    entered = hashPillar();
+    if (entered >= 0) previewIdx = entered;
+    paint();
+  }
+
+  function preview(i) {
+    entered = -1;
+    previewIdx = i;
+    if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+    paint();
+  }
+
+  function enter(i) {
+    const route = ROUTES[i];
+    previewIdx = i;
+    if (location.hash.replace(/^#/, '') === route) { entered = i; paint(); return; }
+    location.hash = route;             /* 触发 hashchange → syncFromHash */
+  }
+
+  /* ---------- 卡片 ---------- */
+  cards.forEach((card, i) => {
+    const btn = card.querySelector('[data-go]');
+    if (btn) btn.dataset.label = btn.textContent.trim();
+
+    card.querySelector('[data-strip]').addEventListener('click', () => {
+      if (card.hasAttribute('data-open')) enter(i);
+      else preview(i);
+    });
+
+    if (btn) {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        enter(i);
+      });
+    }
+  });
+
+  /* ---------- 键盘：左右切换、Esc 回到首页 ---------- */
+  const deck = document.getElementById('deck');
+  deck.addEventListener('keydown', (e) => {
+    const strip = e.target.closest('[data-strip]');
+    if (!strip) return;
+    const idx = cards.findIndex((c) => c.contains(strip));
+    if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+      e.preventDefault();
+      const next = cards[(idx + (e.key === 'ArrowRight' ? 1 : cards.length - 1)) % cards.length];
+      next.querySelector('[data-strip]').focus();
+      preview(cards.indexOf(next));
+    } else if (e.key === 'Escape') {
+      e.preventDefault();
+      entered = -1;
+      previewIdx = 0;
+      if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+      paint();
+      cards[0].querySelector('[data-strip]').focus();
+    }
+  });
+
+  /* ---------- 六扇门 ---------- */
+  document.querySelectorAll('.door').forEach((door) => {
+    door.setAttribute('aria-pressed', 'false');
+    door.addEventListener('click', () => {
+      const pressed = door.getAttribute('aria-pressed') === 'true';
+      door.setAttribute('aria-pressed', pressed ? 'false' : 'true');
+    });
+  });
+
+  /* ---------- 铭牌演示 ---------- */
+  const types = [
+    ['IATE', ['I','A','T','E'], ['独立','应用','实体','安心'], '独自把实物做出来才踏实，用 AI 把创造力拉开，用起来安心。'],
+    ['IAVE', ['I','A','V','E'], ['独立','应用','虚拟','安心'], '独自打磨虚拟里的精妙，用 AI 用得很开心，觉得创造力被拉开。'],
+    ['CDTE', ['C','D','T','E'], ['协作','开发','实体','安心'], '一起把智能做进硬件和现场，基于原理开发，做得踏实也安心。'],
+    ['IDVW', ['I','D','V','W'], ['独立','开发','虚拟','忧虑'], '一个人在虚拟里造新的智能，想得深，却容易觉得不踏实、像悬在空中。'],
+  ];
+  let ti = 0;
+  const plateCode = document.getElementById('plateCode');
+  const plateLetters = document.getElementById('plateLetters');
+  const plateAxes = document.getElementById('plateAxes');
+  const plateTagline = document.getElementById('plateTagline');
+  const plateSerial = document.getElementById('plateSerial');
+
+  function nextPlate() {
+    ti = (ti + 1) % types.length;
+    const [code, letters, axes, tagline] = types[ti];
+    plateCode.textContent = code;
+    plateLetters.innerHTML = letters.map((l) => '<div>' + l + '</div>').join('');
+    plateAxes.innerHTML = axes.map((a) => '<span>' + a + '</span>').join('');
+    plateTagline.textContent = tagline;
+    plateSerial.textContent = 'No. 0' + (ti + 1) + ' / 16';
+  }
+  document.getElementById('plateBtn').addEventListener('click', nextPlate);
+  const plateEl = document.getElementById('plate');
+  plateEl.addEventListener('click', nextPlate);
+  plateEl.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); nextPlate(); }
+  });
+
+  /* ---------- 顶栏导航 ---------- */
+  navs.forEach((nav) => {
+    nav.addEventListener('click', () => {
+      const i = ROUTES.indexOf(nav.dataset.pillar);
+      if (i >= 0) enter(i);
+    });
+  });
+
+  /* ---------- 首页热区 ---------- */
+  document.querySelector('[data-go-home]').addEventListener('click', () => {
+    entered = -1;
+    previewIdx = 0;
+    if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+    paint();
+    document.getElementById('deck').querySelector('[data-strip]').focus();
+  });
+
+  /* ---------- 顶栏 CTA ---------- */
+  document.getElementById('topCta').addEventListener('click', () => {
+    location.hash = 'literacy/assessment';
+  });
+
+  /* ---------- 内容宽度：实测一次，避免动画期间重排 ---------- */
+  function measureContentWidth() {
+    const tray = document.querySelector('.tray');
+    const face = document.querySelector('.file[data-open] .file-face');
+    if (!face || !tray) return;
+    const tcs = getComputedStyle(tray);
+    const trayW = tray.clientWidth - parseFloat(tcs.paddingLeft) - parseFloat(tcs.paddingRight);
+    const strip = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--strip')) || 177;
+    const overlap = 26;
+    const pull = Math.max(0, Math.round(trayW - (4 * strip - 3 * overlap)));
+    const root = document.documentElement.style;
+    root.setProperty('--pull', pull + 'px');
+    root.setProperty('--file-w', (strip + pull) + 'px');
+    void face.offsetWidth;   /* 强制回流，让变量生效后再量内容 */
+    const cs = getComputedStyle(face);
+    const w = face.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+    document.documentElement.style.setProperty('--content-w', Math.max(160, Math.round(w)) + 'px');
+  }
+  let resizeTimer;
+  window.addEventListener('resize', () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(measureContentWidth, 120);
+  });
+  window.addEventListener('transitionend', (e) => {
+    if (e.propertyName === 'flex-grow') measureContentWidth();
+  });
+
+  /* ---------- 前进/后退 ---------- */
+  window.addEventListener('hashchange', syncFromHash);
+
+  /* ---------- 初始化：按当前 hash 还原 ---------- */
+  syncFromHash();
+  measureContentWidth();
+  requestAnimationFrame(() => measureContentWidth());
+})();
+</script>
+</body>
+</html>

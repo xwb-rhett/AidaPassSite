@@ -1,0 +1,29 @@
+[Unit]
+Description=AidaPass lightweight API
+After=network.target
+
+[Service]
+Type=simple
+User=aidapass
+Group=aidapass
+WorkingDirectory=/opt/aidapass/current
+EnvironmentFile=/etc/aidapass/aidapass.env
+Environment=NODE_ENV=production
+Environment=NODE_OPTIONS=--max-old-space-size=512
+ExecStart=@NODE@ dist-server/index.js
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=15
+MemoryHigh=640M
+MemoryMax=768M
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/aidapass
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

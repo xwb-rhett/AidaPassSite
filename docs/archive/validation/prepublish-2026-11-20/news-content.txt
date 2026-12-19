@@ -1,0 +1,130 @@
+- link "跳到主要内容":
+  - /url: "#main"
+- banner:
+  - button "返回 AidaPass 首页":
+    - generic: AIDA
+    - generic: PASS
+  - navigation "主导航":
+    - button "01AI前线": 01AI前线
+    - button "02培养基地"
+    - button "03极潮装备"
+    - button "04算力补给站"
+  - button "进入算力台"
+- main:
+  - button "返回 AidaPass 首页门户":
+    - generic: 返回 AidaPass 首页门户
+  - generic: DECK · news
+  - generic: 01 · TACTICAL BRIEFING · AI前线
+  - generic: /
+  - generic: 当前频道共 4 篇战报
+  - heading "追踪前沿动态与极客观察" [level=2]
+  - button "全部"
+  - button "模型与算力"
+  - button "Agent 生态"
+  - button "极客硬件"
+  - button "AI 教育"
+  - generic: 子栏目 01 · 焦点战报视窗
+  - generic: LEAD DISPATCH · Agent 生态 · 2026-11-16
+  - article:
+    - button "从 API Key 到 Agent Credential：为什么算力入口正在为智能体重新设计":
+      - img "从 API Key 到 Agent Credential：为什么算力入口正在为智能体重新设计"
+    - generic: 阅读猫 · AidaPass 编辑部
+    - generic: 2026-11-16 · 4 min read
+    - generic: FEATURED DISPATCH · Agent 生态
+    - heading "从 API Key 到 Agent Credential：为什么算力入口正在为智能体重新设计" [level=3]:
+      - button "从 API Key 到 Agent Credential：为什么算力入口正在为智能体重新设计"
+    - paragraph: 当越来越多的模型调用不再由人类点击触发，传统重型云控制台反而成了阻碍协作的摩擦源。
+    - generic: GEO SUMMARY EXCERPT · 核心可引用定义
+    - button "复制引用":
+      - generic: 复制引用
+    - paragraph: Agent 原生算力基础设施的核心原则是「人判断、Agent 操作」：人类负责设定预算边界与高风险确认，Agent 持独立受限凭证完成查询、路由与日常调度。
+    - text: 包含
+    - strong: "3"
+    - text: 条极客要点笔记
+    - button "阅读深度战报":
+      - generic: 阅读深度战报
+  - generic: 子栏目 02 · 分域情报阵列
+  - generic: 模型算力、桌面硬件与高校 AI 教育一线观察
+  - article:
+    - generic: DISPATCH-02 · 极客硬件
+    - generic: 2026-11-14
+    - button "2026 桌面 AI 电子潮玩观察：算力从机房回到书桌的三种形态":
+      - img "2026 桌面 AI 电子潮玩观察：算力从机房回到书桌的三种形态"
+    - heading "2026 桌面 AI 电子潮玩观察：算力从机房回到书桌的三种形态" [level=3]:
+      - button "2026 桌面 AI 电子潮玩观察：算力从机房回到书桌的三种形态"
+    - paragraph: 屏幕之外的触感正在回归。当迷你推理盒、像素桌宠和离线声纹夹摆上极客书桌，硬件重新有了温度。
+    - button "复制摘要":
+      - generic: 复制摘要
+    - button "全文":
+      - generic: 全文
+  - article:
+    - generic: DISPATCH-03 · 模型与算力
+    - generic: 2026-11-11
+    - heading "Less Models, Better Compute：为什么高校与小团队不再需要「模型超市」" [level=3]:
+      - button "Less Models, Better Compute：为什么高校与小团队不再需要「模型超市」"
+    - paragraph: 面对上百个命名相近的模型版本号，选择焦虑正在消耗比推理本身更多的注意力。
+    - button "复制摘要":
+      - generic: 复制摘要
+    - button "全文":
+      - generic: 全文
+  - article:
+    - generic: DISPATCH-04 · AI 教育
+    - generic: 2026-11-08
+    - heading "高校实验课如何落地 AI 原生素养？金融科技与数字经济教学一线实践" [level=3]:
+      - button "高校实验课如何落地 AI 原生素养？金融科技与数字经济教学一线实践"
+    - paragraph: 从统一分发算力券到设置课程预算池，让每个学生都能平等触达前沿模型而不失控。
+    - button "复制摘要":
+      - generic: 复制摘要
+    - button "全文":
+      - generic: 全文
+  - generic: 子栏目 03 · 极客编辑室要点汇编
+  - generic: QUICK INTEL DIGEST
+  - button "01 永远不要把无预算上限的主 Key 直接写入自动化 Agent 配置。 出自：从 API Key 到 Agent Credential：为什么算力入口正在为智能体重新设计":
+    - generic: "01"
+    - generic: 永远不要把无预算上限的主 Key 直接写入自动化 Agent 配置。
+    - generic: 出自：从 API Key 到 Agent Credential：为什么算力入口正在为智能体重新设计
+  - button "02 好硬件的第一标准是「零打扰」与「可融入日常桌面审美」。 出自：2026 桌面 AI 电子潮玩观察：算力从机房回到书桌的三种形态":
+    - generic: "02"
+    - generic: 好硬件的第一标准是「零打扰」与「可融入日常桌面审美」。
+    - generic: 出自：2026 桌面 AI 电子潮玩观察：算力从机房回到书桌的三种形态
+  - button "03 以能力档位替代型号迷信，能显著降低课程教学中的配置出错率。 出自：Less Models, Better Compute：为什么高校与小团队不再需要「模型超市」":
+    - generic: "03"
+    - generic: 以能力档位替代型号迷信，能显著降低课程教学中的配置出错率。
+    - generic: 出自：Less Models, Better Compute：为什么高校与小团队不再需要「模型超市」
+  - button "04 统一算力入口消除了课堂上的环境配置鸿沟。 出自：高校实验课如何落地 AI 原生素养？金融科技与数字经济教学一线实践":
+    - generic: "04"
+    - generic: 统一算力入口消除了课堂上的环境配置鸿沟。
+    - generic: 出自：高校实验课如何落地 AI 原生素养？金融科技与数字经济教学一线实践
+  - generic: AidaPass 编辑部观察员
+  - button "阅读猫 Agent 生态 Scoped Credential 与人机确认协议观察":
+    - generic: 阅读猫
+    - generic: Agent 生态
+    - generic: Scoped Credential 与人机确认协议观察
+  - button "严选猫 极客硬件 桌面 AI 潮玩与静音推理工作站评测":
+    - generic: 严选猫
+    - generic: 极客硬件
+    - generic: 桌面 AI 潮玩与静音推理工作站评测
+  - button "算力猫 模型与算力 FAST / SMART / CODE 能力路由设计":
+    - generic: 算力猫
+    - generic: 模型与算力
+    - generic: FAST / SMART / CODE 能力路由设计
+  - button "学习猫 AI 教育 课程预算池与实验室批量算力发放":
+    - generic: 学习猫
+    - generic: AI 教育
+    - generic: 课程预算池与实验室批量算力发放
+- contentinfo:
+  - button "返回 AidaPass 首页":
+  - generic: AIDA
+  - generic: PASS
+  - generic: · 培养基地
+  - paragraph: 培育 AI 时代的思考者、创造者与智能组织者。Use. Own. Learn. Create. Organize.
+  - paragraph: aidapass.com.cn
+  - navigation:
+    - button "首页门户"
+    - button "AI前线"
+    - button "培养基地"
+    - button "极潮装备"
+    - button "算力补给站"
+  - generic: MINIMAL COMPUTE × MECHA CAT
+  - generic: ·
+  - generic: Power by DigQuant Technology

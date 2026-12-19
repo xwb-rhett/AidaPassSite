@@ -1,0 +1,70 @@
+html:has(.ai-manuscript[open]) {
+  overflow: hidden;
+}
+dialog.ai-manuscript {
+  position: fixed;
+  inset: 0;
+  margin: 0;
+  border: 0;
+  padding: 0;
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  overflow: auto;
+  overscroll-behavior: contain;
+  background: var(--paper);
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+.ai-manuscript:has(dialog[open]) {
+  overflow: hidden;
+}
+.ai-manuscript .wc-new b {
+  flex: 1;
+  padding-left: 10px;
+  white-space: nowrap;
+}
+.ai-manuscript .wc-new b + button {
+  width: 36px;
+  justify-content: center;
+  padding: 0;
+}
+.ai-manuscript .write-summary[aria-invalid="true"] {
+  border-color: var(--red);
+}
+.ai-manuscript .ai-report {
+  display: grid;
+  gap: 0.7rem;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  line-height: 1.65;
+  font-size: 0.9rem;
+  color: var(--body-text);
+}
+.ai-manuscript .ai-report a {
+  color: var(--blue);
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+.ai-manuscript .ai-report-checks {
+  border-left: 2px solid var(--red);
+  padding-left: 0.75rem;
+}
+.ai-manuscript .write-publish > img {
+  max-height: 48vh;
+  margin: 1.2rem auto;
+}
+@media (max-width: 767px) {
+  .ai-manuscript .wc-header > b {
+    display: none;
+  }
+  .ai-manuscript .wc-header .wc-btn {
+    padding-inline: 9px;
+  }
+}
+@media (max-width: 368px) {
+  .ai-manuscript .wc-header .wc-mobile-undo {
+    display: none;
+  }
+}

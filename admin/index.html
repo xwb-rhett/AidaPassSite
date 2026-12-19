@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <title>装备交易联调 · AidaPass</title>
+    <link rel="stylesheet" href="./src/shop.css" />
+    <script type="module" src="./src/shop.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap bar">
+        <span class="brand">AIDA<i>·</i><b>PASS</b></span>
+        <h1>装备交易联调</h1>
+        <span class="sandbox">
+          <i></i>本机模拟 · 不收款、不寄件
+          <a href="./openapi.json" target="_blank" rel="noopener">接口文档 ↗</a>
+        </span>
+      </div>
+    </header>
+    <main class="wrap">
+      <aside>
+        <div class="row">
+          <h2>测试订单</h2>
+          <button type="button" id="refresh" class="text">刷新</button>
+          <button type="button" id="new">＋ 新建</button>
+        </div>
+        <nav id="orders" aria-label="切换订单"></nav>
+      </aside>
+      <section id="workspace" aria-label="订单操作">
+        <div id="alert" role="alert" hidden></div>
+        <div id="notice" role="status"></div>
+        <div id="detail"><p>正在读取测试数据…</p></div>
+      </section>
+    </main>
+    <noscript>请启用 JavaScript 后再使用本机联调。</noscript>
+  </body>
+</html>

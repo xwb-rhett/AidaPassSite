@@ -1,0 +1,161 @@
+{
+  "validComparison": false,
+  "reason": "Reference remained 1280px while current was 375px. Do not interpret as a same-viewport mobile comparison.",
+  "data": [
+    {
+      "section": "home",
+      "reference": {
+        "heading": {
+          "color": "rgb(15, 23, 42)",
+          "height": 42,
+          "lineHeight": "41.536px",
+          "size": "35.2px",
+          "weight": "700",
+          "width": 1100
+        },
+        "pageWidth": 1265,
+        "scrollWidth": 1265,
+        "sectionHeight": 1373,
+        "sectionWidth": 1265
+      },
+      "current": {
+        "heading": {
+          "color": "rgb(15, 23, 42)",
+          "height": 59,
+          "lineHeight": "29.264px",
+          "size": "24.8px",
+          "weight": "700",
+          "width": 310
+        },
+        "pageWidth": 360,
+        "scrollWidth": 360,
+        "sectionHeight": 1993,
+        "sectionWidth": 360
+      }
+    },
+    {
+      "section": "news",
+      "reference": {
+        "heading": {
+          "color": "rgb(15, 23, 42)",
+          "height": 54,
+          "lineHeight": "54px",
+          "size": "36px",
+          "weight": "700",
+          "width": 425
+        },
+        "pageWidth": 1265,
+        "scrollWidth": 1265,
+        "sectionHeight": 1638,
+        "sectionWidth": 1265
+      },
+      "current": {
+        "heading": {
+          "color": "rgb(15, 23, 42)",
+          "height": 42,
+          "lineHeight": "42px",
+          "size": "28px",
+          "weight": "700",
+          "width": 310
+        },
+        "pageWidth": 360,
+        "scrollWidth": 360,
+        "sectionHeight": 3167,
+        "sectionWidth": 360
+      }
+    },
+    {
+      "section": "literacy",
+      "reference": {
+        "heading": {
+          "color": "rgb(15, 23, 42)",
+          "height": 42,
+          "lineHeight": "42.48px",
+          "size": "36px",
+          "weight": "700",
+          "width": 656
+        },
+        "pageWidth": 1265,
+        "scrollWidth": 1265,
+        "sectionHeight": 1664,
+        "sectionWidth": 1265
+      },
+      "current": {
+        "heading": {
+          "color": "rgb(15, 23, 42)",
+          "height": 66,
+          "lineHeight": "33.04px",
+          "size": "28px",
+          "weight": "700",
+          "width": 310
+        },
+        "pageWidth": 360,
+        "scrollWidth": 360,
+        "sectionHeight": 3809,
+        "sectionWidth": 360
+      }
+    },
+    {
+      "section": "gear",
+      "reference": {
+        "heading": {
+          "color": "rgb(15, 23, 42)",
+          "height": 51,
+          "lineHeight": "51px",
+          "size": "34px",
+          "weight": "700",
+          "width": 431
+        },
+        "pageWidth": 1265,
+        "scrollWidth": 1265,
+        "sectionHeight": 2448,
+        "sectionWidth": 1265
+      },
+      "current": {
+        "heading": {
+          "color": "rgb(15, 23, 42)",
+          "height": 84,
+          "lineHeight": "42px",
+          "size": "28px",
+          "weight": "700",
+          "width": 310
+        },
+        "pageWidth": 360,
+        "scrollWidth": 360,
+        "sectionHeight": 4425,
+        "sectionWidth": 360
+      }
+    },
+    {
+      "section": "compute",
+      "reference": {
+        "heading": {
+          "color": "rgb(15, 23, 42)",
+          "height": 51,
+          "lineHeight": "51px",
+          "size": "34px",
+          "weight": "700",
+          "width": 539
+        },
+        "pageWidth": 1265,
+        "scrollWidth": 1265,
+        "sectionHeight": 1485,
+        "sectionWidth": 1265
+      },
+      "current": {
+        "heading": {
+          "color": "rgb(15, 23, 42)",
+          "height": 42,
+          "lineHeight": "42px",
+          "size": "28px",
+          "weight": "700",
+          "width": 310
+        },
+        "pageWidth": 360,
+        "scrollWidth": 374,
+        "sectionHeight": 3660,
+        "sectionWidth": 360
+      }
+    }
+  ]
+}
